@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { FormProvider, useForm, useFormContext } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FiX } from 'react-icons/fi';
 
@@ -139,7 +139,21 @@ export default function GlobalModal({
    Field renderer — maps field config to your Form* components
 --------------------------------------------------- */
 function FieldRenderer({ field }) {
-    const { type = 'text', ...rest } = field;
+    const { watch } = useFormContext();
+    const { type = 'text', show, dependsOn, ...rest } = field;
+
+    // Check visibility conditions
+    if (dependsOn) {
+        const depValue = watch(dependsOn);
+        if (!depValue) return null;
+    }
+
+    if (typeof show === 'function') {
+        const formValues = watch();
+        if (!show(formValues)) return null;
+    } else if (show === false) {
+        return null;
+    }
 
     switch (type) {
         case 'select':

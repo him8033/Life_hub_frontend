@@ -187,14 +187,13 @@ const VerifyOTPContent = () => {
         }
 
         const payload = {
-            ...data,
             email: effectiveEmail,
             otp_code: otpCode,
             purpose: effectivePurpose,
         };
 
         if (effectivePurpose === "forgot_password") {
-            payload.reset_token = resetToken;
+            payload.reset_token = resetToken || data.reset_token;
         }
 
         const res = await verifyOTP(payload);
@@ -322,8 +321,12 @@ const VerifyOTPContent = () => {
         const autoSend = searchParams.get("auto_send") === "true" || searchParams.get("send_otp") === "true";
         if (autoSend && effectiveEmail && !hasAutoSentRef.current) {
             hasAutoSentRef.current = true;
-            handleResendOTP();
+            const timer = setTimeout(() => {
+                handleResendOTP();
+            }, 0);
+            return () => clearTimeout(timer);
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [searchParams, effectiveEmail]);
 
     const authLinks = isEmailVerification

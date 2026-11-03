@@ -404,6 +404,11 @@ export default function UsersPage() {
                     ],
                 },
                 {
+                    name: 'send_email',
+                    label: 'Send email notification to user',
+                    type: 'checkbox',
+                },
+                {
                     name: 'reason',
                     label: 'Reason (Optional)',
                     type: 'textarea',
@@ -411,11 +416,7 @@ export default function UsersPage() {
                     placeholder: 'Explain why this status change is being made...',
                     description:
                         'Shared with the user when email notification is enabled.',
-                },
-                {
-                    name: 'send_email',
-                    label: 'Send email notification to user',
-                    type: 'checkbox',
+                    dependsOn: 'send_email',
                 },
             ],
             schema: updateUserStatusSchema,
@@ -425,7 +426,7 @@ export default function UsersPage() {
                         user_id: user.user_id,
                         data: {
                             status_slug: data.status_slug,
-                            reason: data.reason || '',
+                            reason: data.send_email ? (data.reason || '') : '',
                             send_email: !!data.send_email,
                         },
                     }).unwrap();
@@ -456,18 +457,9 @@ export default function UsersPage() {
     };
 
     /* ============================================================
-       3. DELETE — soft / permanent + reason
+       3. DELETE — hard delete user + optional reason & email
     ============================================================ */
     const handleDeleteUser = async (user) => {
-        // const ok = await confirm({
-        //     title: 'Delete User',
-        //     message: `Are you sure you want to delete "${user.email}"? This action cannot be undone.`,
-        //     confirmText: 'Continue',
-        //     cancelText: 'Cancel',
-        //     type: 'danger',
-        // });
-        // if (!ok) return;
-
         showModal({
             title: 'Delete User',
             subtitle: user.email,
@@ -476,11 +468,11 @@ export default function UsersPage() {
             iconColor: 'var(--error)',
             variant: 'danger',
             submitText: 'Delete User',
-            defaultValues: { permanent: false, reason: '', send_email: false },
+            defaultValues: { reason: '', send_email: false },
             fields: [
                 {
-                    name: 'permanent',
-                    label: 'Permanent delete (cannot be recovered)',
+                    name: 'send_email',
+                    label: 'Send email notification to user',
                     type: 'checkbox',
                 },
                 {
@@ -489,11 +481,7 @@ export default function UsersPage() {
                     type: 'textarea',
                     rows: 3,
                     placeholder: 'Provide a reason for deletion...',
-                },
-                {
-                    name: 'send_email',
-                    label: 'Send email notification to user',
-                    type: 'checkbox',
+                    dependsOn: 'send_email',
                 },
             ],
             schema: deleteUserSchema,
@@ -502,15 +490,12 @@ export default function UsersPage() {
                     const res = await deleteUser({
                         user_id: user.user_id,
                         data: {
-                            permanent: !!data.permanent,
-                            reason: data.reason || '',
+                            reason: data.send_email ? (data.reason || '') : '',
                             send_email: !!data.send_email,
                         },
                     }).unwrap();
                     showSnackbar(
-                        res.message || (data.permanent
-                            ? 'User permanently deleted'
-                            : 'User deleted successfully'),
+                        res.message || 'User deleted successfully',
                         'success',
                         5000
                     );
@@ -528,6 +513,8 @@ export default function UsersPage() {
                         : backendErrors?.field_errors?.errors?.non_field_errors;
                     if (nonFieldErrors?.length) {
                         showSnackbar(nonFieldErrors[0], 'error', 5000);
+                    } else if (error?.data?.message) {
+                        showSnackbar(error.data.message, 'error', 5000);
                     } else if (!backendErrors?.field_errors) {
                         throw error;
                     }
