@@ -36,3 +36,6 @@ export * from './usersessions';
 
 // Role Permissions
 export * from './rolepermissions';
+
+// Email Templates
+export * from './emailtemplates';

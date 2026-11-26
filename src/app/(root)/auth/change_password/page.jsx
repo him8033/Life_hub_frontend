@@ -38,6 +38,8 @@ const ChangePassword = () => {
             password: "",
             password2: "",
         },
+        mode: "onChange",
+        reValidateMode: "onChange",
     });
 
     const handleChangePasswordSubmit = async (data) => {

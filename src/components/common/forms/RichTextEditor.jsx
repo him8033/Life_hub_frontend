@@ -223,6 +223,7 @@ export default function RichTextEditor({
     maxHeight = '400px',
     maxLength,
     // Feature flags
+    enableSource = true,
     enableHeadings = false,
     enableTables = false,
     enableFontFamily = true,
@@ -246,6 +247,7 @@ export default function RichTextEditor({
     const [isExpanded, setIsExpanded] = useState(false);
     const [textColor, setTextColor] = useState('#000000');
     const [highlightColor, setHighlightColor] = useState('#FFFF00');
+    const [isSourceMode, setIsSourceMode] = useState(false);
 
     const sizeClass = styles[`editor${size.charAt(0).toUpperCase() + size.slice(1)}`] || '';
     const labelSizeClass = styles[`label${size.charAt(0).toUpperCase() + size.slice(1)}`] || '';
@@ -376,12 +378,12 @@ export default function RichTextEditor({
                     ...props,
                 });
 
-                // sync external value
+                // sync external value (only when not in raw HTML source mode)
                 useEffect(() => {
-                    if (editor && field.value !== undefined && field.value !== editor.getHTML()) {
+                    if (editor && !isSourceMode && field.value !== undefined && field.value !== editor.getHTML()) {
                         editor.commands.setContent(field.value || '');
                     }
-                }, [editor, field.value]);
+                }, [editor, field.value, isSourceMode]);
 
                 // optional autofocus
                 useEffect(() => {
@@ -396,6 +398,22 @@ export default function RichTextEditor({
                         editor.commands.setContent(field.value);
                     }
                 }, [editor]);
+
+                const toggleSourceMode = useCallback(() => {
+                    if (isSourceMode) {
+                        if (editor && field.value !== undefined) {
+                            editor.commands.setContent(field.value || '', false);
+                        }
+                        setIsSourceMode(false);
+                    } else {
+                        if (editor) {
+                            field.onChange(editor.getHTML());
+                        }
+                        setIsSourceMode(true);
+                    }
+                }, [isSourceMode, editor, field]);
+
+                const isFormattingDisabled = disabled || isSourceMode;
 
                 const toggleLink = useCallback(() => {
                     if (!editor || !enableLink) return;
@@ -566,6 +584,23 @@ export default function RichTextEditor({
                             >
                                 {renderToolbar && (
                                     <div className={styles.toolbar}>
+                                        {/* Source Code View / Edit Toggle Button */}
+                                        {enableSource && (
+                                            <div className={styles.toolbarGroup}>
+                                                <button
+                                                    type="button"
+                                                    onClick={toggleSourceMode}
+                                                    disabled={disabled}
+                                                    className={`${styles.sourceButton} ${isSourceMode ? styles.sourceButtonActive : ''} ${disabled ? styles.disabled : ''}`}
+                                                    title={isSourceMode ? 'Switch to Rich Text Editor' : 'View / Edit HTML Source Code'}
+                                                    aria-label="Source"
+                                                >
+                                                    <FiCode size={15} />
+                                                    <span>Source</span>
+                                                </button>
+                                                <span className={styles.toolbarDivider} />
+                                            </div>
+                                        )}
                                         {/* Font family - only if enabled */}
                                         {enableFontFamily && (
                                             <>
@@ -574,7 +609,7 @@ export default function RichTextEditor({
                                                         className={styles.select}
                                                         value={currentFontFamily}
                                                         onChange={(e) => setFontFamily(e.target.value)}
-                                                        disabled={disabled}
+                                                        disabled={isFormattingDisabled}
                                                     >
                                                         {FONT_FAMILIES.map((f) => (
                                                             <option key={f.value || 'default'} value={f.value}>
@@ -589,18 +624,18 @@ export default function RichTextEditor({
 
                                         {/* Text formatting - always available */}
                                         <div className={styles.toolbarGroup}>
-                                            <MenuButton isActive={isActive('bold')} onClick={actions.bold} icon={FiBold} label="Bold" disabled={disabled} />
-                                            <MenuButton isActive={isActive('italic')} onClick={actions.italic} icon={FiItalic} label="Italic" disabled={disabled} />
+                                            <MenuButton isActive={isActive('bold')} onClick={actions.bold} icon={FiBold} label="Bold" disabled={isFormattingDisabled} />
+                                            <MenuButton isActive={isActive('italic')} onClick={actions.italic} icon={FiItalic} label="Italic" disabled={isFormattingDisabled} />
                                             {enableUnderline && (
-                                                <MenuButton isActive={isActive('underline')} onClick={actions.underline} icon={FiUnderline} label="Underline" disabled={disabled} />
+                                                <MenuButton isActive={isActive('underline')} onClick={actions.underline} icon={FiUnderline} label="Underline" disabled={isFormattingDisabled} />
                                             )}
                                             {enableStrike && (
-                                                <MenuButton isActive={isActive('strike')} onClick={actions.strike} icon={FiMinus} label="Strikethrough" disabled={disabled} />
+                                                <MenuButton isActive={isActive('strike')} onClick={actions.strike} icon={FiMinus} label="Strikethrough" disabled={isFormattingDisabled} />
                                             )}
                                             {enableSubSuperscript && (
                                                 <>
-                                                    <MenuButton isActive={isActive('subscript')} onClick={actions.subscript} icon={FiCornerDownRight} label="Subscript" disabled={disabled} />
-                                                    <MenuButton isActive={isActive('superscript')} onClick={actions.superscript} icon={FiCornerUpLeft} label="Superscript" disabled={disabled} />
+                                                    <MenuButton isActive={isActive('subscript')} onClick={actions.subscript} icon={FiCornerDownRight} label="Subscript" disabled={isFormattingDisabled} />
+                                                    <MenuButton isActive={isActive('superscript')} onClick={actions.superscript} icon={FiCornerUpLeft} label="Superscript" disabled={isFormattingDisabled} />
                                                 </>
                                             )}
                                             <span className={styles.toolbarDivider} />
@@ -614,7 +649,7 @@ export default function RichTextEditor({
                                                         onSelect={setTextColorHandler}
                                                         currentColor={textColor}
                                                         label="Text Color"
-                                                        disabled={disabled}
+                                                        disabled={isFormattingDisabled}
                                                     />
                                                     <span className={styles.toolbarDivider} />
                                                 </div>
@@ -629,7 +664,7 @@ export default function RichTextEditor({
                                                         onSelect={setHighlightColorHandler}
                                                         currentColor={highlightColor}
                                                         label="Highlight Color"
-                                                        disabled={disabled}
+                                                        disabled={isFormattingDisabled}
                                                     />
                                                     <span className={styles.toolbarDivider} />
                                                 </div>
@@ -640,10 +675,10 @@ export default function RichTextEditor({
                                         {enableHeadings && (
                                             <>
                                                 <div className={styles.toolbarGroup}>
-                                                    <MenuButton isActive={isActive('heading', { level: 1 })} onClick={actions.heading1} icon={FiType} label="Heading 1" disabled={disabled} />
-                                                    <MenuButton isActive={isActive('heading', { level: 2 })} onClick={actions.heading2} icon={FiType} label="Heading 2" disabled={disabled} />
-                                                    <MenuButton isActive={isActive('heading', { level: 3 })} onClick={actions.heading3} icon={FiType} label="Heading 3" disabled={disabled} />
-                                                    <MenuButton isActive={isActive('heading', { level: 4 })} onClick={actions.heading4} icon={FiType} label="Heading 4" disabled={disabled} />
+                                                    <MenuButton isActive={isActive('heading', { level: 1 })} onClick={actions.heading1} icon={FiType} label="Heading 1" disabled={isFormattingDisabled} />
+                                                    <MenuButton isActive={isActive('heading', { level: 2 })} onClick={actions.heading2} icon={FiType} label="Heading 2" disabled={isFormattingDisabled} />
+                                                    <MenuButton isActive={isActive('heading', { level: 3 })} onClick={actions.heading3} icon={FiType} label="Heading 3" disabled={isFormattingDisabled} />
+                                                    <MenuButton isActive={isActive('heading', { level: 4 })} onClick={actions.heading4} icon={FiType} label="Heading 4" disabled={isFormattingDisabled} />
                                                     <span className={styles.toolbarDivider} />
                                                 </div>
                                             </>
@@ -653,9 +688,9 @@ export default function RichTextEditor({
                                         <div className={styles.toolbarGroup}>
                                             <DropdownMenu
                                                 trigger={
-                                                    <MenuButton isActive={isActive('bulletList')} onClick={() => { }} icon={FiList} label="Bullet List" disabled={disabled} />
+                                                    <MenuButton isActive={isActive('bulletList')} onClick={() => { }} icon={FiList} label="Bullet List" disabled={isFormattingDisabled} />
                                                 }
-                                                disabled={disabled}
+                                                disabled={isFormattingDisabled}
                                             >
                                                 {BULLET_STYLES.map((style) => (
                                                     <div
@@ -678,9 +713,9 @@ export default function RichTextEditor({
 
                                             <DropdownMenu
                                                 trigger={
-                                                    <MenuButton isActive={isActive('orderedList')} onClick={() => { }} icon={IoListCircleOutline} label="Ordered List" disabled={disabled} />
+                                                    <MenuButton isActive={isActive('orderedList')} onClick={() => { }} icon={IoListCircleOutline} label="Ordered List" disabled={isFormattingDisabled} />
                                                 }
-                                                disabled={disabled}
+                                                disabled={isFormattingDisabled}
                                             >
                                                 {NUMBERING_STYLES.map((style) => (
                                                     <div
@@ -700,10 +735,10 @@ export default function RichTextEditor({
                                         {(enableBlockquote || enableCodeBlock) && (
                                             <div className={styles.toolbarGroup}>
                                                 {enableBlockquote && (
-                                                    <MenuButton isActive={isActive('blockquote')} onClick={actions.blockquote} icon={FiType} label="Blockquote" disabled={disabled} />
+                                                    <MenuButton isActive={isActive('blockquote')} onClick={actions.blockquote} icon={FiType} label="Blockquote" disabled={isFormattingDisabled} />
                                                 )}
                                                 {enableCodeBlock && (
-                                                    <MenuButton isActive={isActive('codeBlock')} onClick={actions.codeBlock} icon={FiCode} label="Code Block" disabled={disabled} />
+                                                    <MenuButton isActive={isActive('codeBlock')} onClick={actions.codeBlock} icon={FiCode} label="Code Block" disabled={isFormattingDisabled} />
                                                 )}
                                                 <span className={styles.toolbarDivider} />
                                             </div>
@@ -712,10 +747,10 @@ export default function RichTextEditor({
                                         {/* Text Align - only if enabled */}
                                         {enableTextAlign && (
                                             <div className={styles.toolbarGroup}>
-                                                <MenuButton isActive={isActive('textAlign', { textAlign: 'left' })} onClick={actions.leftAlign} icon={FiAlignLeft} label="Align Left" disabled={disabled} />
-                                                <MenuButton isActive={isActive('textAlign', { textAlign: 'center' })} onClick={actions.centerAlign} icon={FiAlignCenter} label="Align Center" disabled={disabled} />
-                                                <MenuButton isActive={isActive('textAlign', { textAlign: 'right' })} onClick={actions.rightAlign} icon={FiAlignRight} label="Align Right" disabled={disabled} />
-                                                <MenuButton isActive={isActive('textAlign', { textAlign: 'justify' })} onClick={actions.justifyAlign} icon={FiAlignJustify} label="Justify" disabled={disabled} />
+                                                <MenuButton isActive={isActive('textAlign', { textAlign: 'left' })} onClick={actions.leftAlign} icon={FiAlignLeft} label="Align Left" disabled={isFormattingDisabled} />
+                                                <MenuButton isActive={isActive('textAlign', { textAlign: 'center' })} onClick={actions.centerAlign} icon={FiAlignCenter} label="Align Center" disabled={isFormattingDisabled} />
+                                                <MenuButton isActive={isActive('textAlign', { textAlign: 'right' })} onClick={actions.rightAlign} icon={FiAlignRight} label="Align Right" disabled={isFormattingDisabled} />
+                                                <MenuButton isActive={isActive('textAlign', { textAlign: 'justify' })} onClick={actions.justifyAlign} icon={FiAlignJustify} label="Justify" disabled={isFormattingDisabled} />
                                                 <span className={styles.toolbarDivider} />
                                             </div>
                                         )}
@@ -723,8 +758,8 @@ export default function RichTextEditor({
                                         {/* Tables - only if enabled */}
                                         {enableTables && (
                                             <div className={styles.toolbarGroup}>
-                                                <MenuButton isActive={isActive('table')} onClick={insertTable} icon={FiTable} label="Insert Table" disabled={disabled} />
-                                                <MenuButton isActive={false} onClick={deleteTable} icon={FiDelete} label="Delete Table" disabled={disabled} />
+                                                <MenuButton isActive={isActive('table')} onClick={insertTable} icon={FiTable} label="Insert Table" disabled={isFormattingDisabled} />
+                                                <MenuButton isActive={false} onClick={deleteTable} icon={FiDelete} label="Delete Table" disabled={isFormattingDisabled} />
                                                 <span className={styles.toolbarDivider} />
                                             </div>
                                         )}
@@ -733,10 +768,10 @@ export default function RichTextEditor({
                                         {(enableLink || enableImage) && (
                                             <div className={styles.toolbarGroup}>
                                                 {enableLink && (
-                                                    <MenuButton isActive={isActive('link')} onClick={toggleLink} icon={FiLink} label="Add Link" disabled={disabled} />
+                                                    <MenuButton isActive={isActive('link')} onClick={toggleLink} icon={FiLink} label="Add Link" disabled={isFormattingDisabled} />
                                                 )}
                                                 {enableImage && (
-                                                    <MenuButton isActive={isActive('image')} onClick={handleImageUpload} icon={FiImage} label="Insert Image" disabled={disabled} />
+                                                    <MenuButton isActive={isActive('image')} onClick={handleImageUpload} icon={FiImage} label="Insert Image" disabled={isFormattingDisabled} />
                                                 )}
                                                 <span className={styles.toolbarDivider} />
                                             </div>
@@ -745,7 +780,7 @@ export default function RichTextEditor({
                                         {/* Clear formatting - only if enabled */}
                                         {enableClearFormat && (
                                             <div className={styles.toolbarGroup}>
-                                                <MenuButton isActive={false} onClick={actions.clearFormat} icon={FiX} label="Clear Formatting" disabled={disabled} />
+                                                <MenuButton isActive={false} onClick={actions.clearFormat} icon={FiX} label="Clear Formatting" disabled={isFormattingDisabled} />
                                                 <span className={styles.toolbarDivider} />
                                             </div>
                                         )}
@@ -766,7 +801,23 @@ export default function RichTextEditor({
                                 )}
 
                                 <div className={`${styles.editorContainer} ${isExpanded ? styles.expanded : ''}`}>
-                                    <EditorContent editor={editor} />
+                                    {isSourceMode ? (
+                                        <textarea
+                                            className={`${styles.sourceTextarea} ${inputClassName}`}
+                                            value={field.value || ''}
+                                            onChange={(e) => field.onChange(e.target.value)}
+                                            disabled={disabled || readOnly}
+                                            placeholder="Enter HTML source code..."
+                                            style={{
+                                                minHeight: isExpanded ? '400px' : minHeight,
+                                                maxHeight: isExpanded ? 'none' : maxHeight,
+                                            }}
+                                            rows={10}
+                                            spellCheck={false}
+                                        />
+                                    ) : (
+                                        <EditorContent editor={editor} />
+                                    )}
                                 </div>
 
                                 {maxLength && (

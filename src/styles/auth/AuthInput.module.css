@@ -66,6 +66,15 @@
     border-color: var(--primary);
 }
 
+.input.inputError {
+    border-color: var(--destructive);
+}
+
+.input.inputError:focus {
+    border-color: var(--destructive);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--destructive) 20%, transparent);
+}
+
 .eyeButton {
     position: absolute;
     right: var(--spacing-3);

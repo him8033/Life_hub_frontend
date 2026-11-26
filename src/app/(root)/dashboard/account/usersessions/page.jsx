@@ -27,7 +27,7 @@ export default function UserSessionsPage() {
     const [debouncedSearch, setDebouncedSearch] = useState('');
     const [ordering, setOrdering] = useState('-created_at');
     const [filters, setFilters] = useState({
-        is_active: '',
+        status: '',
     });
 
     const [currentPage, setCurrentPage] = useState(1);
@@ -58,7 +58,7 @@ export default function UserSessionsPage() {
     const handleClearFilters = () => {
         setSearchTerm('');
         setDebouncedSearch('');
-        setFilters({ is_active: '' });
+        setFilters({ status: '' });
         setOrdering('-created_at');
         setCurrentPage(1);
     };
@@ -110,12 +110,13 @@ export default function UserSessionsPage() {
 
     const headerFilters = [
         {
-            value: filters.is_active,
-            onChange: (v) => handleFilterChange('is_active', v),
+            value: filters.status || '',
+            onChange: (v) => handleFilterChange('status', v),
             options: [
                 { value: '', label: 'All Status' },
-                { value: 'true', label: 'Active' },
-                { value: 'false', label: 'Revoked' },
+                { value: 'active', label: 'Active' },
+                { value: 'expired', label: 'Expired' },
+                { value: 'revoked', label: 'Revoked' },
             ],
         },
         {

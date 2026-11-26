@@ -23,6 +23,7 @@ import {
     FiLink,
     FiClock,
     FiMonitor,
+    FiMail,
     FiFileText,
     FiSettings,
     FiChevronDown,
@@ -110,6 +111,11 @@ const menuItems = [
                         label: 'User Sessions',
                         icon: <FiMonitor />,
                         href: ROUTES.DASHBOARD.ACCOUNT.USERSESSIONS,
+                    },
+                    {
+                        label: 'Email Templates',
+                        icon: <FiMail />,
+                        href: ROUTES.DASHBOARD.ACCOUNT.EMAILTEMPLATES,
                     },
                 ]
             },

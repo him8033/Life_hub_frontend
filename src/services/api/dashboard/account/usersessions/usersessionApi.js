@@ -20,6 +20,7 @@ export const usersessionApi = createApi({
                 method: "GET",
                 params: {
                     search: params.search,
+                    status: params.status,
                     is_active: params.is_active,
                     ordering: params.ordering,
                     page: params.page,
@@ -52,6 +53,15 @@ export const usersessionApi = createApi({
                 { type: "UserSession", id: usersession_id },
             ],
         }),
+
+        // Validate Current Session
+        validateSession: builder.mutation({
+            query: (session_id) => ({
+                url: "accounts/sessions/validate/",
+                method: "POST",
+                body: { session_id },
+            }),
+        }),
     }),
 });
 
@@ -59,4 +69,5 @@ export const {
     useGetUserSessionListQuery,
     useGetUserSessionDetailQuery,
     useRevokeUserSessionMutation,
+    useValidateSessionMutation,
 } = usersessionApi;

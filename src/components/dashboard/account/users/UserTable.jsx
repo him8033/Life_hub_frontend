@@ -3,13 +3,14 @@
 import tableStyles from '@/styles/common/TableStyles.module.css';
 import { formatDateTime } from '@/utils/date.utils';
 import Button from '@/components/common/buttons/Button';
-import { FaEdit, FaTrash, FaLock } from "react-icons/fa";
+import { FaEdit, FaTrash, FaLock, FaEye } from "react-icons/fa";
 
 export default function UserTable({
     users,
     onDelete,
     onUpdateStatus,
     onEdit,
+    onViewAnalytics,
     isLoading = false
 }) {
     if (!users || users.length === 0) {
@@ -49,9 +50,16 @@ export default function UserTable({
                                 </div>
                             </td>
                             <td>
-                                <span className={tableStyles.mutedText}>
-                                    {user.first_name} {user.last_name}
-                                </span>
+                                <div className={tableStyles.nameContainer}>
+                                    <span className={tableStyles.mainName}>
+                                        {[user.first_name, user.last_name].filter(Boolean).join(' ') || '—'}
+                                    </span>
+                                    {user.phone_number && (
+                                        <span className={tableStyles.subName}>
+                                            {user.phone_number}
+                                        </span>
+                                    )}
+                                </div>
                             </td>
                             <td>
                                 <div className={tableStyles.actionsContainer}>
@@ -74,6 +82,15 @@ export default function UserTable({
                             </td>
                             <td>
                                 <div className={tableStyles.actionsContainer}>
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        icon={<FaEye />}
+                                        onClick={() => !isLoading && onViewAnalytics && onViewAnalytics(user)}
+                                        disabled={isLoading}
+                                        className={tableStyles.iconButton}
+                                        title="View Analytics"
+                                    />
                                     <Button
                                         variant="outline"
                                         size="sm"

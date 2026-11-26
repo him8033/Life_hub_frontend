@@ -5,14 +5,44 @@
 
 import { z } from 'zod';
 
-// Create User Schema (basic format validation)
+const nameValidation = (fieldName) =>
+    z
+        .string()
+        .trim()
+        .min(1, `${fieldName} is required`)
+        .min(2, `${fieldName} must be at least 2 characters`)
+        .max(50, `${fieldName} must be 50 characters or less`)
+        .regex(/^[a-zA-Z\s]+$/, `${fieldName} can only contain letters and spaces`);
+
+const phoneValidation = z
+    .string()
+    .trim()
+    .optional()
+    .or(z.literal(''))
+    .refine(
+        (val) => !val || /^[6-9]\d{9}$/.test(val),
+        {
+            message: 'Enter a valid 10-digit Indian mobile number (e.g. 9876543210)',
+        }
+    );
+
+// Create User Schema (live format validation)
 export const createUserSchema = z.object({
-    email: z.string().email('Invalid email address'),
-    first_name: z.string().optional().or(z.literal('')),
-    last_name: z.string().optional().or(z.literal('')),
-    phone_number: z.string().optional().or(z.literal('')),
-    password: z.string().min(8, 'Password must be at least 8 characters'),
-    confirm_password: z.string().min(8, 'Confirm password is required'),
+    email: z
+        .string()
+        .trim()
+        .min(1, 'Email is required')
+        .email('Invalid email address'),
+    first_name: nameValidation('First name'),
+    last_name: nameValidation('Last name'),
+    phone_number: phoneValidation,
+    password: z
+        .string()
+        .min(1, 'Password is required')
+        .min(8, 'Password must be at least 8 characters'),
+    confirm_password: z
+        .string()
+        .min(1, 'Confirm password is required'),
     roles: z.array(z.string()).optional(),
     send_email: z.boolean().optional(),
 }).refine(
@@ -23,15 +53,27 @@ export const createUserSchema = z.object({
     }
 );
 
-// Edit User Schema (basic format validation)
+// Edit User Schema (live format validation)
 export const editUserSchema = z.object({
-    email: z.string().email('Invalid email address').optional(),
-    first_name: z.string().optional().or(z.literal('')),
-    last_name: z.string().optional().or(z.literal('')),
-    phone_number: z.string().optional().or(z.literal('')),
+    email: z
+        .string()
+        .trim()
+        .email('Invalid email address')
+        .optional()
+        .or(z.literal('')),
+    first_name: nameValidation('First name'),
+    last_name: nameValidation('Last name'),
+    phone_number: phoneValidation,
     roles: z.array(z.string()).optional(),
-    new_password: z.string().min(8, 'Password must be at least 8 characters').optional().or(z.literal('')),
-    confirm_password: z.string().min(8, 'Confirm password is required').optional().or(z.literal('')),
+    new_password: z
+        .string()
+        .min(8, 'Password must be at least 8 characters')
+        .optional()
+        .or(z.literal('')),
+    confirm_password: z
+        .string()
+        .optional()
+        .or(z.literal('')),
     send_email: z.boolean().optional(),
 }).refine(
     (data) => {

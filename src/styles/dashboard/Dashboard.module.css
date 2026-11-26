@@ -1,21 +1,610 @@
-/* Dashboard Layout */
-.dashboardLayout {
+/* Dashboard.module.css
+   Uses centralized globals.css tokens exclusively — zero hardcoded hex/rgb values.
+*/
+
+/* ── Page shell ─────────────────────────────────────────── */
+.page {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    background-color: #f5f7fa;
+    gap: var(--spacing-unit-6);
+    padding: var(--spacing-unit-4) var(--spacing-unit-6) var(--spacing-unit-10);
+    min-height: 100%;
+    background: var(--background);
+    color: var(--foreground);
 }
 
-/* Main Content Area */
-.mainContent {
+.header {
     display: flex;
-    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-unit-4);
+    padding-bottom: var(--spacing-unit-4);
+    border-bottom: 1px solid var(--border);
 }
 
-/* Content Area */
-.content {
-    flex: 1;
-    padding: 2rem;
-    overflow-y: auto;
-    min-height: calc(100vh - 70px);
+.headerLeft {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-unit-1);
+}
+
+.headerTitleRow {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-unit-3);
+    flex-wrap: wrap;
+}
+
+.headerTitleRow h1 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--foreground);
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.roleBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-xl);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    background: color-mix(in srgb, var(--primary) 15%, transparent);
+    color: var(--primary);
+    border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.headerLeft p {
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
+    margin: 0;
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-unit-3);
+    flex-wrap: wrap;
+}
+
+/* ── KPI cards row ──────────────────────────────────────── */
+.kpiGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: var(--spacing-unit-4);
+}
+
+.kpiCard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-unit-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-unit-2);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm-value);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.kpiCard:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md-value);
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+}
+
+.kpiCardAccent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--primary);
+}
+
+.kpiCardAccentSuccess {
+    background: var(--success);
+}
+
+.kpiCardAccentWarning {
+    background: var(--warning);
+}
+
+.kpiCardAccentDestructive {
+    background: var(--destructive);
+}
+
+.kpiCardAccentInfo {
+    background: var(--info);
+}
+
+.kpiCardAccentSecondary {
+    background: var(--secondary-500);
+}
+
+.kpiHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-unit-2);
+}
+
+.kpiLabel {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted-foreground);
+}
+
+.kpiIconWrap {
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-base);
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.kpiIconSuccess {
+    background: color-mix(in srgb, var(--success) 12%, transparent);
+    color: var(--success);
+}
+
+.kpiIconWarning {
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+    color: var(--warning);
+}
+
+.kpiIconDestructive {
+    background: color-mix(in srgb, var(--destructive) 12%, transparent);
+    color: var(--destructive);
+}
+
+.kpiIconInfo {
+    background: color-mix(in srgb, var(--info) 12%, transparent);
+    color: var(--info);
+}
+
+.kpiValue {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    color: var(--foreground);
+    line-height: 1.1;
+}
+
+.kpiSub {
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+}
+
+/* ── Sections ───────────────────────────────────────────── */
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-unit-4);
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-unit-3);
+    padding-bottom: var(--spacing-unit-2);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.sectionTitle {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+}
+
+.sectionLink {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-unit-1);
+    transition: opacity 0.15s ease;
+}
+
+.sectionLink:hover {
+    text-decoration: underline;
+}
+
+/* ── Grids & Cards ──────────────────────────────────────── */
+.trendGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: var(--spacing-unit-5);
+}
+
+.chartGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-unit-5);
+}
+
+.twoColGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: var(--spacing-unit-5);
+}
+
+.hubGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--spacing-unit-4);
+}
+
+.chartCard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-unit-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-unit-3);
+    box-shadow: var(--shadow-sm-value);
+}
+
+.chartCardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-unit-2);
+}
+
+.chartCardHeader h3 {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--foreground);
+    margin: 0;
+}
+
+.chartMeta {
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+    font-weight: 600;
+}
+
+.chartWrapper {
+    width: 100%;
+    height: 230px;
+}
+
+.emptyChart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 180px;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+}
+
+/* ── Hub summary cards ──────────────────────────────────── */
+.hubCard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-unit-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-unit-4);
+    box-shadow: var(--shadow-sm-value);
+}
+
+.hubCardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-unit-2);
+}
+
+.hubTitleWrap {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-unit-2);
+    font-weight: 700;
+    font-size: var(--text-base);
+    color: var(--foreground);
+}
+
+.hubStats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: var(--spacing-unit-3);
+}
+
+.hubStatItem {
+    background: var(--muted);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-unit-3);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hubStatValue {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--foreground);
+}
+
+.hubStatLabel {
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+}
+
+/* ── Tables & Activity Feed ─────────────────────────────── */
+.tableResponsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.topUsersTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+}
+
+.topUsersTable th {
+    text-align: left;
+    padding: var(--spacing-unit-2) var(--spacing-unit-3);
+    color: var(--muted-foreground);
+    font-weight: 600;
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+}
+
+.topUsersTable td {
+    padding: var(--spacing-unit-3);
+    border-bottom: 1px solid var(--border);
+    color: var(--foreground);
+    vertical-align: middle;
+}
+
+.topUsersTable tr:last-child td {
+    border-bottom: none;
+}
+
+.rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--muted);
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    font-weight: 700;
+}
+
+.rankTop {
+    background: color-mix(in srgb, var(--primary) 18%, transparent);
+    color: var(--primary);
+}
+
+.userCell {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.userCellName {
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+.userCellEmail {
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+}
+
+.loginCount {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-xl);
+    background: color-mix(in srgb, var(--primary) 15%, transparent);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: var(--text-xs);
+}
+
+.activityList {
+    display: flex;
+    flex-direction: column;
+}
+
+.activityRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-unit-3);
+    padding: var(--spacing-unit-3) 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.activityRow:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.activityLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.activityEmail {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--foreground);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.activityMeta {
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+}
+
+.activityRight {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.activityTime {
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+}
+
+.statusBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.55rem;
+    border-radius: var(--radius-xl);
+    font-size: var(--text-xs);
+    font-weight: 600;
+}
+
+.statusSuccess {
+    background: color-mix(in srgb, var(--success) 15%, transparent);
+    color: var(--success);
+}
+
+.statusFailed {
+    background: color-mix(in srgb, var(--destructive) 15%, transparent);
+    color: var(--destructive);
+}
+
+.statusWarning {
+    background: color-mix(in srgb, var(--warning) 15%, transparent);
+    color: var(--warning);
+}
+
+/* ── Quick Actions (User Dashboard) ─────────────────────── */
+.quickLinksGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: var(--spacing-unit-3);
+}
+
+.quickLinkCard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-unit-4);
+    text-decoration: none;
+    color: var(--foreground);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-unit-3);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quickLinkCard:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm-value);
+}
+
+.quickLinkLeft {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-unit-3);
+}
+
+.quickLinkIcon {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-base);
+    flex-shrink: 0;
+}
+
+.quickLinkTitle {
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+.quickLinkSub {
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+}
+
+/* ── Tooltip customization ──────────────────────────────── */
+.tooltip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-unit-2) var(--spacing-unit-3);
+    font-size: var(--text-xs);
+    color: var(--foreground);
+    box-shadow: var(--shadow-md-value);
+}
+
+.tooltipTitle {
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--foreground);
+}
+
+.emptyTableCell {
+    text-align: center;
+    color: var(--muted-foreground);
+    padding: var(--spacing-unit-6);
+}
+
+/* ── Loading / Error ────────────────────────────────────── */
+.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 360px;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .page {
+        padding: var(--spacing-unit-3);
+    }
+
+    .trendGrid,
+    .chartGrid,
+    .twoColGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .kpiValue {
+        font-size: var(--text-2xl);
+    }
 }

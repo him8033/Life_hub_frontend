@@ -35,6 +35,8 @@ const RegisterPage = () => {
             password2: "",
             tc: false,
         },
+        mode: "onChange",
+        reValidateMode: "onChange",
     }); //TODO: handle zod errors in form
 
     const handleRegisterSubmit = async (data) => {

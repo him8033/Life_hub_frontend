@@ -20,6 +20,7 @@ export const otpApi = createApi({
                 method: "GET",
                 params: {
                     search: params.search,
+                    status: params.status,
                     is_used: params.is_used,
                     purpose: params.purpose,
                     ordering: params.ordering,

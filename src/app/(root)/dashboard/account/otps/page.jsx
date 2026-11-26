@@ -9,6 +9,9 @@ import TableLayout from '@/components/common/table/TableLayout';
 import {
     useGetOTPListQuery,
 } from '@/services/api/dashboard/account/otps/otpApi';
+import {
+    useGetOTPPurposeListQuery,
+} from '@/services/api/dashboard/account/otppurposes/otppurposeApi';
 import Loader from '@/components/common/Loader';
 import ErrorState from '@/components/common/ErrorState';
 import { extractErrorMessage } from '@/utils/errorHandler';
@@ -19,7 +22,7 @@ export default function OTPsPage() {
     const [debouncedSearch, setDebouncedSearch] = useState('');
     const [ordering, setOrdering] = useState('-created_at');
     const [filters, setFilters] = useState({
-        is_used: '',
+        status: '',
         purpose: '',
     });
 
@@ -32,6 +35,12 @@ export default function OTPsPage() {
         ordering,
         search: debouncedSearch,
         ...filters,
+    });
+
+    const { data: purposesData } = useGetOTPPurposeListQuery({
+        page: 1,
+        page_size: 100,
+        ordering: 'name',
     });
 
     useEffect(() => {
@@ -50,7 +59,7 @@ export default function OTPsPage() {
     const handleClearFilters = () => {
         setSearchTerm('');
         setDebouncedSearch('');
-        setFilters({ is_used: '', purpose: '' });
+        setFilters({ status: '', purpose: '' });
         setOrdering('-created_at');
         setCurrentPage(1);
     };
@@ -58,6 +67,14 @@ export default function OTPsPage() {
     const activeFilterCount = Object.values(filters).filter(Boolean).length;
 
     const otps = data?.data?.results || data?.results || [];
+    const purposesList = purposesData?.data?.results || purposesData?.results || purposesData?.data || [];
+    const purposeOptions = [
+        { value: '', label: 'All Purposes' },
+        ...(Array.isArray(purposesList)
+            ? purposesList.map((p) => ({ value: p.slug, label: p.name }))
+            : []),
+    ];
+
     const pagination = data?.data?.pagination || {};
     const totalCount = pagination.total ?? data?.data?.count ?? data?.count ?? 0;
     const totalPages = pagination.total_pages ?? Math.max(1, Math.ceil(totalCount / pageSize));
@@ -72,23 +89,21 @@ export default function OTPsPage() {
 
     const headerFilters = [
         {
-            value: filters.is_used,
-            onChange: (v) => handleFilterChange('is_used', v),
+            value: filters.status,
+            onChange: (v) => handleFilterChange('status', v),
             options: [
                 { value: '', label: 'All Status' },
-                { value: 'true', label: 'Used' },
-                { value: 'false', label: 'Pending' },
+                { value: 'used', label: 'Used' },
+                { value: 'pending', label: 'Pending' },
+                { value: 'expired', label: 'Expired' },
+                { value: 'failed', label: 'Failed' },
+                { value: 'invalidated', label: 'Invalidated' },
             ],
         },
         {
             value: filters.purpose,
             onChange: (v) => handleFilterChange('purpose', v),
-            options: [
-                { value: '', label: 'All Purposes' },
-                { value: 'email-verification', label: 'Email Verification' },
-                { value: 'password-reset', label: 'Password Reset' },
-                { value: 'phone-verification', label: 'Phone Verification' },
-            ],
+            options: purposeOptions,
         },
         {
             value: ordering,

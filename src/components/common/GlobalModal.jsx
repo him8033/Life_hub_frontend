@@ -29,13 +29,16 @@ export default function GlobalModal({
     onSubmit,
     size = 'md',
     variant = 'default',
+    mode = 'onChange',
+    reValidateMode = 'onChange',
     children,
     onClose,
 }) {
     const methods = useForm({
         resolver: schema ? zodResolver(schema) : undefined,
         defaultValues,
-        mode: 'onBlur',
+        mode,
+        reValidateMode,
     });
 
     const {

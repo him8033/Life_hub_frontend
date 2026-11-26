@@ -129,6 +129,8 @@ export const ROUTES = {
             OTPS: defineRoute("/dashboard/account/otps", "admin"),
             USERSESSIONS: defineRoute("/dashboard/account/usersessions", "admin"),
             ROLEPERMISSIONS: defineRoute("/dashboard/account/rolepermissions", "admin"),
+            EMAILTEMPLATES: defineRoute("/dashboard/account/emailtemplates", "admin"),
+            EMAILTEMPLATE_EDIT: (id) => `/dashboard/account/emailtemplates/edit/${id}`,
         },
 
         TRAVELSPOT: {

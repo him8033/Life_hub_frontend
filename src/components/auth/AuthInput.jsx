@@ -47,7 +47,9 @@ export default function AuthInput({
         <FormField
             control={control}
             name={name}
-            render={({ field }) => (
+            render={({ field, fieldState }) => {
+                const hasError = !!fieldState?.error;
+                return (
                 <FormItem className={`${styles.formItem} ${className}`}>
                     {/* Label Row with Character Counter */}
                     {label && (
@@ -74,7 +76,7 @@ export default function AuthInput({
                                 autoComplete={autoComplete}
                                 maxLength={maxLength}
                                 pattern={pattern}
-                                className={`${styles.input} ${field.value ? styles.hasValue : ''}`}
+                                className={`${styles.input} ${field.value ? styles.hasValue : ''} ${hasError ? styles.inputError : ''}`}
                                 {...field}
                                 value={field.value || ''}
                             />
@@ -103,7 +105,7 @@ export default function AuthInput({
                     {/* Error Message */}
                     <FormMessage className={styles.errorMessage} />
                 </FormItem>
-            )}
+            );}}
         />
     );
 }

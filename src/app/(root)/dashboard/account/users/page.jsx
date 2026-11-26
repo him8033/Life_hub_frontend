@@ -11,6 +11,7 @@ import {
 } from 'react-icons/fi';
 import TableLayout from '@/components/common/table/TableLayout';
 import UserTable from '@/components/dashboard/account/users/UserTable';
+import UserAnalyticsModal from '@/components/dashboard/account/users/UserAnalyticsModal';
 import {
     useGetUserListQuery,
     useCreateUserMutation,
@@ -50,6 +51,9 @@ export default function UsersPage() {
 
     // Form ref for backend error handling
     const formRef = useRef(null);
+
+    // Analytics modal state
+    const [analyticsUser, setAnalyticsUser] = useState(null);
 
     // ---------- Search / sort / filters ----------
     const [searchTerm, setSearchTerm] = useState('');
@@ -158,16 +162,18 @@ export default function UsersPage() {
                     name: 'first_name',
                     label: 'First Name',
                     placeholder: 'Enter first name',
+                    required: true,
                 },
                 {
                     name: 'last_name',
                     label: 'Last Name',
                     placeholder: 'Enter last name',
+                    required: true,
                 },
                 {
                     name: 'phone_number',
                     label: 'Phone Number',
-                    placeholder: 'Enter phone number',
+                    placeholder: 'Enter 10-digit mobile number (e.g. 9876543210)',
                 },
                 {
                     name: 'password',
@@ -273,16 +279,18 @@ export default function UsersPage() {
                     name: 'first_name',
                     label: 'First Name',
                     placeholder: 'Enter first name',
+                    required: true,
                 },
                 {
                     name: 'last_name',
                     label: 'Last Name',
                     placeholder: 'Enter last name',
+                    required: true,
                 },
                 {
                     name: 'phone_number',
                     label: 'Phone Number',
-                    placeholder: 'Enter phone number',
+                    placeholder: 'Enter 10-digit mobile number (e.g. 9876543210)',
                 },
                 {
                     name: 'roles',
@@ -631,8 +639,16 @@ export default function UsersPage() {
                     onEdit={handleEditUser}
                     onUpdateStatus={handleUpdateStatus}
                     onDelete={handleDeleteUser}
+                    onViewAnalytics={(user) => setAnalyticsUser(user)}
                 />
             </TableLayout>
+
+            {/* User Analytics Modal */}
+            <UserAnalyticsModal
+                isOpen={!!analyticsUser}
+                user={analyticsUser}
+                onClose={() => setAnalyticsUser(null)}
+            />
         </div>
     );
 }

@@ -17,6 +17,8 @@ import { loginhistoryApi } from "@/services/api/dashboard/account/loginhistory/l
 import { otpApi } from "@/services/api/dashboard/account/otps/otpApi";
 import { usersessionApi } from "@/services/api/dashboard/account/usersessions/usersessionApi";
 import { rolepermissionApi } from "@/services/api/dashboard/account/rolepermissions/rolepermissionApi";
+import { emailTemplateApi } from "@/services/api/dashboard/account/emailtemplates/emailTemplateApi";
+import { dashboardApi } from "@/services/api/dashboard/dashboardApi";
 
 export const store = configureStore({
   reducer: {
@@ -37,6 +39,8 @@ export const store = configureStore({
     [otpApi.reducerPath]: otpApi.reducer,
     [usersessionApi.reducerPath]: usersessionApi.reducer,
     [rolepermissionApi.reducerPath]: rolepermissionApi.reducer,
+    [emailTemplateApi.reducerPath]: emailTemplateApi.reducer,
+    [dashboardApi.reducerPath]: dashboardApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({ serializableCheck: false }).concat(
@@ -57,6 +61,8 @@ export const store = configureStore({
       otpApi.middleware,
       usersessionApi.middleware,
       rolepermissionApi.middleware,
+      emailTemplateApi.middleware,
+      dashboardApi.middleware,
     ),
   devTools: process.env.NODE_ENV !== "production",
 });

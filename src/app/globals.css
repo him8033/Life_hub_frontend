@@ -117,6 +117,7 @@
   --success: #10b981;
   --error: #dc2626;
   --warning: #f59e0b;
+  --info: #0ea5e9;
 
   /* Text colors (semantic aliases) */
   --text-primary: var(--gray-800);
@@ -190,11 +191,12 @@
   --border: var(--gray-200);
   --input: var(--gray-200);
   --ring: var(--primary-500);
-  --chart-1: var(--primary-500);
-  --chart-2: var(--secondary-500);
-  --chart-3: var(--gray-600);
-  --chart-4: var(--gray-400);
-  --chart-5: var(--gray-300);
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: var(--warning);
+  --chart-4: var(--secondary-500);
+  --chart-5: var(--info);
+  --chart-6: var(--destructive);
   --sidebar: #ffffff;
   --sidebar-foreground: var(--gray-800);
   --sidebar-primary: var(--primary-500);
@@ -235,6 +237,7 @@
   --error: #ef4444;
   /* slightly brighter red */
   --warning: #f59e0b;
+  --info: #38bdf8;
 
   /* Text aliases using the new grayscale */
   --text-primary: var(--gray-800);
@@ -265,6 +268,12 @@
   --border: var(--gray-300);
   --input: var(--gray-300);
   --ring: var(--primary-500);
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: var(--warning);
+  --chart-4: var(--secondary-500);
+  --chart-5: var(--info);
+  --chart-6: var(--destructive);
   --sidebar: var(--gray-100);
   --sidebar-foreground: var(--gray-800);
   --sidebar-primary: var(--primary-500);

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { FiLock, FiArrowRight, FiArrowLeft, FiMail } from "react-icons/fi";
 import AuthLayout from "@/components/auth/AuthLayout";
 import AuthForm from "@/components/auth/AuthForm";
@@ -24,12 +25,15 @@ const ResetPasswordPage = () => {
     const [resetPassword, { isLoading }] = useResetPasswordMutation();
 
     const methods = useForm({
+        resolver: zodResolver(resetPasswordSchema),
         defaultValues: {
             email: resetEmail || "",
             confirm_token: confirmToken || "",
             password: "",
             password2: "",
         },
+        mode: "onChange",
+        reValidateMode: "onChange",
     });
 
     useEffect(() => {

@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { verifyOtpSchema } from "@/lib/validations/auth/zodSchema";
 import { FiRefreshCw, FiArrowRight, FiMail, FiArrowLeft } from "react-icons/fi";
 
 // Auth Components
@@ -38,12 +40,15 @@ const VerifyOTPContent = () => {
     const isEmailVerification = effectivePurpose === "email_verification";
 
     const methods = useForm({
+        resolver: zodResolver(verifyOtpSchema),
         defaultValues: {
             email: effectiveEmail,
             otp_code: "",
             purpose: effectivePurpose,
             reset_token: resetToken || "",
         },
+        mode: "onChange",
+        reValidateMode: "onChange",
     });
 
     useEffect(() => {

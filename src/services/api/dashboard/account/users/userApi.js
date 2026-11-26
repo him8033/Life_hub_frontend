@@ -41,6 +41,17 @@ export const userApi = createApi({
             ],
         }),
 
+        // User Analytics
+        getUserAnalytics: builder.query({
+            query: (user_id) => ({
+                url: `accounts/users/${user_id}/analytics/`,
+                method: "GET",
+            }),
+            providesTags: (result, error, user_id) => [
+                { type: "User", id: `analytics-${user_id}` },
+            ],
+        }),
+
         // Create User
         createUser: builder.mutation({
             query: (data) => ({
@@ -92,6 +103,8 @@ export const userApi = createApi({
 export const {
     useGetUserListQuery,
     useGetUserDetailQuery,
+    useGetUserAnalyticsQuery,
+    useLazyGetUserAnalyticsQuery,
     useCreateUserMutation,
     useEditUserMutation,
     useUpdateUserStatusMutation,

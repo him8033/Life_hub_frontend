@@ -29,6 +29,8 @@ const ForgotPasswordPage = () => {
         defaultValues: {
             email: "",
         },
+        mode: "onChange",
+        reValidateMode: "onChange",
     });
 
     const handleForgotSubmit = async (data) => {

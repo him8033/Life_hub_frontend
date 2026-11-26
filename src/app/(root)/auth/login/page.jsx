@@ -34,6 +34,8 @@ const LoginPage = () => {
             password: "",
             rememberMe: false,
         },
+        mode: "onChange",
+        reValidateMode: "onChange",
     });
 
     const handleLoginSubmit = async (data) => {
