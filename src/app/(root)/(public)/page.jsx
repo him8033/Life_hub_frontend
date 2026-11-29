@@ -1,149 +1,191 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import styles from '@/styles/pages/Landing.module.css';
-import { ROUTES } from '@/routes/routes.constants';
-import { tokenService } from '@/services/auth/token.service';
+/**
+ * Root Home Page (`/`)
+ * Follows the 15-section business blueprint with live LifeHub data,
+ * architectural texture surfaces, scroll-triggered framer-motion reveals,
+ * and a 01..15 progress navigator dock.
+ */
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
+import { FiArrowRight, FiCheckCircle, FiCompass } from "react-icons/fi";
+
+import Button from "@/components/common/buttons/Button";
+import { ROUTES } from "@/routes/routes.constants";
+import { tokenService } from "@/services/auth/token.service";
+import { useGetPublicHomeSummaryQuery } from "@/services/api/publicApi";
+import {
+    DEFAULT_PUBLIC_SUMMARY,
+    SECTION_STEPS,
+} from "@/components/landing/LandingData";
+import {
+    HeroInteractiveMockup,
+    SectionProgressDock,
+} from "@/components/landing/LandingPrimitives";
+import {
+    AboutSection,
+    ContactSection,
+    FaqSection,
+    NumbersSection,
+    PlansSection,
+    ProcessSection,
+    ServicesSection,
+    ShowcaseSection,
+    TeamSection,
+    TestimonialsSection,
+    TrustedSection,
+    WhyChooseSection,
+} from "@/components/landing/LandingSections";
+import styles from "@/styles/pages/Landing.module.css";
 
 export default function LandingPage() {
-  const router = useRouter();
+    const router = useRouter();
+    const [activeStep, setActiveStep] = useState("02");
+    const { data: summaryResponse } = useGetPublicHomeSummaryQuery();
 
-  const handleGetStarted = () => {
-    const isAuthenticated = tokenService.get();
-    if (isAuthenticated) {
-      router.push(ROUTES.DASHBOARD.HOME);
-    } else {
-      router.push(ROUTES.AUTH.REGISTER);
-    }
-  };
+    const summary = summaryResponse?.data || DEFAULT_PUBLIC_SUMMARY;
+    const stats = summary.stats || DEFAULT_PUBLIC_SUMMARY.stats;
+    const featuredSpots =
+        summary.featured_spots?.length > 0
+            ? summary.featured_spots
+            : DEFAULT_PUBLIC_SUMMARY.featured_spots;
+    const popularCategories =
+        summary.popular_categories?.length > 0
+            ? summary.popular_categories
+            : DEFAULT_PUBLIC_SUMMARY.popular_categories;
 
-  const handleExploreSpots = () => {
-    router.push(ROUTES.PUBLIC.TRAVELSPOTS);
-  };
+    // Highlight active section pill cleanly while scrolling
+    useEffect(() => {
+        const nodes = Array.from(document.querySelectorAll("[data-landing-section]"));
+        if (nodes.length === 0) return;
 
-  return (
-    <div className={styles.landingContainer}>
-      {/* Hero Section */}
-      <section className={styles.heroSection}>
-        <div className={styles.heroContent}>
-          <h1 className={styles.heroTitle}>
-            Discover, Manage & Share
-            <span className={styles.highlight}> Amazing Travel Experiences</span>
-          </h1>
-          <p className={styles.heroDescription}>
-            LifeHub helps you explore breathtaking travel destinations, manage your favorite spots,
-            and share your experiences with fellow travelers worldwide.
-          </p>
-          <div className={styles.heroButtons}>
-            <button
-              onClick={handleGetStarted}
-              className={styles.primaryButton}
-            >
-              Get Started Free
-            </button>
-            <button
-              onClick={handleExploreSpots}
-              className={styles.secondaryButton}
-            >
-              Explore Travel Spots
-            </button>
-          </div>
-        </div>
-        <div className={styles.heroImage}>
-          {/* Placeholder for hero image */}
-          <div className={styles.imagePlaceholder}>
-            <div className={styles.floatingElement} style={{ '--delay': '0s' }}>✈️</div>
-            <div className={styles.floatingElement} style={{ '--delay': '0.5s' }}>🗺️</div>
-            <div className={styles.floatingElement} style={{ '--delay': '1s' }}>🏔️</div>
-            <div className={styles.floatingElement} style={{ '--delay': '1.5s' }}>🏖️</div>
-            <div className={styles.floatingElement} style={{ '--delay': '2s' }}>🏛️</div>
-          </div>
-        </div>
-      </section>
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const visible = entries
+                    .filter((entry) => entry.isIntersecting)
+                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+                if (visible.length > 0) {
+                    const num = visible[0].target.getAttribute("data-landing-section");
+                    if (num) setActiveStep(num);
+                }
+            },
+            { rootMargin: "-20% 0px -55% 0px", threshold: [0.1, 0.35] }
+        );
 
-      {/* Features Section */}
-      <section className={styles.featuresSection}>
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Why Choose LifeHub?</h2>
-          <p className={styles.sectionDescription}>
-            Our platform offers everything you need for your travel journey
-          </p>
-        </div>
-        <div className={styles.featuresGrid}>
-          <div className={styles.featureCard}>
-            <div className={styles.featureIcon}>🗺️</div>
-            <h3 className={styles.featureTitle}>Discover Destinations</h3>
-            <p className={styles.featureDescription}>
-              Explore thousands of travel spots with detailed information, photos, and reviews.
-            </p>
-          </div>
-          <div className={styles.featureCard}>
-            <div className={styles.featureIcon}>📝</div>
-            <h3 className={styles.featureTitle}>Manage Your Spots</h3>
-            <p className={styles.featureDescription}>
-              Create, organize, and track your favorite travel destinations in one place.
-            </p>
-          </div>
-          <div className={styles.featureCard}>
-            <div className={styles.featureIcon}>🤝</div>
-            <h3 className={styles.featureTitle}>Share Experiences</h3>
-            <p className={styles.featureDescription}>
-              Share your travel experiences and recommendations with our community.
-            </p>
-          </div>
-          <div className={styles.featureCard}>
-            <div className={styles.featureIcon}>📍</div>
-            <h3 className={styles.featureTitle}>Detailed Info</h3>
-            <p className={styles.featureDescription}>
-              Get complete information including location, coordinates, and travel tips.
-            </p>
-          </div>
-        </div>
-      </section>
+        nodes.forEach((node) => observer.observe(node));
+        return () => observer.disconnect();
+    }, []);
 
-      {/* CTA Section */}
-      <section className={styles.ctaSection}>
-        <div className={styles.ctaContent}>
-          <h2 className={styles.ctaTitle}>Ready to Start Your Travel Journey?</h2>
-          <p className={styles.ctaDescription}>
-            Join thousands of travelers who use LifeHub to discover and manage their favorite destinations.
-          </p>
-          <div className={styles.ctaButtons}>
-            <button
-              onClick={handleGetStarted}
-              className={styles.ctaPrimaryButton}
-            >
-              Create Free Account
-            </button>
-            <Link href={ROUTES.PUBLIC.TRAVELSPOTS} className={styles.ctaLink}>
-              Browse Travel Spots →
-            </Link>
-          </div>
-        </div>
-      </section>
+    const handleGetStarted = () => {
+        const tokenData = tokenService.get();
+        if (tokenData?.access && tokenData?.user) {
+            router.push(ROUTES.DASHBOARD.HOME);
+        } else {
+            router.push(ROUTES.AUTH.REGISTER);
+        }
+    };
 
-      {/* Stats Section */}
-      <section className={styles.statsSection}>
-        <div className={styles.statsGrid}>
-          <div className={styles.statItem}>
-            <div className={styles.statNumber}>1000+</div>
-            <div className={styles.statLabel}>Travel Spots</div>
-          </div>
-          <div className={styles.statItem}>
-            <div className={styles.statNumber}>5000+</div>
-            <div className={styles.statLabel}>Happy Travelers</div>
-          </div>
-          <div className={styles.statItem}>
-            <div className={styles.statNumber}>50+</div>
-            <div className={styles.statLabel}>Cities Covered</div>
-          </div>
-          <div className={styles.statItem}>
-            <div className={styles.statNumber}>24/7</div>
-            <div className={styles.statLabel}>Support Available</div>
-          </div>
+    const handleExploreSpots = () => {
+        router.push(ROUTES.PUBLIC.TRAVELSPOTS);
+    };
+
+    return (
+        <div className={styles.landingRoot} id="top">
+            {/* Ambient subtle animated background texture & gradient mesh */}
+            <div className={styles.ambientGlow} aria-hidden="true">
+                <div className={styles.glowOrbOne} />
+                <div className={styles.glowOrbTwo} />
+                <div className={styles.glowOrbThree} />
+            </div>
+
+            <div className={styles.pageContent}>
+                {/* ── Section 02: The Hero (First Impression in 5 Seconds) ── */}
+                <section id="hero" data-landing-section="02" className={styles.heroSection}>
+                    <div className={styles.heroGrid}>
+                        <motion.div
+                            className={styles.heroCopy}
+                            initial={{ opacity: 0, y: 18 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.45 }}
+                        >
+                            <span className={styles.heroBadgeRow}>
+                                <span className={styles.pulseDot} />
+                                All-in-One India Platform · Travel · Geo · Career
+                            </span>
+
+                            <h1 className={styles.heroTitle}>
+                                Explore India, showcase your{" "}
+                                <span className={styles.italicAccent}>craft.</span>
+                            </h1>
+
+                            <p className={styles.heroDescription}>
+                                Discover {Number(stats.total_spots || 1385).toLocaleString("en-IN")}+ curated travel
+                                destinations, search {Number(stats.total_pincodes || 673526).toLocaleString("en-IN")}{" "}
+                                verified pincodes, and build PDF resumes &amp; live portfolios in one unified hub.
+                            </p>
+
+                            <div className={styles.heroCtaRow}>
+                                <Button
+                                    variant="primary"
+                                    size="lg"
+                                    onClick={handleGetStarted}
+                                    icon={<FiArrowRight />}
+                                    iconPosition="right"
+                                >
+                                    Get Started Free
+                                </Button>
+                                <Button
+                                    variant="outline"
+                                    size="lg"
+                                    onClick={handleExploreSpots}
+                                    icon={<FiCompass />}
+                                >
+                                    Explore Travel Spots
+                                </Button>
+                            </div>
+
+                            <div className={styles.heroProofRow}>
+                                <span className={styles.heroProofItem}>
+                                    <FiCheckCircle className={styles.heroProofIcon} size={15} />
+                                    {stats.total_states || 36} States &amp; UTs Indexed
+                                </span>
+                                <span className={styles.heroProofItem}>
+                                    <FiCheckCircle className={styles.heroProofIcon} size={15} />
+                                    Free Resume PDFs &amp; Portfolios
+                                </span>
+                                <span className={styles.heroProofItem}>
+                                    <FiCheckCircle className={styles.heroProofIcon} size={15} />
+                                    Session-Protected Security
+                                </span>
+                            </div>
+                        </motion.div>
+
+                        <HeroInteractiveMockup stats={stats} />
+                    </div>
+                </section>
+
+                {/* ── Sections 03 – 14 ── */}
+                <TrustedSection />
+                <AboutSection stats={stats} />
+                <ServicesSection stats={stats} />
+                <WhyChooseSection />
+                <NumbersSection stats={stats} />
+                <ProcessSection />
+                <ShowcaseSection
+                    featuredSpots={featuredSpots}
+                    popularCategories={popularCategories}
+                />
+                <TeamSection />
+                <TestimonialsSection />
+                <PlansSection />
+                <FaqSection />
+                <ContactSection />
+            </div>
+
+            {/* Interactive 01..15 Section Progress Navigator */}
+            <SectionProgressDock steps={SECTION_STEPS} activeStep={activeStep} />
         </div>
-      </section>
-    </div>
-  );
+    );
 }

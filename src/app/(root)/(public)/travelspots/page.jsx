@@ -1,28 +1,43 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useCallback, useRef } from 'react';
-import PageLayout from '@/components/layout/PageLayout';
-import TravelSpotCard from '@/components/travelspots/TravelSpotCard';
-import Loader from '@/components/common/Loader';
-import ErrorState from '@/components/common/ErrorState';
-import SimpleSelect from '@/components/common/forms/SimpleSelect';
-import SimpleInput from '@/components/common/forms/SimpleInput';
-import Button from '@/components/common/buttons/Button';
-import FilterModal from '@/components/common/FilterModal';
-import styles from '@/styles/pages/PublicTravelSpots.module.css';
+/**
+ * Public Travel Spots Listing Page (`/travelspots`)
+ * Full-width edge-to-edge layout featuring a scenic travel banner section
+ * (banner title, description, and panoramic photography), compact responsive
+ * search/filter toolbar, scrollable category highlight rail, page size of 18,
+ * and automatic 60%-scroll prefetching.
+ */
 
-import { useLazyGetPublicTravelSpotsQuery } from '@/services/api/travelspotApi';
-import { useGetPublicSpotCategoriesQuery } from '@/services/api/spotcategoryApi';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-    useGetStatesByCountryQuery,
+    FiChevronLeft,
+    FiChevronRight,
+    FiCompass,
+    FiFilter,
+    FiLoader,
+    FiMapPin,
+    FiSearch,
+    FiX,
+} from "react-icons/fi";
+
+import PageLayout from "@/components/layout/PageLayout";
+import TravelSpotCard from "@/components/travelspots/TravelSpotCard";
+import ErrorState from "@/components/common/ErrorState";
+import SimpleSelect from "@/components/common/forms/SimpleSelect";
+import SimpleInput from "@/components/common/forms/SimpleInput";
+import Button from "@/components/common/buttons/Button";
+import FilterModal from "@/components/common/FilterModal";
+import { useLazyGetPublicTravelSpotsQuery } from "@/services/api/travelspotApi";
+import { useGetPublicSpotCategoriesQuery } from "@/services/api/spotcategoryApi";
+import {
     useGetDistrictsByStateQuery,
+    useGetStatesByCountryQuery,
     useGetSubDistrictsByDistrictQuery,
     useGetVillagesBySubDistrictQuery,
-} from '@/services/api/locationsApi';
-import { FiFilter, FiSearch } from 'react-icons/fi';
-import { extractErrorMessage } from '@/utils/errorHandler';
+} from "@/services/api/locationsApi";
+import { extractErrorMessage } from "@/utils/errorHandler";
+import styles from "@/styles/pages/PublicTravelSpots.module.css";
 
-// Shimmer/Skeleton Card Component
 const ShimmerCard = () => (
     <div className={styles.shimmerCard}>
         <div className={styles.shimmerImage} />
@@ -35,581 +50,776 @@ const ShimmerCard = () => (
     </div>
 );
 
-// Custom hook to get shimmer count based on screen size
-const useShimmerCount = () => {
-    const [shimmerCount, setShimmerCount] = useState(6);
-    const [loadMoreShimmerCount, setLoadMoreShimmerCount] = useState(3);
+function useResponsiveShimmerCount() {
+    const [counts, setCounts] = useState({ initial: 6, more: 3 });
 
     useEffect(() => {
-        const handleResize = () => {
-            const width = window.innerWidth;
-            
-            // Determine number of columns based on screen width
-            let columns = 3; // Default for laptop (>=1024px)
-            
-            if (width < 480) {
-                columns = 1; // Mobile: 1 column
-            } else if (width < 768) {
-                columns = 1; // Small tablet: 1 column
-            } else if (width < 1024) {
-                columns = 2; // Tablet: 2 columns
-            } else {
-                columns = 3; // Desktop/Laptop: 3 columns
-            }
-            
-            // For initial load: show 2 rows
-            setShimmerCount(columns * 2);
-            
-            // For load more: show 1 row
-            setLoadMoreShimmerCount(columns);
+        const update = () => {
+            const w = window.innerWidth;
+            const cols = w < 620 ? 1 : w < 980 ? 2 : w < 1520 ? 3 : 4;
+            setCounts({ initial: cols * 2, more: cols });
         };
-
-        handleResize();
-        window.addEventListener('resize', handleResize);
-        
-        return () => window.removeEventListener('resize', handleResize);
+        update();
+        window.addEventListener("resize", update);
+        return () => window.removeEventListener("resize", update);
     }, []);
 
-    return { shimmerCount, loadMoreShimmerCount };
-};
+    return counts;
+}
+
+function extractCursor(nextUrl) {
+    if (!nextUrl) return null;
+    try {
+        return new URL(nextUrl).searchParams.get("cursor");
+    } catch {
+        return null;
+    }
+}
 
 export default function PublicTravelSpotsPage() {
-    // Search state
-    const [searchTerm, setSearchTerm] = useState('');
-    const [debouncedSearch, setDebouncedSearch] = useState('');
-
-    // Sort state
-    const [sortBy, setSortBy] = useState('');
-
-    // Filter states (applied immediately)
+    const [searchTerm, setSearchTerm] = useState("");
+    const [debouncedSearch, setDebouncedSearch] = useState("");
+    const [sortBy, setSortBy] = useState("");
     const [filters, setFilters] = useState({
-        state: '',
-        district: '',
-        sub_district: '',
-        village: '',
-        category: '',
-        min_views: ''
+        state: "",
+        district: "",
+        sub_district: "",
+        village: "",
+        category: "",
+        min_views: "",
     });
-
-    // UI states
     const [isFilterOpen, setIsFilterOpen] = useState(false);
-    const [appliedFilters, setAppliedFilters] = useState([]);
 
-    // Pagination states
-    const [nextCursor, setNextCursor] = useState(null);
-    const [hasMore, setHasMore] = useState(true);
-
-    // Data states
-    const [travelSpots, setTravelSpots] = useState([]);
+    // Atomic feed state combining items + latest page slice bounds for 60% scroll trigger
+    const [spotFeed, setSpotFeed] = useState({
+        items: [],
+        batchStart: 0,
+        batchCount: 0,
+    });
     const [totalCount, setTotalCount] = useState(0);
-    const [isInitialLoad, setIsInitialLoad] = useState(true);
+    const [nextCursor, setNextCursor] = useState(null);
+    const [hasMore, setHasMore] = useState(false);
     const [hasFetchedOnce, setHasFetchedOnce] = useState(false);
     const [isLoadingMore, setIsLoadingMore] = useState(false);
-    
-    // Track previous filter/sort values to detect changes
-    const prevFiltersRef = useRef({ ...filters, sortBy, debouncedSearch });
 
-    // Get responsive shimmer counts
-    const { shimmerCount, loadMoreShimmerCount } = useShimmerCount();
+    // Category rail scroll controls
+    const catRailRef = useRef(null);
+    const [catScrollState, setCatScrollState] = useState({
+        canLeft: false,
+        canRight: false,
+    });
 
-    // API hooks
-    const [getTravelSpots, { data, error, isLoading, isFetching }] = useLazyGetPublicTravelSpotsQuery();
+    const hasMountedRef = useRef(false);
+    const triggerCardRef = useRef(null);
+    const triggeredCursorRef = useRef(null);
+
+    const { initial: shimmerCount, more: loadMoreShimmerCount } = useResponsiveShimmerCount();
+
+    const [getTravelSpots, { error, isLoading, isFetching }] = useLazyGetPublicTravelSpotsQuery();
     const { data: catRes, isLoading: isLoadingCategories } = useGetPublicSpotCategoriesQuery();
-
-    // Location API hooks
     const { data: statesData, isLoading: isStateLoading } = useGetStatesByCountryQuery(1);
-    const { data: districtsData, isLoading: isDistrictLoading } = useGetDistrictsByStateQuery(filters.state, {
-        skip: !filters.state
-    });
-    const { data: subDistrictsData, isLoading: isSubDistrictLoading } = useGetSubDistrictsByDistrictQuery(filters.district, {
-        skip: !filters.district
-    });
-    const { data: villagesData, isLoading: isVillageLoading } = useGetVillagesBySubDistrictQuery({
-        sub_district_id: filters.sub_district,
-        limit: 1000
-    }, {
-        skip: !filters.sub_district
-    });
+    const { data: districtsData, isLoading: isDistrictLoading } = useGetDistrictsByStateQuery(
+        filters.state,
+        { skip: !filters.state }
+    );
+    const { data: subDistrictsData, isLoading: isSubDistrictLoading } =
+        useGetSubDistrictsByDistrictQuery(filters.district, { skip: !filters.district });
+    const { data: villagesData, isLoading: isVillageLoading } = useGetVillagesBySubDistrictQuery(
+        { sub_district_id: filters.sub_district, limit: 1000 },
+        { skip: !filters.sub_district }
+    );
 
-    // Transform categories data
-    const categories = catRes?.data?.map(c => ({
-        id: c.id,
-        name: c.name,
-        count: c.total_spots || 0,
-    })) || [];
+    const categories = useMemo(
+        () =>
+            (catRes?.data || [])
+                .map((c) => ({
+                    id: String(c.id),
+                    name: c.name,
+                    count: c.total_spots || 0,
+                }))
+                .sort((a, b) => b.count - a.count),
+        [catRes]
+    );
 
-    const states = statesData?.data || [];
-    const districts = districtsData?.data || [];
-    const subDistricts = subDistrictsData?.data || [];
-    const villages = villagesData?.data?.results || [];
+    const states = useMemo(() => statesData?.data || [], [statesData]);
+    const districts = useMemo(() => districtsData?.data || [], [districtsData]);
+    const subDistricts = useMemo(() => subDistrictsData?.data || [], [subDistrictsData]);
+    const villages = useMemo(() => villagesData?.data?.results || [], [villagesData]);
 
-    // Transform data for select options
-    const categoryOptions = categories.map(cat => ({
-        value: cat.id,
-        label: cat.name
-    }));
-
-    const stateOptions = states.map(state => ({
-        value: String(state.id),
-        label: state.name
-    }));
-
-    const districtOptions = districts.map(district => ({
-        value: String(district.id),
-        label: district.name
-    }));
-
-    const subDistrictOptions = subDistricts.map(subDistrict => ({
-        value: String(subDistrict.id),
-        label: subDistrict.name
-    }));
-
-    const villageOptions = villages.map(village => ({
-        value: String(village.id),
-        label: village.name
-    }));
+    const categoryOptions = useMemo(
+        () => categories.map((cat) => ({ value: cat.id, label: cat.name })),
+        [categories]
+    );
+    const stateOptions = useMemo(
+        () => states.map((s) => ({ value: String(s.id), label: s.name })),
+        [states]
+    );
+    const districtOptions = useMemo(
+        () => districts.map((d) => ({ value: String(d.id), label: d.name })),
+        [districts]
+    );
+    const subDistrictOptions = useMemo(
+        () => subDistricts.map((sd) => ({ value: String(sd.id), label: sd.name })),
+        [subDistricts]
+    );
+    const villageOptions = useMemo(
+        () => villages.map((v) => ({ value: String(v.id), label: v.name })),
+        [villages]
+    );
 
     const minViewsOptions = [
-        { value: '', label: 'Any Popularity' },
-        { value: '100', label: '100+ Views' },
-        { value: '500', label: '500+ Views' },
-        { value: '1000', label: '1000+ Views' },
-        { value: '5000', label: '5000+ Views' },
+        { value: "", label: "Any Popularity" },
+        { value: "100", label: "100+ Views" },
+        { value: "500", label: "500+ Views" },
+        { value: "1000", label: "1,000+ Views" },
+        { value: "5000", label: "5,000+ Views" },
     ];
 
     const sortOptions = [
-        { value: 'most_visited', label: 'Most Visited' },
-        { value: 'newest', label: 'Newest First' },
-        { value: 'oldest', label: 'Oldest First' },
-        { value: 'name', label: 'Name (A-Z)' },
-        { value: 'desc_name', label: 'Name (Z-A)' },
+        { value: "most_visited", label: "Most Visited" },
+        { value: "newest", label: "Newest First" },
+        { value: "oldest", label: "Oldest First" },
+        { value: "name", label: "Name (A–Z)" },
+        { value: "desc_name", label: "Name (Z–A)" },
     ];
 
-    // Debounce search
+    // Debounce search text cleanly
     useEffect(() => {
         const timer = setTimeout(() => {
-            setDebouncedSearch(searchTerm);
-        }, 500);
-
+            setDebouncedSearch(searchTerm.trim());
+        }, 450);
         return () => clearTimeout(timer);
     }, [searchTerm]);
 
-    // Initial fetch
-    useEffect(() => {
-        fetchTravelSpots();
+    // Sync category rail horizontal overflow state
+    const updateCatScrollButtons = useCallback(() => {
+        const el = catRailRef.current;
+        if (!el) return;
+        const canLeft = el.scrollLeft > 4;
+        const canRight = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+        setCatScrollState((prev) =>
+            prev.canLeft === canLeft && prev.canRight === canRight ? prev : { canLeft, canRight }
+        );
     }, []);
 
-    // Detect filter/sort/search changes and clear data immediately
     useEffect(() => {
-        const currentValues = { ...filters, sortBy, debouncedSearch };
-        const prevValues = prevFiltersRef.current;
-        
-        // Check if any filter, sort, or search has changed
-        const hasChanged = 
-            prevValues.state !== currentValues.state ||
-            prevValues.district !== currentValues.district ||
-            prevValues.sub_district !== currentValues.sub_district ||
-            prevValues.village !== currentValues.village ||
-            prevValues.category !== currentValues.category ||
-            prevValues.min_views !== currentValues.min_views ||
-            prevValues.sortBy !== currentValues.sortBy ||
-            prevValues.debouncedSearch !== currentValues.debouncedSearch;
-        
-        if (hasChanged && !isInitialLoad) {
-            // Clear existing data immediately to show shimmer
-            setTravelSpots([]);
-            setTotalCount(0);
-            setHasFetchedOnce(false);
-            setNextCursor(null);
-            setHasMore(true);
-        }
-        
-        prevFiltersRef.current = currentValues;
-    }, [filters, sortBy, debouncedSearch, isInitialLoad]);
+        const rafId = window.requestAnimationFrame(updateCatScrollButtons);
+        window.addEventListener("resize", updateCatScrollButtons);
+        return () => {
+            window.cancelAnimationFrame(rafId);
+            window.removeEventListener("resize", updateCatScrollButtons);
+        };
+    }, [categories.length, updateCatScrollButtons]);
 
-    // Fetch when filters, search, or sort changes
-    useEffect(() => {
-        if (!isInitialLoad) {
-            fetchTravelSpots();
-        }
-        setIsInitialLoad(false);
-    }, [debouncedSearch, sortBy, filters.state, filters.district, filters.sub_district, filters.village, filters.category, filters.min_views]);
-
-    const fetchTravelSpots = useCallback(async (cursor = null) => {
-        try {
-            // Set loading more state if cursor exists
-            if (cursor) {
-                setIsLoadingMore(true);
-            }
-
-            const params = {
-                ...(cursor && { cursor }),
-                ...(debouncedSearch && { search: debouncedSearch }),
-                ...(sortBy === 'name' && { ordering: 'name' }),
-                ...(sortBy === 'desc_name' && { ordering: '-name' }),
-                ...(sortBy === 'oldest' && { ordering: 'created_at' }),
-                ...(sortBy === 'newest' && { ordering: '-created_at' }),
-                ...(sortBy === 'most_visited' && { ordering: '-view_count' }),
-                ...(filters.state && { state: filters.state }),
-                ...(filters.district && { district: filters.district }),
-                ...(filters.sub_district && { sub_district: filters.sub_district }),
-                ...(filters.village && { village: filters.village }),
-                ...(filters.category && { category: filters.category }),
-                ...(filters.min_views && { min_views: filters.min_views }),
-            };
-
-            const result = await getTravelSpots(params).unwrap();
-
-            if (cursor) {
-                setTravelSpots(prev => [...prev, ...(result.results || [])]);
-            } else {
-                setTravelSpots(result.results || []);
-            }
-
-            setNextCursor(result.next ? extractCursor(result.next) : null);
-            setHasMore(!!result.next);
-            setTotalCount(result.count || result.results?.length || 0);
-
-            if (!cursor) {
-                updateAppliedFilters();
-            }
-        } catch (error) {
-            console.error('Failed to fetch travel spots:', error);
-        } finally {
-            setHasFetchedOnce(true);
-            setIsLoadingMore(false);
-        }
-    }, [getTravelSpots, debouncedSearch, sortBy, filters]);
-
-    const extractCursor = (url) => {
-        try {
-            const urlObj = new URL(url);
-            return urlObj.searchParams.get('cursor');
-        } catch {
-            return null;
-        }
+    const scrollCategoryRail = (direction) => {
+        const el = catRailRef.current;
+        if (!el) return;
+        const offset = Math.max(220, el.clientWidth * 0.6) * (direction === "left" ? -1 : 1);
+        el.scrollBy({ left: offset, behavior: "smooth" });
     };
 
-    const updateAppliedFilters = () => {
-        const applied = [];
+    const fetchTravelSpots = useCallback(
+        async (cursor = null) => {
+            try {
+                if (cursor) {
+                    setIsLoadingMore(true);
+                }
 
-        if (filters.state) {
-            const state = states.find(s => String(s.id) === String(filters.state));
-            if (state) applied.push(`State: ${state.name}`);
+                const params = {
+                    ...(cursor && { cursor }),
+                    ...(debouncedSearch && { search: debouncedSearch }),
+                    ...(sortBy === "name" && { ordering: "name" }),
+                    ...(sortBy === "desc_name" && { ordering: "-name" }),
+                    ...(sortBy === "oldest" && { ordering: "created_at" }),
+                    ...(sortBy === "newest" && { ordering: "-created_at" }),
+                    ...(sortBy === "most_visited" && { ordering: "-view_count" }),
+                    ...(filters.state && { state: filters.state }),
+                    ...(filters.district && { district: filters.district }),
+                    ...(filters.sub_district && { sub_district: filters.sub_district }),
+                    ...(filters.village && { village: filters.village }),
+                    ...(filters.category && { category: filters.category }),
+                    ...(filters.min_views && { min_views: filters.min_views }),
+                };
+
+                const result = await getTravelSpots(params).unwrap();
+                const incoming = result.results || [];
+
+                if (cursor) {
+                    setSpotFeed((prev) => {
+                        const seen = new Set(prev.items.map((item) => item.id));
+                        const nextItems = incoming.filter((item) => !seen.has(item.id));
+                        return {
+                            items: [...prev.items, ...nextItems],
+                            batchStart: prev.items.length,
+                            batchCount: nextItems.length,
+                        };
+                    });
+                } else {
+                    setSpotFeed({
+                        items: incoming,
+                        batchStart: 0,
+                        batchCount: incoming.length,
+                    });
+                    triggeredCursorRef.current = null;
+                }
+
+                setNextCursor(extractCursor(result.next));
+                setHasMore(Boolean(result.next));
+                setTotalCount(
+                    typeof result.count === "number" ? result.count : incoming.length
+                );
+            } catch (err) {
+                console.error("Failed to fetch travel spots:", err);
+                triggeredCursorRef.current = null;
+            } finally {
+                setHasFetchedOnce(true);
+                setIsLoadingMore(false);
+            }
+        },
+        [getTravelSpots, debouncedSearch, sortBy, filters]
+    );
+
+    // Fetch on initial mount & whenever search/sort/filters change
+    useEffect(() => {
+        if (!hasMountedRef.current) {
+            hasMountedRef.current = true;
+            fetchTravelSpots(null);
+            return;
+        }
+        triggeredCursorRef.current = null;
+        setSpotFeed({ items: [], batchStart: 0, batchCount: 0 });
+        setNextCursor(null);
+        setHasMore(false);
+        fetchTravelSpots(null);
+    }, [fetchTravelSpots]);
+
+    const travelSpots = spotFeed.items;
+
+    // Index of the card marking ~60% exploration of the latest loaded page
+    const triggerIndex = useMemo(() => {
+        if (travelSpots.length === 0) return -1;
+        if (spotFeed.batchCount <= 0) return travelSpots.length - 1;
+        const offset60Pct = Math.max(0, Math.ceil(spotFeed.batchCount * 0.6) - 1);
+        return Math.min(travelSpots.length - 1, spotFeed.batchStart + offset60Pct);
+    }, [spotFeed.batchStart, spotFeed.batchCount, travelSpots.length]);
+
+    // Trigger next page fetch automatically when the user explores 60% of the active batch
+    useEffect(() => {
+        const targetEl = triggerCardRef.current;
+        if (!targetEl || !hasMore || !nextCursor || isLoadingMore || isFetching) {
+            return undefined;
         }
 
-        if (filters.district) {
-            const district = districts.find(d => String(d.id) === String(filters.district));
-            if (district) applied.push(`District: ${district.name}`);
-        }
+        const attemptPrefetch = () => {
+            if (!nextCursor || triggeredCursorRef.current === nextCursor) return;
+            const pageScrollHeight = document.documentElement?.scrollHeight || 0;
+            if (window.scrollY < 24 && pageScrollHeight > window.innerHeight * 1.35) {
+                return;
+            }
+            triggeredCursorRef.current = nextCursor;
+            fetchTravelSpots(nextCursor);
+        };
 
-        if (filters.sub_district) {
-            const subDistrict = subDistricts.find(sd => String(sd.id) === String(filters.sub_district));
-            if (subDistrict) applied.push(`Sub-district: ${subDistrict.name}`);
-        }
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    attemptPrefetch();
+                }
+            },
+            { threshold: 0.05 }
+        );
+        observer.observe(targetEl);
 
-        if (filters.village) {
-            const village = villages.find(v => String(v.id) === String(filters.village));
-            if (village) applied.push(`Village: ${village.name}`);
-        }
+        let rafId = null;
+        const handleScrollCheck = () => {
+            if (rafId !== null) return;
+            rafId = window.requestAnimationFrame(() => {
+                rafId = null;
+                if (!triggerCardRef.current) return;
+                const rect = triggerCardRef.current.getBoundingClientRect();
+                if (rect.top <= window.innerHeight) {
+                    attemptPrefetch();
+                }
+            });
+        };
 
-        if (filters.category) {
-            const category = categories.find(c => String(c.id) === String(filters.category));
-            if (category) applied.push(`Category: ${category.name}`);
-        }
-
-        if (filters.min_views) applied.push(`Min Views: ${filters.min_views}+`);
-
-        setAppliedFilters(applied);
-    };
+        window.addEventListener("scroll", handleScrollCheck, { passive: true });
+        return () => {
+            observer.disconnect();
+            window.removeEventListener("scroll", handleScrollCheck);
+            if (rafId !== null) window.cancelAnimationFrame(rafId);
+        };
+    }, [triggerIndex, hasMore, nextCursor, isLoadingMore, isFetching, fetchTravelSpots]);
 
     const handleFilterChange = (key, value) => {
-        setFilters(prev => {
-            const newFilters = { ...prev, [key]: value };
-
-            // Reset dependent fields when parent changes
-            if (key === 'state') {
-                newFilters.district = '';
-                newFilters.sub_district = '';
-                newFilters.village = '';
-            } else if (key === 'district') {
-                newFilters.sub_district = '';
-                newFilters.village = '';
-            } else if (key === 'sub_district') {
-                newFilters.village = '';
+        setFilters((prev) => {
+            const next = { ...prev, [key]: value };
+            if (key === "state") {
+                next.district = "";
+                next.sub_district = "";
+                next.village = "";
+            } else if (key === "district") {
+                next.sub_district = "";
+                next.village = "";
+            } else if (key === "sub_district") {
+                next.village = "";
             }
-
-            return newFilters;
+            return next;
         });
     };
 
-    const handleSortChange = (value) => {
-        setSortBy(value);
-    };
-
-    const handleCategoryChange = (value) => {
-        handleFilterChange('category', value);
-    };
-
-    const handleOpenFilters = () => {
-        setIsFilterOpen(true);
-    };
-
-    const handleCloseFilters = () => {
-        setIsFilterOpen(false);
-    };
-
-    const handleClearFilters = () => {
+    const handleClearAll = () => {
+        setSearchTerm("");
+        setDebouncedSearch("");
+        setSortBy("");
         setFilters({
-            state: '',
-            district: '',
-            sub_district: '',
-            village: '',
-            category: '',
-            min_views: ''
+            state: "",
+            district: "",
+            sub_district: "",
+            village: "",
+            category: "",
+            min_views: "",
         });
-        setAppliedFilters([]);
         setIsFilterOpen(false);
     };
 
-    const handleSearch = (e) => {
-        e.preventDefault();
-    };
-
-    const handleLoadMore = () => {
-        if (nextCursor && hasMore && !isLoadingMore) {
-            fetchTravelSpots(nextCursor);
+    // Reactive dismissible filter chips
+    const activeFilterChips = useMemo(() => {
+        const chips = [];
+        if (debouncedSearch) {
+            chips.push({
+                key: "search",
+                label: `Search: "${debouncedSearch}"`,
+                onRemove: () => {
+                    setSearchTerm("");
+                    setDebouncedSearch("");
+                },
+            });
         }
-    };
+        if (filters.category) {
+            const cat = categories.find((c) => c.id === String(filters.category));
+            chips.push({
+                key: "category",
+                label: `Category: ${cat?.name || filters.category}`,
+                onRemove: () => handleFilterChange("category", ""),
+            });
+        }
+        if (filters.state) {
+            const st = states.find((s) => String(s.id) === String(filters.state));
+            chips.push({
+                key: "state",
+                label: `State: ${st?.name || filters.state}`,
+                onRemove: () => handleFilterChange("state", ""),
+            });
+        }
+        if (filters.district) {
+            const dist = districts.find((d) => String(d.id) === String(filters.district));
+            chips.push({
+                key: "district",
+                label: `District: ${dist?.name || filters.district}`,
+                onRemove: () => handleFilterChange("district", ""),
+            });
+        }
+        if (filters.sub_district) {
+            const sd = subDistricts.find((item) => String(item.id) === String(filters.sub_district));
+            chips.push({
+                key: "sub_district",
+                label: `Sub-district: ${sd?.name || filters.sub_district}`,
+                onRemove: () => handleFilterChange("sub_district", ""),
+            });
+        }
+        if (filters.village) {
+            const v = villages.find((item) => String(item.id) === String(filters.village));
+            chips.push({
+                key: "village",
+                label: `Village: ${v?.name || filters.village}`,
+                onRemove: () => handleFilterChange("village", ""),
+            });
+        }
+        if (filters.min_views) {
+            chips.push({
+                key: "min_views",
+                label: `Min Views: ${Number(filters.min_views).toLocaleString("en-IN")}+`,
+                onRemove: () => handleFilterChange("min_views", ""),
+            });
+        }
+        return chips;
+    }, [debouncedSearch, filters, categories, states, districts, subDistricts, villages]);
 
-    // Handle SimpleSelect onChange (extracts value from event)
-    const handleSimpleSelectChange = (handler) => (e) => {
-        handler(e.target.value);
-    };
+    const modalFilterCount = [
+        filters.state,
+        filters.district,
+        filters.sub_district,
+        filters.village,
+        filters.min_views,
+    ].filter(Boolean).length;
 
-    // Define filter configuration for the modal
     const filterConfig = [
         {
-            type: 'select',
-            label: 'State',
+            type: "select",
+            label: "State",
             value: filters.state,
-            onChange: (value) => handleFilterChange('state', value),
+            onChange: (value) => handleFilterChange("state", value),
             options: stateOptions,
             disabled: isStateLoading,
-            placeholder: 'All States',
+            placeholder: "All States",
         },
         {
-            type: 'select',
-            label: 'District',
+            type: "select",
+            label: "District",
             value: filters.district,
-            onChange: (value) => handleFilterChange('district', value),
+            onChange: (value) => handleFilterChange("district", value),
             options: districtOptions,
             disabled: !filters.state || isDistrictLoading,
-            placeholder: 'All Districts',
+            placeholder: "All Districts",
         },
         {
-            type: 'select',
-            label: 'City/Sub-district',
+            type: "select",
+            label: "City / Sub-district",
             value: filters.sub_district,
-            onChange: (value) => handleFilterChange('sub_district', value),
+            onChange: (value) => handleFilterChange("sub_district", value),
             options: subDistrictOptions,
             disabled: !filters.district || isSubDistrictLoading,
-            placeholder: 'All Sub-districts',
+            placeholder: "All Sub-districts",
         },
         {
-            type: 'select',
-            label: 'Village/Town',
+            type: "select",
+            label: "Village / Town",
             value: filters.village,
-            onChange: (value) => handleFilterChange('village', value),
+            onChange: (value) => handleFilterChange("village", value),
             options: villageOptions,
             disabled: !filters.sub_district || isVillageLoading,
-            placeholder: 'All Villages',
+            placeholder: "All Villages",
         },
         {
-            type: 'select',
-            label: 'Minimum Views',
+            type: "select",
+            label: "Minimum Views",
             value: filters.min_views,
-            onChange: (value) => handleFilterChange('min_views', value),
+            onChange: (value) => handleFilterChange("min_views", value),
             options: minViewsOptions,
-            placeholder: 'Any Popularity',
+            placeholder: "Any Popularity",
         },
     ];
 
-    // Error handling
     if (error && travelSpots.length === 0 && !isLoading && hasFetchedOnce) {
         return (
             <ErrorState
-                message={extractErrorMessage(error, 'Failed to load travel spots. Please try again.')}
+                message={extractErrorMessage(error, "Failed to load travel spots. Please try again.")}
                 errorType="error"
                 onRetry={() => {
                     setHasFetchedOnce(false);
-                    fetchTravelSpots();
+                    fetchTravelSpots(null);
                 }}
                 retryMsg="Refresh"
             />
         );
     }
 
-    // Determine if we should show shimmer loading
-    const showShimmer = (isLoading && !isLoadingMore) || (!hasFetchedOnce && travelSpots.length === 0) || (isLoading && travelSpots.length === 0);
-
-    // Determine if we should show empty state
+    const showShimmer =
+        (!hasFetchedOnce && travelSpots.length === 0) ||
+        (isFetching && !isLoadingMore && travelSpots.length === 0);
     const showEmptyState = hasFetchedOnce && travelSpots.length === 0 && !isLoading && !isFetching;
+    const effectiveTotal = Math.max(totalCount, travelSpots.length);
+
+    const railMaskClass =
+        catScrollState.canLeft && catScrollState.canRight
+            ? styles.railMaskBoth
+            : catScrollState.canLeft
+            ? styles.railMaskLeft
+            : catScrollState.canRight
+            ? styles.railMaskRight
+            : "";
 
     return (
         <PageLayout
-            heroTitle="Explore Travel Spots"
-            heroDescription="Discover amazing places to visit across India"
-            showHero={true}
+            heroEyebrow="India Destination Directory"
+            heroEyebrowIcon={<FiMapPin size={12} />}
+            heroTitle="Discover India's Heritage, Temples & Scenic Trails"
+            heroDescription="Explore curated monuments, forts, waterfalls, and hill viewpoints across every Indian state — complete with visiting hours, entry fees, and location guides."
+            heroImage="/images/banners/travelspots-banner.jpg"
+            heroImageAlt="Heritage arches overlooking a river valley and Himalayan peaks"
+            heroStats={[
+                {
+                    value: (effectiveTotal || 1385).toLocaleString("en-IN"),
+                    label: activeFilterChips.length > 0 ? "Matching" : "Spots",
+                },
+                {
+                    value: (categories.length || 138).toLocaleString("en-IN"),
+                    label: "Categories",
+                },
+                {
+                    value: states.length || 36,
+                    label: "States & UTs",
+                },
+            ]}
+            fullWidth={true}
         >
-            {/* Top Bar */}
-            <div className={styles.topBar}>
-                <div className={styles.searchContainer}>
-                    <form onSubmit={handleSearch} className={styles.searchForm}>
-                        <div className={styles.searchBox}>
-                            <SimpleInput
-                                name="search"
-                                placeholder="Search by name, address, or description..."
-                                value={searchTerm}
-                                onChange={(e) => setSearchTerm(e.target.value)}
-                                size="md"
-                                icon={FiSearch}
-                                className={styles.searchInput}
-                            />
-                            <Button type="submit" variant="primary" size="md">
-                                Search
-                            </Button>
-                        </div>
-                    </form>
-                </div>
-
-                <div className={styles.controlsContainer}>
-                    <div className={styles.categoryFilter}>
-                        <SimpleSelect
-                            name="category"
-                            value={filters.category}
-                            onChange={handleSimpleSelectChange(handleCategoryChange)}
-                            options={categoryOptions}
-                            disabled={isLoadingCategories}
-                            placeholder="All Categories"
-                            size="md"
-                            emptyOption={true}
-                            emptyOptionLabel="All Categories"
-                        />
-                    </div>
-                    <div className={styles.sortContainer}>
-                        <SimpleSelect
-                            name="sort"
-                            value={sortBy}
-                            onChange={handleSimpleSelectChange(handleSortChange)}
-                            options={sortOptions}
-                            placeholder="Sort By"
-                            size="md"
-                            emptyOption={true}
-                            emptyOptionLabel="Sort By"
-                        />
-                    </div>
-
-                    <div className={styles.filterButtonWrapper}>
-                        <Button
-                            variant="outline"
-                            size="md"
-                            onClick={handleOpenFilters}
-                            icon={<FiFilter size={16} />}
-                        >
-                            Filters
-                        </Button>
-                        {appliedFilters.length > 0 && (
-                            <span className={styles.filterBadge}>
-                                {appliedFilters.length}
-                            </span>
-                        )}
-                    </div>
-                </div>
-            </div>
-
-            {/* Filter Modal */}
-            <FilterModal
-                isOpen={isFilterOpen}
-                onClose={handleCloseFilters}
-                onClear={handleClearFilters}
-                filters={filterConfig}
-                title="Filters"
-                clearButtonText="Clear All"
-                closeButtonText="Close"
-                isLoading={isStateLoading || isDistrictLoading || isSubDistrictLoading || isVillageLoading}
-            />
-
-            {/* Results Section */}
-            <div className={styles.mainContent}>
-                <div className={styles.resultsSection}>
-                    <div className={styles.resultsInfo}>
-                        <p className={styles.resultsCount}>
-                            {!showShimmer && !showEmptyState && totalCount > 0
-                                ? `Showing ${travelSpots.length} of ${totalCount} travel spots`
-                                : ''}
-                        </p>
-                    </div>
-
-                    <div className={styles.spotsContainer}>
-                        {showShimmer ? (
-                            // Loading shimmer with responsive count
-                            <div className={styles.spotsGrid}>
-                                {Array.from({ length: shimmerCount }).map((_, index) => (
-                                    <ShimmerCard key={`shimmer-${index}`} />
-                                ))}
-                            </div>
-                        ) : showEmptyState ? (
-                            // Empty state
-                            <div className={styles.noResults}>
-                                <div className={styles.noResultsIcon}>🏞️</div>
-                                <p className={styles.noResultsMessage}>
-                                    {debouncedSearch || appliedFilters.length > 0
-                                        ? 'No travel spots match your search criteria. Try different filters.'
-                                        : 'No travel spots available at the moment.'}
-                                </p>
-                                {(debouncedSearch || appliedFilters.length > 0) && (
-                                    <Button variant="primary" size="md" onClick={handleClearFilters}>
-                                        Clear all filters
+                {/* ── Full-Width Search, Compact Filter Controls & Category Highlight Scroller ── */}
+                <div className={styles.controlsBand}>
+                    <div className={styles.controlsInner}>
+                        <div className={styles.toolbarBar}>
+                            <form
+                                className={styles.searchForm}
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    setDebouncedSearch(searchTerm.trim());
+                                }}
+                            >
+                                <div className={styles.searchBox}>
+                                    <div className={styles.searchInputWrap}>
+                                        <SimpleInput
+                                            name="search"
+                                            placeholder="Search spots, cities, landmarks..."
+                                            value={searchTerm}
+                                            onChange={(e) => setSearchTerm(e.target.value)}
+                                            size="md"
+                                            inputClassName={styles.mobileCompactInput}
+                                        />
+                                    </div>
+                                    <Button
+                                        type="submit"
+                                        variant="primary"
+                                        size="md"
+                                        icon={<FiSearch size={16} />}
+                                        className={styles.searchSubmitBtn}
+                                        aria-label="Search travel spots"
+                                    >
+                                        <span className={styles.btnTextResponsive}>Search</span>
                                     </Button>
-                                )}
-                            </div>
-                        ) : (
-                            <>
-                                <div className={styles.spotsGrid}>
-                                    {travelSpots.map((spot) => (
-                                        <TravelSpotCard key={spot.id} travelSpot={spot} />
-                                    ))}
-                                    
-                                    {/* Load More Shimmer Cards with responsive count */}
-                                    {isLoadingMore && (
-                                        <>
-                                            {Array.from({ length: loadMoreShimmerCount }).map((_, index) => (
-                                                <ShimmerCard key={`load-more-shimmer-${index}`} />
-                                            ))}
-                                        </>
+                                </div>
+                            </form>
+
+                            <div className={styles.controlsContainer}>
+                                <SimpleSelect
+                                    name="category"
+                                    value={filters.category}
+                                    onChange={(e) => handleFilterChange("category", e.target.value)}
+                                    options={categoryOptions}
+                                    disabled={isLoadingCategories}
+                                    emptyOption={true}
+                                    emptyOptionLabel="All Categories"
+                                    size="md"
+                                    className={styles.compactSelectItem}
+                                    selectClassName={styles.mobileCompactSelect}
+                                />
+
+                                <SimpleSelect
+                                    name="sort"
+                                    value={sortBy}
+                                    onChange={(e) => setSortBy(e.target.value)}
+                                    options={sortOptions}
+                                    emptyOption={true}
+                                    emptyOptionLabel="Newest First"
+                                    size="md"
+                                    className={styles.compactSelectItem}
+                                    selectClassName={styles.mobileCompactSelect}
+                                />
+
+                                <div className={styles.filterButtonWrapper}>
+                                    <Button
+                                        variant="outline"
+                                        size="md"
+                                        onClick={() => setIsFilterOpen(true)}
+                                        icon={<FiFilter size={15} />}
+                                        className={styles.filterTriggerBtn}
+                                        aria-label="Open destination filters"
+                                    >
+                                        <span className={styles.btnTextResponsive}>Filters</span>
+                                    </Button>
+                                    {modalFilterCount > 0 && (
+                                        <span className={styles.filterBadge}>{modalFilterCount}</span>
                                     )}
                                 </div>
+                            </div>
+                        </div>
 
-                                {/* Load More Button */}
-                                {hasMore && travelSpots.length > 0 && !isLoadingMore && (
-                                    <div className={styles.paginationControls}>
-                                        <Button
-                                            variant="outline"
-                                            size="md"
-                                            onClick={handleLoadMore}
-                                            disabled={isLoadingMore}
-                                            fullWidth
-                                        >
-                                            Load More
-                                        </Button>
-                                    </div>
+                        {categories.length > 0 && (
+                            <div className={styles.categoryRailRow} role="region" aria-label="Category tabs">
+                                {catScrollState.canLeft && (
+                                    <button
+                                        type="button"
+                                        className={styles.railScrollBtn}
+                                        onClick={() => scrollCategoryRail("left")}
+                                        aria-label="Scroll categories left"
+                                    >
+                                        <FiChevronLeft size={16} />
+                                    </button>
                                 )}
-                            </>
+
+                                <div
+                                    ref={catRailRef}
+                                    onScroll={updateCatScrollButtons}
+                                    className={`${styles.quickCategoriesBar} ${railMaskClass}`}
+                                >
+                                    <button
+                                        type="button"
+                                        onClick={() => handleFilterChange("category", "")}
+                                        className={`${styles.quickCatChip} ${
+                                            !filters.category ? styles.quickCatChipActive : ""
+                                        }`}
+                                    >
+                                        <span>All Spots</span>
+                                    </button>
+                                    {categories.slice(0, 12).map((cat) => {
+                                        const isActive = String(filters.category) === cat.id;
+                                        return (
+                                            <button
+                                                key={cat.id}
+                                                type="button"
+                                                onClick={() =>
+                                                    handleFilterChange("category", isActive ? "" : cat.id)
+                                                }
+                                                className={`${styles.quickCatChip} ${
+                                                    isActive ? styles.quickCatChipActive : ""
+                                                }`}
+                                            >
+                                                <span>{cat.name}</span>
+                                                <span className={styles.quickCatCount}>
+                                                    {cat.count.toLocaleString("en-IN")}
+                                                </span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+
+                                {catScrollState.canRight && (
+                                    <button
+                                        type="button"
+                                        className={styles.railScrollBtn}
+                                        onClick={() => scrollCategoryRail("right")}
+                                        aria-label="Scroll categories right"
+                                    >
+                                        <FiChevronRight size={16} />
+                                    </button>
+                                )}
+                            </div>
                         )}
                     </div>
                 </div>
-            </div>
+
+                {/* ── Filter Modal ── */}
+                <FilterModal
+                    isOpen={isFilterOpen}
+                    onClose={() => setIsFilterOpen(false)}
+                    onClear={handleClearAll}
+                    filters={filterConfig}
+                    title="Refine Destinations"
+                    clearButtonText="Clear All"
+                    closeButtonText="Apply & Close"
+                    isLoading={
+                        isStateLoading ||
+                        isDistrictLoading ||
+                        isSubDistrictLoading ||
+                        isVillageLoading
+                    }
+                />
+
+                {/* ── Full-Width Content Grid ── */}
+                <div className={styles.contentContainer}>
+                    {((!showShimmer && !showEmptyState && effectiveTotal > 0) ||
+                        activeFilterChips.length > 0) && (
+                        <div className={styles.resultsBar}>
+                            {!showShimmer && !showEmptyState && effectiveTotal > 0 ? (
+                                <p className={styles.resultsCount}>
+                                    Showing <strong>{travelSpots.length.toLocaleString("en-IN")}</strong>{" "}
+                                    of <strong>{effectiveTotal.toLocaleString("en-IN")}</strong> travel
+                                    spots
+                                </p>
+                            ) : (
+                                <span />
+                            )}
+
+                            {activeFilterChips.length > 0 && (
+                                <div className={styles.activeFiltersRow}>
+                                    {activeFilterChips.map((chip) => (
+                                        <span key={chip.key} className={styles.activeChip}>
+                                            <span>{chip.label}</span>
+                                            <button
+                                                type="button"
+                                                className={styles.activeChipClose}
+                                                onClick={chip.onRemove}
+                                                aria-label={`Remove ${chip.label}`}
+                                            >
+                                                <FiX size={13} />
+                                            </button>
+                                        </span>
+                                    ))}
+                                    <button
+                                        type="button"
+                                        className={styles.clearInlineBtn}
+                                        onClick={handleClearAll}
+                                    >
+                                        Clear all
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    )}
+
+                    {showShimmer ? (
+                        <div className={styles.spotsGrid}>
+                            {Array.from({ length: shimmerCount }).map((_, idx) => (
+                                <ShimmerCard key={`shimmer-${idx}`} />
+                            ))}
+                        </div>
+                    ) : showEmptyState ? (
+                        <div className={styles.noResults}>
+                            <div className={styles.noResultsIconWrap}>
+                                <FiCompass />
+                            </div>
+                            <p className={styles.noResultsMessage}>
+                                {activeFilterChips.length > 0
+                                    ? "No travel spots match your active search or filters."
+                                    : "No travel spots available at the moment."}
+                            </p>
+                            {activeFilterChips.length > 0 && (
+                                <Button variant="primary" size="md" onClick={handleClearAll}>
+                                    Reset All Filters
+                                </Button>
+                            )}
+                        </div>
+                    ) : (
+                        <>
+                            <div className={styles.spotsGrid}>
+                                {travelSpots.map((spot, idx) => {
+                                    const isTriggerCard = idx === triggerIndex;
+                                    return (
+                                        <div
+                                            key={spot.id}
+                                            ref={isTriggerCard ? triggerCardRef : undefined}
+                                            className={styles.gridItemCell}
+                                        >
+                                            <TravelSpotCard travelSpot={spot} index={idx} />
+                                        </div>
+                                    );
+                                })}
+
+                                {isLoadingMore &&
+                                    Array.from({ length: loadMoreShimmerCount }).map((_, idx) => (
+                                        <ShimmerCard key={`more-shimmer-${idx}`} />
+                                    ))}
+                            </div>
+
+                            {isLoadingMore && (
+                                <div className={styles.autoLoadStatus} aria-live="polite">
+                                    <FiLoader className={styles.spinnerIcon} size={16} />
+                                    <span>Loading more travel spots...</span>
+                                </div>
+                            )}
+
+                            {!hasMore && !isLoadingMore && travelSpots.length > 0 && (
+                                <div className={styles.endOfListFooter}>
+                                    <span className={styles.endOfListLine} />
+                                    <span>
+                                        Showing all {effectiveTotal.toLocaleString("en-IN")} matching
+                                        travel spots
+                                    </span>
+                                    <span className={styles.endOfListLine} />
+                                </div>
+                            )}
+                        </>
+                    )}
+                </div>
         </PageLayout>
     );
 }

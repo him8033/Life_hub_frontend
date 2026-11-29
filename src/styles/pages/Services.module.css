@@ -1,53 +1,71 @@
-/* Services Section */
-.servicesSection {
-    padding: var(--spacing-20) var(--spacing-5);
-    max-width: 1200px;
-    margin: 0 auto;
+/* Services.module.css
+   Full-width Services showcase grid and CTA banner using globals.css tokens.
+   Zero hardcoded hex/rgb literals.
+*/
+
+.servicesStack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    width: 100%;
+    min-width: 0;
 }
 
 .servicesGrid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--spacing-8);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-6);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 680px) {
     .servicesGrid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (min-width: 1024px) {
     .servicesGrid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
 .serviceCard {
     background-color: var(--card);
     border-radius: var(--radius-xl);
-    padding: var(--spacing-10) var(--spacing-8);
-    box-shadow: var(--shadow-md);
+    padding: var(--spacing-8);
+    box-shadow: var(--shadow-sm-value);
     border: 1px solid var(--border);
-    text-align: center;
-    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    min-width: 0;
 }
 
 .serviceCard:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-xl);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg-value);
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
 }
 
-.serviceIcon {
-    font-size: 48px;
-    margin-bottom: var(--spacing-6);
+.serviceIconWrap {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--primary) 12%, var(--muted));
+    border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .serviceTitle {
     font-size: var(--text-xl);
     font-weight: 700;
     color: var(--foreground);
-    margin: 0 0 var(--spacing-3) 0;
+    margin: 0;
 }
 
 .serviceDescription {
@@ -57,123 +75,70 @@
     margin: 0;
 }
 
-/* CTA Section */
+/* ── Bottom CTA Panel ─────────────────────────────────────── */
 .ctaSection {
-    padding: var(--spacing-20) var(--spacing-5);
-    background-color: var(--background);
-    text-align: center;
+    padding: var(--spacing-8);
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm-value);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-6);
+}
+
+.ctaCopy {
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
 }
 
 .ctaTitle {
-    font-size: var(--text-4xl);
+    font-size: var(--text-2xl);
     font-weight: 700;
     color: var(--foreground);
-    margin: 0 0 var(--spacing-4) 0;
+    margin: 0;
 }
 
 .ctaDescription {
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
     color: var(--muted-foreground);
-    max-width: 600px;
-    margin: 0 auto var(--spacing-8);
+    margin: 0;
     line-height: 1.6;
 }
 
 .ctaButtons {
     display: flex;
-    gap: var(--spacing-4);
-    justify-content: center;
+    gap: var(--spacing-3);
     flex-wrap: wrap;
 }
 
-.primaryButton,
-.secondaryButton {
-    padding: var(--spacing-3) var(--spacing-8);
-    border: none;
-    border-radius: var(--radius-lg);
-    font-size: var(--text-base);
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    min-width: 140px;
-}
-
-.primaryButton {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-700) 100%);
-    color: var(--primary-foreground);
-}
-
-.primaryButton:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-}
-
-.secondaryButton {
-    background-color: var(--background);
-    color: var(--foreground);
-    border: 2px solid var(--border);
-}
-
-.secondaryButton:hover {
-    background-color: var(--muted);
-    border-color: var(--muted-foreground);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .servicesSection,
-    .ctaSection {
-        padding: var(--spacing-10) var(--spacing-4);
+@media (max-width: 640px) {
+    .servicesStack {
+        gap: var(--spacing-5);
     }
 
     .servicesGrid {
-        gap: var(--spacing-6);
+        gap: var(--spacing-4);
     }
 
     .serviceCard {
-        padding: var(--spacing-8) var(--spacing-6);
+        padding: var(--spacing-5);
+    }
+
+    .ctaSection {
+        padding: var(--spacing-5);
+        gap: var(--spacing-4);
     }
 
     .ctaTitle {
-        font-size: var(--text-3xl);
-    }
-
-    .ctaDescription {
-        font-size: var(--text-base);
-        margin-bottom: var(--spacing-6);
-    }
-
-    .serviceTitle {
-        font-size: var(--text-lg);
-    }
-}
-
-@media (max-width: 480px) {
-    .servicesSection,
-    .ctaSection {
-        padding: var(--spacing-8) var(--spacing-4);
-    }
-
-    .serviceCard {
-        padding: var(--spacing-6) var(--spacing-4);
-    }
-
-    .serviceIcon {
-        font-size: 40px;
-        margin-bottom: var(--spacing-4);
+        font-size: var(--text-xl);
     }
 
     .ctaButtons {
-        flex-direction: column;
-        align-items: center;
-        gap: var(--spacing-3);
-    }
-
-    .primaryButton,
-    .secondaryButton {
         width: 100%;
-        max-width: 280px;
     }
 }

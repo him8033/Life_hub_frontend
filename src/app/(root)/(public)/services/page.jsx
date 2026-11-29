@@ -1,86 +1,135 @@
 'use client';
 
-import PageLayout from '@/components/layout/PageLayout';
-import styles from '@/styles/pages/Services.module.css';
+/**
+ * Our Services (`/services`)
+ * Uses the unified PageLayout scenic banner, interactive modular cards with
+ * vector icons, and shared Button components for navigation CTAs.
+ */
+
 import { useRouter } from 'next/navigation';
+import {
+    FiBarChart2,
+    FiCompass,
+    FiFileText,
+    FiLayers,
+    FiMap,
+    FiMapPin,
+    FiSearch,
+    FiSmartphone,
+} from 'react-icons/fi';
+
+import PageLayout from '@/components/layout/PageLayout';
+import Button from '@/components/common/buttons/Button';
+import { useGetPublicHomeSummaryQuery } from '@/services/api/publicApi';
+import { DEFAULT_PUBLIC_SUMMARY } from '@/components/landing/LandingData';
 import { ROUTES } from '@/routes/routes.constants';
+import styles from '@/styles/pages/Services.module.css';
+
+const SERVICES = [
+    {
+        title: 'Travel Spot Management',
+        description:
+            'Create, organize, and maintain destination profiles with categories, visiting timings, entry fees, and location hierarchy.',
+        icon: FiMap,
+    },
+    {
+        title: 'Curated Destination Discovery',
+        description:
+            'Browse heritage forts, temples, lakes, and scenic viewpoints with category pills and instant district filtering.',
+        icon: FiSearch,
+    },
+    {
+        title: 'India Pincode Directory',
+        description:
+            'Look up postal PIN codes down to sub-districts and villages or reverse-search full administrative metadata from any 6-digit code.',
+        icon: FiMapPin,
+    },
+    {
+        title: 'Portfolio & Resume Studio',
+        description:
+            'Build polished public developer portfolios and structured resumes with reusable themes, live previews, and snapshots.',
+        icon: FiFileText,
+    },
+    {
+        title: 'Location & Traffic Analytics',
+        description:
+            'Monitor popular destinations, view trends, authentication health, and platform activity via unified dashboards.',
+        icon: FiBarChart2,
+    },
+    {
+        title: 'Responsive Cross-Device UI',
+        description:
+            'Consistent dark and light theme experience crafted to work cleanly from compact mobile screens up to wide desktop monitors.',
+        icon: FiSmartphone,
+    },
+];
 
 export default function ServicesPage() {
     const router = useRouter();
-    
-    const services = [
-        {
-            title: 'Travel Spot Management',
-            description: 'Create, edit, and manage your favorite travel destinations with detailed information.',
-            icon: '🗺️',
-        },
-        {
-            title: 'Destination Discovery',
-            description: 'Explore thousands of travel spots with photos, reviews, and detailed guides.',
-            icon: '🔍',
-        },
-        {
-            title: 'Trip Planning',
-            description: 'Plan your trips with our intuitive tools and save your favorite itineraries.',
-            icon: '📅',
-        },
-        {
-            title: 'Community Sharing',
-            description: 'Share your travel experiences and connect with fellow travelers.',
-            icon: '👥',
-        },
-        {
-            title: 'Location Analytics',
-            description: 'Get insights about popular destinations and travel trends.',
-            icon: '📊',
-        },
-        {
-            title: 'Mobile Access',
-            description: 'Access your travel spots and plans on the go with our mobile-friendly platform.',
-            icon: '📱',
-        },
-    ];
-
-    const handleGetStarted = () => {
-        router.push(ROUTES.AUTH.REGISTER);
-    };
+    const { data: summaryResponse } = useGetPublicHomeSummaryQuery();
+    const stats = summaryResponse?.data?.stats || DEFAULT_PUBLIC_SUMMARY.stats;
 
     return (
         <PageLayout
-            heroTitle="Our Services"
-            heroDescription="Discover all the amazing features and services we offer to enhance your travel experience."
+            heroEyebrow="Platform Capabilities"
+            heroEyebrowIcon={<FiLayers size={12} />}
+            heroTitle="Everything You Need to Explore & Build"
+            heroDescription="From curated travel directories and nationwide postal code lookup to interactive portfolio and resume tools — built for fast day-to-day workflows."
+            heroImage="/images/banners/services-banner.jpg"
+            heroImageAlt="Sunlit Indian heritage courtyard veranda looking out toward serene lake and morning hills"
+            heroStats={[
+                { value: '6', label: 'Core Modules' },
+                { value: Number(stats.total_states || 36), label: 'States Covered' },
+                {
+                    value: Number(stats.total_spots || 1385).toLocaleString('en-IN'),
+                    label: 'Destinations',
+                },
+            ]}
         >
-            {/* Services Grid */}
-            <section className={styles.servicesSection}>
+            <div className={styles.servicesStack}>
                 <div className={styles.servicesGrid}>
-                    {services.map((service, index) => (
-                        <div key={index} className={styles.serviceCard}>
-                            <div className={styles.serviceIcon}>{service.icon}</div>
-                            <h3 className={styles.serviceTitle}>{service.title}</h3>
-                            <p className={styles.serviceDescription}>{service.description}</p>
-                        </div>
-                    ))}
+                    {SERVICES.map((service) => {
+                        const Icon = service.icon;
+                        return (
+                            <article key={service.title} className={styles.serviceCard}>
+                                <span className={styles.serviceIconWrap}>
+                                    <Icon size={22} />
+                                </span>
+                                <h2 className={styles.serviceTitle}>{service.title}</h2>
+                                <p className={styles.serviceDescription}>{service.description}</p>
+                            </article>
+                        );
+                    })}
                 </div>
-            </section>
 
-            {/* CTA Section */}
-            <section className={styles.ctaSection}>
-                <h2 className={styles.ctaTitle}>Ready to Get Started?</h2>
-                <p className={styles.ctaDescription}>
-                    Join LifeHub today and start exploring amazing travel destinations.
-                </p>
-                <div className={styles.ctaButtons}>
-                    <button 
-                        onClick={handleGetStarted}
-                        className={styles.primaryButton}
-                    >
-                        Sign Up Free
-                    </button>
-                    <button className={styles.secondaryButton}>
-                        Learn More
-                    </button>
-                </div>
-            </section>
+                <section className={styles.ctaSection}>
+                    <div className={styles.ctaCopy}>
+                        <h2 className={styles.ctaTitle}>Ready to Get Started?</h2>
+                        <p className={styles.ctaDescription}>
+                            Create an account to manage custom travel listings and portfolios, or
+                            start browsing India&apos;s verified destinations right away.
+                        </p>
+                    </div>
+
+                    <div className={styles.ctaButtons}>
+                        <Button
+                            variant="primary"
+                            size="md"
+                            onClick={() => router.push(ROUTES.AUTH.REGISTER)}
+                        >
+                            Sign Up Free
+                        </Button>
+                        <Button
+                            variant="outline"
+                            size="md"
+                            icon={<FiCompass size={16} />}
+                            onClick={() => router.push(ROUTES.PUBLIC.TRAVELSPOTS)}
+                        >
+                            Browse Destinations
+                        </Button>
+                    </div>
+                </section>
+            </div>
         </PageLayout>
     );
 }

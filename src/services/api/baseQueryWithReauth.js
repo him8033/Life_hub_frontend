@@ -41,6 +41,7 @@ const publicEndpoints = [
     'auth/verify-otp/',
     'auth/resend-otp/',
     'auth/social/login/',
+    'public/home-summary/',
 ];
 
 const checkIsPublic = (args) => {

@@ -1,198 +1,158 @@
-/* Content Wrapper */
-.contentWrapper {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: var(--spacing-16) var(--spacing-5);
+/* Contact.module.css
+   Full-width Contact Us section styles aligned with the shared banner layout.
+   Uses globals.css CSS custom properties exclusively (zero raw hex/rgb literals).
+*/
+
+.contactGrid {
+    width: 100%;
+    min-width: 0;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--spacing-16);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-8);
+    align-items: start;
 }
 
-@media (min-width: 1024px) {
-    .contentWrapper {
-        grid-template-columns: 1fr 1fr;
-        gap: var(--spacing-20);
+@media (min-width: 960px) {
+    .contactGrid {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: var(--spacing-10);
     }
 }
 
-/* Contact Info */
+/* ── Contact Details Column ───────────────────────────────── */
 .contactInfoSection {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-8);
+    gap: var(--spacing-6);
+    min-width: 0;
+}
+
+.infoIntro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
 }
 
 .sectionTitle {
-    font-size: var(--text-4xl);
+    font-size: var(--text-2xl);
     font-weight: 700;
     color: var(--foreground);
-    margin: 0 0 var(--spacing-4) 0;
+    margin: 0;
 }
 
 .sectionDescription {
     font-size: var(--text-base);
     color: var(--muted-foreground);
     line-height: 1.6;
-    margin: 0 0 var(--spacing-8) 0;
+    margin: 0;
 }
 
 .contactDetails {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-8);
+    gap: var(--spacing-4);
 }
 
 .contactItem {
     display: flex;
-    gap: var(--spacing-5);
+    gap: var(--spacing-4);
     align-items: flex-start;
+    padding: var(--spacing-4);
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm-value);
 }
 
 .contactIcon {
-    width: 48px;
-    height: 48px;
-    background: var(--brand-gradient);
-    color: white;
-    border-radius: var(--radius-md);
+    width: 44px;
+    height: 44px;
+    background: color-mix(in srgb, var(--primary) 12%, var(--muted));
+    border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+    color: var(--primary);
+    border-radius: var(--radius-lg);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: var(--text-xl);
+    font-size: var(--text-lg);
     flex-shrink: 0;
 }
 
+.contactItemBody {
+    min-width: 0;
+}
+
 .contactItem h3 {
-    font-size: var(--text-lg);
-    font-weight: 600;
+    font-size: var(--text-base);
+    font-weight: 700;
     color: var(--foreground);
-    margin: 0 0 var(--spacing-2) 0;
+    margin: 0 0 4px 0;
 }
 
 .contactItem p {
     font-size: var(--text-sm);
     color: var(--muted-foreground);
-    line-height: 1.5;
+    line-height: 1.55;
     margin: 0;
 }
 
-/* Contact Form */
+/* ── Contact Form Card ────────────────────────────────────── */
 .contactFormSection {
     background-color: var(--card);
+    border: 1px solid var(--border);
     border-radius: var(--radius-xl);
-    padding: var(--spacing-10);
-    box-shadow: var(--shadow-md);
+    padding: var(--spacing-8);
+    box-shadow: var(--shadow-sm-value);
+    min-width: 0;
+}
+
+.formHeader {
+    margin-bottom: var(--spacing-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+}
+
+.formSubtext {
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
+    margin: 0;
 }
 
 .contactForm {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-6);
+    gap: var(--spacing-4);
 }
 
-.formGroup {
+.formRowTwo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-4);
+}
+
+@media (min-width: 640px) {
+    .formRowTwo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.submitRow {
+    padding-top: var(--spacing-2);
     display: flex;
-    flex-direction: column;
-    gap: var(--spacing-2);
+    justify-content: flex-end;
 }
 
-.formLabel {
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--foreground);
-}
-
-.formInput,
-.formTextarea {
-    padding: var(--spacing-3) var(--spacing-4);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-md);
-    font-size: var(--text-base);
-    transition: all 0.2s;
-    background-color: var(--background);
-    color: var(--foreground);
-}
-
-.formInput:focus,
-.formTextarea:focus {
-    outline: none;
-    border-color: var(--ring);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 20%, transparent);
-}
-
-.formTextarea {
-    resize: vertical;
-    min-height: 120px;
-}
-
-.submitButton {
-    padding: var(--spacing-3) var(--spacing-8);
-    background: var(--brand-gradient);
-    color: white;
-    border: none;
-    border-radius: var(--radius-lg);
-    font-size: var(--text-base);
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s;
-    margin-top: var(--spacing-2);
-}
-
-.submitButton:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .contentWrapper {
-        padding: var(--spacing-10) var(--spacing-4);
-        gap: var(--spacing-10);
-    }
-
-    .contactFormSection {
-        padding: var(--spacing-8) var(--spacing-6);
-    }
-
-    .sectionTitle {
-        font-size: var(--text-3xl);
-    }
-
-    .sectionDescription {
-        margin: 0 0 var(--spacing-6) 0;
-    }
-
-    .contactDetails {
+@media (max-width: 640px) {
+    .contactGrid {
         gap: var(--spacing-6);
     }
 
-    .contactItem {
-        gap: var(--spacing-4);
-    }
-
-    .contactIcon {
-        width: 40px;
-        height: 40px;
-        font-size: var(--text-base);
-    }
-
-    .contactItem h3 {
-        font-size: var(--text-base);
-    }
-}
-
-/* Small mobile devices */
-@media (max-width: 480px) {
-    .contactItem {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--spacing-3);
-    }
-
     .contactFormSection {
-        padding: var(--spacing-6) var(--spacing-4);
+        padding: var(--spacing-5);
     }
 
-    .submitButton {
+    .submitRow > button {
         width: 100%;
     }
 }

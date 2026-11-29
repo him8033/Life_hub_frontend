@@ -1,11 +1,23 @@
 'use client';
 
+/**
+ * Contact Us (`/contact`)
+ * Uses the unified PageLayout scenic banner alongside shared form controls
+ * (SimpleInput, SimpleTextarea, Button) and centralized Snackbar feedback.
+ */
+
 import { useState } from 'react';
+import { FiMail, FiMapPin, FiPhone, FiSend } from 'react-icons/fi';
+
 import PageLayout from '@/components/layout/PageLayout';
+import SimpleInput from '@/components/common/forms/SimpleInput';
+import SimpleTextarea from '@/components/common/forms/SimpleTextarea';
+import Button from '@/components/common/buttons/Button';
+import { useSnackbar } from '@/context/SnackbarContext';
 import styles from '@/styles/pages/Contact.module.css';
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
 
 export default function ContactPage() {
+    const { showSuccess, showError } = useSnackbar();
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -15,7 +27,7 @@ export default function ContactPage() {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormData(prev => ({
+        setFormData((prev) => ({
             ...prev,
             [name]: value,
         }));
@@ -23,8 +35,16 @@ export default function ContactPage() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log('Form submitted:', formData);
-        alert('Thank you for your message! We will get back to you soon.');
+        if (
+            !formData.name.trim() ||
+            !formData.email.trim() ||
+            !formData.subject.trim() ||
+            !formData.message.trim()
+        ) {
+            showError('Please fill out all required fields before sending.');
+            return;
+        }
+        showSuccess('Thank you for your message! Our team will get back to you shortly.');
         setFormData({
             name: '',
             email: '',
@@ -35,45 +55,69 @@ export default function ContactPage() {
 
     return (
         <PageLayout
-            heroTitle="Contact Us"
-            heroDescription="Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible."
+            heroEyebrow="Support & Partnerships"
+            heroEyebrowIcon={<FiMail size={12} />}
+            heroTitle="Get in Touch With the LifeHub Team"
+            heroDescription="Have feedback on a destination listing, data correction, partnership inquiry, or technical question? Send us a message and our team will respond promptly."
+            heroImage="/images/banners/contact-banner.jpg"
+            heroImageAlt="Warm sunlit stone courtyard doorway overlooking pine-covered Indian hills at dusk"
+            heroStats={[
+                { value: 'New Delhi', label: 'India HQ' },
+                { value: 'Mon–Fri', label: '9am–6pm' },
+                { value: '< 24h', label: 'Response' },
+            ]}
         >
-            <div className={styles.contentWrapper}>   {/* ✅ fixed class name */}
+            <div className={styles.contactGrid}>
                 {/* Contact Info */}
                 <div className={styles.contactInfoSection}>
-                    <h2 className={styles.sectionTitle}>Get in Touch</h2>
-                    <p className={styles.sectionDescription}>
-                        We're here to help with any questions about our services or platform.
-                    </p>
+                    <div className={styles.infoIntro}>
+                        <h2 className={styles.sectionTitle}>Reach Out Directly</h2>
+                        <p className={styles.sectionDescription}>
+                            We&apos;re here to help with destination submissions, postal directory
+                            questions, or account support.
+                        </p>
+                    </div>
 
                     <div className={styles.contactDetails}>
                         <div className={styles.contactItem}>
                             <div className={styles.contactIcon}>
-                                <FaMapMarkerAlt />
+                                <FiMapPin />
                             </div>
-                            <div>
+                            <div className={styles.contactItemBody}>
                                 <h3>Visit Us</h3>
-                                <p>123 Travel Street<br />Delhi, India 110001</p>
+                                <p>
+                                    123 Travel Street, Connaught Place
+                                    <br />
+                                    New Delhi, India 110001
+                                </p>
                             </div>
                         </div>
 
                         <div className={styles.contactItem}>
                             <div className={styles.contactIcon}>
-                                <FaPhoneAlt />
+                                <FiPhone />
                             </div>
-                            <div>
+                            <div className={styles.contactItemBody}>
                                 <h3>Call Us</h3>
-                                <p>+91 9876543210<br />Mon-Fri, 9am-6pm</p>
+                                <p>
+                                    +91 98765 43210
+                                    <br />
+                                    Mon–Fri, 9:00 AM – 6:00 PM IST
+                                </p>
                             </div>
                         </div>
 
                         <div className={styles.contactItem}>
                             <div className={styles.contactIcon}>
-                                <FaEnvelope />
+                                <FiMail />
                             </div>
-                            <div>
+                            <div className={styles.contactItemBody}>
                                 <h3>Email Us</h3>
-                                <p>support@lifehub.com<br />info@lifehub.com</p>
+                                <p>
+                                    support@lifehub.com
+                                    <br />
+                                    info@lifehub.com
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -81,67 +125,64 @@ export default function ContactPage() {
 
                 {/* Contact Form */}
                 <div className={styles.contactFormSection}>
-                    <h2 className={styles.sectionTitle}>Send a Message</h2>
+                    <div className={styles.formHeader}>
+                        <h2 className={styles.sectionTitle}>Send a Message</h2>
+                        <p className={styles.formSubtext}>
+                            Fields marked with * are required.
+                        </p>
+                    </div>
+
                     <form onSubmit={handleSubmit} className={styles.contactForm}>
-                        <div className={styles.formGroup}>
-                            <label htmlFor="name" className={styles.formLabel}>Name *</label>
-                            <input
-                                type="text"
-                                id="name"
+                        <div className={styles.formRowTwo}>
+                            <SimpleInput
+                                label="Name"
                                 name="name"
+                                type="text"
                                 value={formData.name}
                                 onChange={handleChange}
-                                className={styles.formInput}
+                                placeholder="Your full name"
                                 required
-                                placeholder="Your name"
+                                size="md"
                             />
-                        </div>
-
-                        <div className={styles.formGroup}>
-                            <label htmlFor="email" className={styles.formLabel}>Email *</label>
-                            <input
-                                type="email"
-                                id="email"
+                            <SimpleInput
+                                label="Email"
                                 name="email"
+                                type="email"
                                 value={formData.email}
                                 onChange={handleChange}
-                                className={styles.formInput}
+                                placeholder="you@example.com"
                                 required
-                                placeholder="Your email address"
+                                size="md"
                             />
                         </div>
 
-                        <div className={styles.formGroup}>
-                            <label htmlFor="subject" className={styles.formLabel}>Subject *</label>
-                            <input
-                                type="text"
-                                id="subject"
-                                name="subject"
-                                value={formData.subject}
-                                onChange={handleChange}
-                                className={styles.formInput}
-                                required
-                                placeholder="What is this regarding?"
-                            />
-                        </div>
+                        <SimpleInput
+                            label="Subject"
+                            name="subject"
+                            type="text"
+                            value={formData.subject}
+                            onChange={handleChange}
+                            placeholder="What is this regarding?"
+                            required
+                            size="md"
+                        />
 
-                        <div className={styles.formGroup}>
-                            <label htmlFor="message" className={styles.formLabel}>Message *</label>
-                            <textarea
-                                id="message"
-                                name="message"
-                                value={formData.message}
-                                onChange={handleChange}
-                                className={styles.formTextarea}
-                                required
-                                placeholder="Your message..."
-                                rows="5"
-                            />
-                        </div>
+                        <SimpleTextarea
+                            label="Message"
+                            name="message"
+                            value={formData.message}
+                            onChange={handleChange}
+                            placeholder="Tell us more about your inquiry..."
+                            rows={5}
+                            required
+                            size="md"
+                        />
 
-                        <button type="submit" className={styles.submitButton}>
-                            Send Message
-                        </button>
+                        <div className={styles.submitRow}>
+                            <Button type="submit" variant="primary" size="md" icon={<FiSend size={15} />}>
+                                Send Message
+                            </Button>
+                        </div>
                     </form>
                 </div>
             </div>

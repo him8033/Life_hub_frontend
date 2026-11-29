@@ -1,7 +1,7 @@
 "use client";
 
 import "./globals.css";
-import { Assistant } from "next/font/google";
+import { Assistant, Instrument_Serif } from "next/font/google";
 import { Provider } from "react-redux";
 import { store } from "@/redux/store";
 import { SnackbarProvider } from "@/context/SnackbarContext";
@@ -12,7 +12,18 @@ import { ThemeProvider } from "next-themes";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { usePathname } from "next/navigation";
 
-const assistant = Assistant({ subsets: ["latin"], weight: ["400", "600", "700"] });
+const assistant = Assistant({
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
+  variable: "--font-sans",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
+});
 
 function ThemeToggleWrapper() {
   const pathname = usePathname();
@@ -35,7 +46,7 @@ function ThemeToggleWrapper() {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${assistant.className} antialiased`}>
+      <body className={`${assistant.className} ${assistant.variable} ${instrumentSerif.variable} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Provider store={store}>
             <SnackbarProvider>

@@ -1,7 +1,7 @@
 /**
  * Dashboard Analytics API Service
- * - GET /api/v1/accounts/dashboard/analytics/ (Admin platform analytics)
- * - GET /api/v1/accounts/dashboard/my-analytics/ (Authenticated user personal analytics)
+ * - GET /api/v1/dashboard/analytics/ (Admin platform analytics)
+ * - GET /api/v1/dashboard/my-analytics/ (Authenticated user personal analytics)
  */
 
 import { createApi } from "@reduxjs/toolkit/query/react";
@@ -14,7 +14,7 @@ export const dashboardApi = createApi({
     endpoints: (builder) => ({
         getDashboardAnalytics: builder.query({
             query: () => ({
-                url: "accounts/dashboard/analytics/",
+                url: "dashboard/analytics/",
                 method: "GET",
             }),
             providesTags: ["DashboardAnalytics"],
@@ -22,7 +22,7 @@ export const dashboardApi = createApi({
 
         getMyDashboardAnalytics: builder.query({
             query: () => ({
-                url: "accounts/dashboard/my-analytics/",
+                url: "dashboard/my-analytics/",
                 method: "GET",
             }),
             providesTags: ["MyDashboardAnalytics"],

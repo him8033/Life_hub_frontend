@@ -1,81 +1,144 @@
-/* Content Section */
-.contentSection {
-    padding: var(--spacing-20) var(--spacing-5);
-    max-width: 1200px;
-    margin: 0 auto;
+/* About.module.css
+   Full-width About LifeHub page sections matching the shared banner template.
+   Uses globals.css CSS custom properties exclusively (zero raw hex/rgb literals).
+*/
+
+.aboutStack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    width: 100%;
+    min-width: 0;
 }
 
 .contentGrid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--spacing-10);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-6);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 680px) {
     .contentGrid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (min-width: 1024px) {
     .contentGrid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
 .contentCard {
     background-color: var(--card);
     border-radius: var(--radius-xl);
-    padding: var(--spacing-10) var(--spacing-8);
-    box-shadow: var(--shadow-md);
+    padding: var(--spacing-8);
+    box-shadow: var(--shadow-sm-value);
     border: 1px solid var(--border);
-    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    min-width: 0;
 }
 
 .contentCard:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-xl);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg-value);
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+}
+
+.cardIconWrap {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--primary) 12%, var(--muted));
+    border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .contentCard h2 {
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
     font-weight: 700;
     color: var(--foreground);
-    margin: 0 0 var(--spacing-4) 0;
+    margin: 0;
 }
 
 .contentCard p {
+    font-size: var(--text-base);
+    color: var(--muted-foreground);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ── Bottom Platform Highlights Strip ─────────────────────── */
+.highlightsPanel {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-8);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-6);
+    box-shadow: var(--shadow-sm-value);
+}
+
+.highlightsCopy {
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+
+.highlightsTitle {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--foreground);
+    margin: 0;
+}
+
+.highlightsDesc {
     font-size: var(--text-base);
     color: var(--muted-foreground);
     line-height: 1.6;
     margin: 0;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .contentSection {
-        padding: var(--spacing-10) var(--spacing-4);
-    }
-
-    .contentCard {
-        padding: var(--spacing-8) var(--spacing-5);
-    }
-    
-    .contentCard h2 {
-        font-size: var(--text-xl);
-    }
+.highlightsActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-3);
 }
 
-@media (max-width: 480px) {
-    .contentSection {
-        padding: var(--spacing-8) var(--spacing-4);
+@media (max-width: 640px) {
+    .aboutStack {
+        gap: var(--spacing-5);
     }
-    
+
     .contentGrid {
-        gap: var(--spacing-6);
+        gap: var(--spacing-4);
     }
-    
+
     .contentCard {
-        padding: var(--spacing-6) var(--spacing-4);
+        padding: var(--spacing-5);
+    }
+
+    .highlightsPanel {
+        padding: var(--spacing-5);
+        gap: var(--spacing-4);
+    }
+
+    .highlightsTitle {
+        font-size: var(--text-xl);
+    }
+
+    .highlightsActions {
+        width: 100%;
     }
 }
