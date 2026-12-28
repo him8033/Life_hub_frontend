@@ -27,7 +27,9 @@ import {
     FiFileText,
     FiSettings,
     FiChevronDown,
-    FiChevronRight
+    FiChevronRight,
+    FiHardDrive,
+    FiDatabase,
 } from 'react-icons/fi';
 import styles from '@/styles/dashboard/Sidebar.module.css';
 import { ROUTES, canAccessRoute } from '@/routes/routes.constants';
@@ -196,6 +198,29 @@ const menuItems = [
                         label: 'Portfolio Themes',
                         icon: <FaPalette />,
                         href: ROUTES.DASHBOARD.PORTFOLIO.PORTFOLIOTHEME.LIST,
+                    },
+                ]
+            },
+
+            {
+                id: 'storage_hub',
+                label: 'Storage Hub',
+                icon: <FiHardDrive />,
+                submenu: [
+                    {
+                        label: 'Storage Instances',
+                        icon: <FiDatabase />,
+                        href: ROUTES.DASHBOARD.STORAGE.INSTANCES,
+                    },
+                    {
+                        label: 'Media & Assets',
+                        icon: <FiFileText />,
+                        href: ROUTES.DASHBOARD.STORAGE.ASSETS,
+                    },
+                    {
+                        label: 'Security & Backups',
+                        icon: <FiShield />,
+                        href: ROUTES.DASHBOARD.STORAGE.SECURITY,
                     },
                 ]
             },

@@ -20,6 +20,7 @@ import { rolepermissionApi } from "@/services/api/dashboard/account/rolepermissi
 import { emailTemplateApi } from "@/services/api/dashboard/account/emailtemplates/emailTemplateApi";
 import { dashboardApi } from "@/services/api/dashboard/dashboardApi";
 import { publicApi } from "@/services/api/publicApi";
+import { storageApi } from "@/services/api/dashboard/storage/storageApi";
 
 export const store = configureStore({
   reducer: {
@@ -43,6 +44,7 @@ export const store = configureStore({
     [emailTemplateApi.reducerPath]: emailTemplateApi.reducer,
     [dashboardApi.reducerPath]: dashboardApi.reducer,
     [publicApi.reducerPath]: publicApi.reducer,
+    [storageApi.reducerPath]: storageApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({ serializableCheck: false }).concat(
@@ -66,6 +68,7 @@ export const store = configureStore({
       emailTemplateApi.middleware,
       dashboardApi.middleware,
       publicApi.middleware,
+      storageApi.middleware,
     ),
   devTools: process.env.NODE_ENV !== "production",
 });

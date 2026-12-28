@@ -21,6 +21,7 @@ const routeAccessRegistry = {
     // Default fallback rules for entire sections
     '/dashboard/account': 'admin',
     '/dashboard/portfolio/admin': 'admin',
+    '/dashboard/storage': 'admin',
 };
 
 /**
@@ -131,6 +132,13 @@ export const ROUTES = {
             ROLEPERMISSIONS: defineRoute("/dashboard/account/rolepermissions", "admin"),
             EMAILTEMPLATES: defineRoute("/dashboard/account/emailtemplates", "admin"),
             EMAILTEMPLATE_EDIT: (id) => `/dashboard/account/emailtemplates/edit/${id}`,
+        },
+
+        // Multi-Cloud Storage Hub (Default: admin only)
+        STORAGE: {
+            INSTANCES: defineRoute("/dashboard/storage/instances", "admin"),
+            ASSETS: defineRoute("/dashboard/storage/assets", "admin"),
+            SECURITY: defineRoute("/dashboard/storage/security", "admin"),
         },
 
         TRAVELSPOT: {

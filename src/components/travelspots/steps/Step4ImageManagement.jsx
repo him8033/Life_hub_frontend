@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { FiUpload, FiImage } from 'react-icons/fi';
+import { FiUpload, FiImage, FiLink } from 'react-icons/fi';
 
 // Custom Components
 import Button from '@/components/common/buttons/Button';
@@ -18,6 +18,7 @@ import {
     useDeleteSpotImageMutation,
     useReplaceSpotImageMutation
 } from '@/services/api/spotImageApi';
+import { extractErrorMessage } from '@/utils/errorHandler';
 
 // Styles
 import styles from '@/styles/travelspots/steps/CommonStepStyles.module.css';
@@ -37,7 +38,10 @@ const Step4ImageManagement = ({
     const confirm = useConfirm();
 
     const [images, setImages] = useState([]);
+    const [uploadMode, setUploadMode] = useState('file'); // 'file' | 'url'
     const [newImage, setNewImage] = useState(null);
+    const [externalImageUrl, setExternalImageUrl] = useState('');
+    const [urlPreviewError, setUrlPreviewError] = useState(false);
     const [imageCaption, setImageCaption] = useState('');
     const [previewUrl, setPreviewUrl] = useState('');
     const [editingImage, setEditingImage] = useState(null);
@@ -88,12 +92,57 @@ const Step4ImageManagement = ({
         setImageCaption('');
     };
 
+    const getSafeImageFilename = (file) => {
+        if (file?.name && /\.[a-z0-9]{2,5}$/i.test(file.name)) {
+            return file.name;
+        }
+        const mime = (file?.type || 'image/jpeg').toLowerCase();
+        const rawExt = (mime.split('/')[1] || 'jpg').split('+')[0];
+        const safeExt = rawExt === 'jpeg' ? 'jpg' : rawExt;
+        return `spot-image-${Date.now()}.${safeExt}`;
+    };
+
+    const isValidExternalUrl = (value) => /^https?:\/\/\S+$/i.test((value || '').trim());
+
     const handleUploadImage = async () => {
+        if (uploadMode === 'url') {
+            const trimmedUrl = externalImageUrl.trim();
+            if (!isValidExternalUrl(trimmedUrl)) {
+                showSnackbar('Please enter a valid http:// or https:// image URL', 'error', 4000);
+                return;
+            }
+            if (trimmedUrl.length > 255) {
+                showSnackbar('Image URL must be 255 characters or fewer', 'error', 4000);
+                return;
+            }
+
+            try {
+                const payload = { image_url: trimmedUrl };
+                if (imageCaption.trim()) {
+                    payload.caption = imageCaption.trim();
+                }
+
+                const res = await uploadSpotImage({
+                    travelspot_id: travelSpot.travelspot_id,
+                    data: payload,
+                }).unwrap();
+
+                showSnackbar(res.message, 'success', 5000);
+                setExternalImageUrl('');
+                setUrlPreviewError(false);
+                setImageCaption('');
+                refetch();
+            } catch (error) {
+                showSnackbar(extractErrorMessage(error, 'Failed to add image URL'), 'error', 5000);
+            }
+            return;
+        }
+
         if (!newImage) return;
 
         try {
             const formData = new FormData();
-            formData.append('image', newImage);
+            formData.append('image', newImage, getSafeImageFilename(newImage));
             if (imageCaption.trim()) {
                 formData.append('caption', imageCaption.trim());
             }
@@ -110,13 +159,7 @@ const Step4ImageManagement = ({
             setPreviewUrl('');
             refetch();
         } catch (error) {
-            const backendErrors = error?.data?.errors;
-
-            if (backendErrors?.non_field_errors?.length) {
-                showSnackbar(backendErrors.non_field_errors[0], 'error', 5000);
-            } else {
-                showSnackbar('Failed to upload spot image', 'error', 3000);
-            }
+            showSnackbar(extractErrorMessage(error, 'Failed to upload spot image'), 'error', 5000);
         }
     };
 
@@ -155,12 +198,7 @@ const Step4ImageManagement = ({
             showSnackbar(res.message, 'success', 5000);
             refetch();
         } catch (error) {
-            const backendErrors = error?.data?.errors;
-            if (backendErrors?.non_field_errors?.length) {
-                showSnackbar(backendErrors.non_field_errors[0], 'error', 5000);
-            } else {
-                showSnackbar('Failed to delete spot image', 'error', 3000);
-            }
+            showSnackbar(extractErrorMessage(error, 'Failed to delete spot image'), 'error', 5000);
         }
     };
 
@@ -173,33 +211,44 @@ const Step4ImageManagement = ({
         if (!editingImage) return;
 
         try {
-            const formData = new FormData();
-
-            if (updatedData.caption?.trim()) {
-                formData.append('caption', updatedData.caption.trim());
-            } else {
-                formData.append('caption', '');
-            }
+            const captionValue = updatedData.caption?.trim() || '';
+            let payload;
 
             if (updatedData.imageFile) {
-                formData.append('image', updatedData.imageFile, updatedData.imageFile.name);
+                const formData = new FormData();
+                formData.append('caption', captionValue);
+                formData.append('image', updatedData.imageFile, getSafeImageFilename(updatedData.imageFile));
+                payload = formData;
+            } else if (updatedData.imageUrl) {
+                const trimmedUrl = updatedData.imageUrl.trim();
+                if (!isValidExternalUrl(trimmedUrl)) {
+                    showSnackbar('Please enter a valid http:// or https:// image URL', 'error', 4000);
+                    return;
+                }
+                if (trimmedUrl.length > 255) {
+                    showSnackbar('Image URL must be 255 characters or fewer', 'error', 4000);
+                    return;
+                }
+                payload = {
+                    caption: captionValue,
+                    image_url: trimmedUrl,
+                };
+            } else {
+                const formData = new FormData();
+                formData.append('caption', captionValue);
+                payload = formData;
             }
 
             const res = await replaceSpotImage({
                 spotimage_id: editingImage.spotimage_id,
-                data: formData
+                data: payload
             }).unwrap();
 
             showSnackbar(res.message, 'success', 5000);
             setEditingImage(null);
             refetch();
         } catch (error) {
-            const backendErrors = error?.data?.errors;
-            if (backendErrors?.non_field_errors?.length) {
-                showSnackbar(backendErrors.non_field_errors[0], 'error', 5000);
-            } else {
-                showSnackbar('Failed to update spot image', 'error', 3000);
-            }
+            showSnackbar(extractErrorMessage(error, 'Failed to update spot image'), 'error', 5000);
         }
     };
 
@@ -307,26 +356,87 @@ const Step4ImageManagement = ({
                 <FormSection
                     icon={FiUpload}
                     title="Upload New Image"
-                    subtitle="Allowed Types: JPG, PNG, WebP"
+                    subtitle="Upload an image file or save a manual image URL (JPG, PNG, WebP)"
                 >
+                    <div className={styles.uploadModeToggle}>
+                        <Button
+                            type="button"
+                            variant={uploadMode === 'file' ? 'primary' : 'outline'}
+                            size="sm"
+                            icon={<FiUpload />}
+                            disabled={isUploadSpotImage}
+                            onClick={() => setUploadMode('file')}
+                        >
+                            Upload File
+                        </Button>
+                        <Button
+                            type="button"
+                            variant={uploadMode === 'url' ? 'primary' : 'outline'}
+                            size="sm"
+                            icon={<FiLink />}
+                            disabled={isUploadSpotImage}
+                            onClick={() => setUploadMode('url')}
+                        >
+                            Image URL
+                        </Button>
+                    </div>
+
                     <div className={styles.uploadContainer}>
                         <div className={styles.uploadLeft}>
-                            <SquareImageUpload
-                                onImageSelect={handleImageSelect}
-                                onRemove={handleRemoveImage}
-                                previewUrl={previewUrl}
-                                disabled={isUploadSpotImage}
-                                loading={isUploadSpotImage}
-                                maxSizeMB={50}
-                                label="Upload Image"
-                                size="medium"
-                                enableCrop={true}
-                                aspectRatio={16 / 9}
-                                showCropControls={true}
-                            />
+                            {uploadMode === 'file' ? (
+                                <SquareImageUpload
+                                    onImageSelect={handleImageSelect}
+                                    onRemove={handleRemoveImage}
+                                    previewUrl={previewUrl}
+                                    disabled={isUploadSpotImage}
+                                    loading={isUploadSpotImage}
+                                    maxSizeMB={50}
+                                    label="Upload Image"
+                                    size="medium"
+                                    enableCrop={true}
+                                    aspectRatio={16 / 9}
+                                    showCropControls={true}
+                                />
+                            ) : (
+                                <div className={styles.urlPreviewBox}>
+                                    {isValidExternalUrl(externalImageUrl) && !urlPreviewError ? (
+                                        <img
+                                            src={externalImageUrl.trim()}
+                                            alt="Image URL preview"
+                                            className={styles.urlPreviewImage}
+                                            onError={() => setUrlPreviewError(true)}
+                                        />
+                                    ) : (
+                                        <div className={styles.urlPreviewPlaceholder}>
+                                            <FiLink />
+                                            <span>
+                                                {urlPreviewError
+                                                    ? 'Preview unavailable — verify the URL opens an image directly'
+                                                    : 'Paste a direct http:// or https:// image URL to preview'}
+                                            </span>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
                         </div>
 
                         <div className={styles.uploadRight}>
+                            {uploadMode === 'url' && (
+                                <SimpleInput
+                                    name="image_url"
+                                    label="Hardcoded Image URL"
+                                    placeholder="https://example.com/travelspot/photo.jpg"
+                                    value={externalImageUrl}
+                                    onChange={(e) => {
+                                        setExternalImageUrl(e.target.value);
+                                        setUrlPreviewError(false);
+                                    }}
+                                    size="md"
+                                    disabled={isUploadSpotImage}
+                                    description="Direct HTTPS/HTTP image URL (max 255 characters)"
+                                />
+                            )}
+
                             <SimpleInput
                                 name="image_caption"
                                 label="Image Caption (Optional)"
@@ -344,13 +454,16 @@ const Step4ImageManagement = ({
                                     size="md"
                                     onClick={handleUploadImage}
                                     isLoading={isUploadSpotImage}
-                                    loadingText="Uploading..."
-                                    disabled={!newImage || isUploadSpotImage}
-                                    icon={<FiUpload />}
+                                    loadingText={uploadMode === 'url' ? 'Saving URL...' : 'Uploading...'}
+                                    disabled={
+                                        isUploadSpotImage ||
+                                        (uploadMode === 'file' ? !newImage : !isValidExternalUrl(externalImageUrl))
+                                    }
+                                    icon={uploadMode === 'url' ? <FiLink /> : <FiUpload />}
                                 >
-                                    Upload Image
+                                    {uploadMode === 'url' ? 'Add Image URL' : 'Upload Image'}
                                 </Button>
-                                {newImage && (
+                                {uploadMode === 'file' && newImage && (
                                     <div className={styles.fileInfo}>
                                         Selected: {newImage.name}, Size: {(newImage.size / 1024 / 1024).toFixed(2)} MB
                                     </div>

@@ -12,6 +12,27 @@ import styles from '@/styles/common/SquareImageUpload.module.css';
 import imageCompression from "browser-image-compression";
 
 
+const ensureNamedImageFile = (blobOrFile, originalFile) => {
+    if (!blobOrFile) return originalFile;
+    const mimeType = blobOrFile.type || originalFile?.type || 'image/jpeg';
+    const rawExt = (mimeType.split('/')[1] || 'jpg').split('+')[0].toLowerCase();
+    const safeExt = rawExt === 'jpeg' ? 'jpg' : rawExt;
+    const origName =
+        originalFile?.name && originalFile.name.toLowerCase() !== 'blob'
+            ? originalFile.name
+            : `image-${Date.now()}.${safeExt}`;
+    const finalName = /\.[a-z0-9]{2,5}$/i.test(origName) ? origName : `${origName}.${safeExt}`;
+
+    if (blobOrFile instanceof File && blobOrFile.name === finalName) {
+        return blobOrFile;
+    }
+
+    return new File([blobOrFile], finalName, {
+        type: mimeType,
+        lastModified: Date.now(),
+    });
+};
+
 const compressImage = async (file) => {
     const options = {
         maxSizeMB: 1,
@@ -21,10 +42,10 @@ const compressImage = async (file) => {
 
     try {
         const compressedFile = await imageCompression(file, options);
-        return compressedFile;
+        return ensureNamedImageFile(compressedFile, file);
     } catch (err) {
         console.error("Compression error:", err);
-        return file;
+        return ensureNamedImageFile(file, file);
     }
 };
 
@@ -204,6 +225,10 @@ const SquareImageUpload = ({
                 cropState.croppedAreaPixels,
                 cropState.rotation
             );
+            if (!croppedImage) {
+                setError('Failed to crop image');
+                return;
+            }
 
             const fileName = `cropped-${Date.now()}.jpg`;
             let file = new File([croppedImage], fileName, { type: 'image/jpeg' });

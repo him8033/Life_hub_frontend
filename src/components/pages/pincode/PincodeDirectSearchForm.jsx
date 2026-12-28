@@ -2,36 +2,45 @@
 
 import { useState, useEffect } from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
+import { FiSearch, FiX } from 'react-icons/fi';
+
 import SimpleInput from '@/components/common/forms/SimpleInput';
 import Button from '@/components/common/buttons/Button';
 import ButtonGroup from '@/components/common/buttons/ButtonGroup';
-import { FiSearch, FiX } from 'react-icons/fi';
 import styles from '@/styles/pages/pincode/PincodeSearchForm.module.css';
 
-const PincodeDirectSearchForm = ({ onSubmit, onClear, isLoading }) => {
-    const [pincode, setPincode] = useState('');
+const PincodeDirectSearchForm = ({ onSubmit, onClear, isLoading, externalPincode = '' }) => {
+    const [pincode, setPincode] = useState(externalPincode || '');
     const [isMounted, setIsMounted] = useState(false);
 
     const methods = useForm({
         defaultValues: {
-            pincode: '',
-        }
+            pincode: externalPincode || '',
+        },
     });
 
     useEffect(() => {
         setIsMounted(true);
     }, []);
 
+    useEffect(() => {
+        if (externalPincode) {
+            const sanitized = String(externalPincode).replace(/\D/g, '').slice(0, 6);
+            setPincode(sanitized);
+            methods.setValue('pincode', sanitized);
+        }
+    }, [externalPincode, methods]);
+
     const handleSubmit = (e) => {
         e.preventDefault();
-        if (pincode.trim()) {
-            onSubmit(pincode);
+        if (pincode.trim().length === 6) {
+            onSubmit(pincode.trim());
         }
     };
 
     const handleClear = () => {
         setPincode('');
-        methods.reset();
+        methods.reset({ pincode: '' });
         if (onClear) {
             onClear();
         }
@@ -55,20 +64,19 @@ const PincodeDirectSearchForm = ({ onSubmit, onClear, isLoading }) => {
                 <div className={styles.directFormGrid}>
                     <SimpleInput
                         name="pincode"
-                        label="Enter Pincode"
+                        label="Enter 6-Digit Pincode"
                         type="text"
                         value={pincode}
                         onChange={(e) => handlePincodeChange(e.target.value)}
-                        placeholder="Enter 6-digit pincode (e.g., 229121)"
+                        placeholder="Enter 6-digit pincode (e.g., 110001)"
                         disabled={isLoading}
-                        description="Enter exact 6-digit pincode to search"
+                        description="Enter exact 6-digit postal code or click a quick sample on the right"
                         maxLength={6}
                         required
                         size="md"
                     />
                 </div>
 
-                {/* Form Actions */}
                 <ButtonGroup align="end" className={styles.formActions}>
                     <Button
                         type="button"
