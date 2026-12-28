@@ -228,6 +228,46 @@
     display: block;
 }
 
+.uploadModeToggle {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    margin-bottom: var(--spacing-4);
+    flex-wrap: wrap;
+}
+
+.urlPreviewBox {
+    width: 100%;
+    min-height: 160px;
+    max-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    padding: var(--spacing-2);
+}
+
+.urlPreviewImage {
+    max-width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+}
+
+.urlPreviewPlaceholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-2);
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    text-align: center;
+    padding: var(--spacing-4);
+}
+
 /* Review Sections */
 .reviewSections {
     display: flex;

@@ -181,7 +181,6 @@ export default function TravelSpotsPage() {
 
     const handleDelete = async (travelspot_id, name) => {
         try {
-            setIsDeleting(true);
             const ok = await confirm({
                 title: 'Delete Travel Spot',
                 message: `Are you sure you want to delete "${name}"? This action cannot be undone.`,
@@ -192,16 +191,12 @@ export default function TravelSpotsPage() {
 
             if (!ok) return;
 
+            setIsDeleting(true);
             await deleteTravelSpot(travelspot_id).unwrap();
             showSnackbar('Travel spot deleted successfully', 'success', 5000);
             refetch();
         } catch (error) {
-            const backendErrors = error?.data?.errors;
-            if (backendErrors?.non_field_errors?.length) {
-                showSnackbar(backendErrors.non_field_errors[0], 'error', 5000);
-            } else {
-                showSnackbar('Failed to delete travel spot. Please try again.', 'error', 5000);
-            }
+            showSnackbar(extractErrorMessage(error, 'Failed to delete travel spot. Please try again.'), 'error', 5000);
         } finally {
             setIsDeleting(false);
         }

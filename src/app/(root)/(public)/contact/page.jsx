@@ -1,11 +1,62 @@
 'use client';
 
+/**
+ * Contact Us (`/contact`)
+ * Uses the unified PageLayout scenic banner alongside quick-copy support cards,
+ * interactive topic preset chips, shared form controls, snackbar feedback,
+ * and an expandable support FAQ grid.
+ */
+
 import { useState } from 'react';
+import {
+    FiCheck,
+    FiChevronDown,
+    FiClock,
+    FiCopy,
+    FiMail,
+    FiMapPin,
+    FiPhone,
+    FiSend,
+} from 'react-icons/fi';
+
 import PageLayout from '@/components/layout/PageLayout';
+import SimpleInput from '@/components/common/forms/SimpleInput';
+import SimpleTextarea from '@/components/common/forms/SimpleTextarea';
+import Button from '@/components/common/buttons/Button';
+import { useSnackbar } from '@/context/SnackbarContext';
 import styles from '@/styles/pages/Contact.module.css';
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
+
+const TOPICS = [
+    'Destination Listing',
+    'Pincode Data Update',
+    'Portfolio & Resume',
+    'Partnership Inquiry',
+];
+
+const SUPPORT_FAQS = [
+    {
+        q: 'How can I suggest a new travel spot or update timings?',
+        a: 'Select "Destination Listing" above and share the place name, state/district, and updated visiting details. Our editorial team verifies entries promptly.',
+    },
+    {
+        q: 'Where does the Pincode Finder data come from?',
+        a: 'Locations map Indian states, districts, sub-districts, villages, and 6-digit PIN codes into a structured directory. Flag any mismatch via "Pincode Data Update".',
+    },
+    {
+        q: 'Can anyone create a developer portfolio and resume?',
+        a: 'Yes! Register for a free LifeHub account to build, customize, snapshot, and share public portfolio and resume links from your dashboard.',
+    },
+    {
+        q: 'How quickly does support respond to inquiries?',
+        a: 'Messages sent through this form or support@lifehub.com are typically answered within one business day (Mon–Fri, 9:00 AM – 6:00 PM IST).',
+    },
+];
 
 export default function ContactPage() {
+    const { showSuccess, showError } = useSnackbar();
+    const [copiedKey, setCopiedKey] = useState(null);
+    const [selectedTopic, setSelectedTopic] = useState('');
+    const [openFaqIndex, setOpenFaqIndex] = useState(0);
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -15,16 +66,47 @@ export default function ContactPage() {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormData(prev => ({
+        setFormData((prev) => ({
             ...prev,
             [name]: value,
         }));
     };
 
+    const handleTopicSelect = (topic) => {
+        const isSame = selectedTopic === topic;
+        const nextTopic = isSame ? '' : topic;
+        setSelectedTopic(nextTopic);
+        setFormData((prev) => ({
+            ...prev,
+            subject: nextTopic ? `${nextTopic}: ` : '',
+        }));
+    };
+
+    const handleCopy = async (key, text, label) => {
+        if (!navigator?.clipboard) return;
+        try {
+            await navigator.clipboard.writeText(text);
+            setCopiedKey(key);
+            showSuccess(`${label} copied to clipboard.`);
+            setTimeout(() => setCopiedKey(null), 1600);
+        } catch {
+            // Ignore clipboard errors gracefully
+        }
+    };
+
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log('Form submitted:', formData);
-        alert('Thank you for your message! We will get back to you soon.');
+        if (
+            !formData.name.trim() ||
+            !formData.email.trim() ||
+            !formData.subject.trim() ||
+            !formData.message.trim()
+        ) {
+            showError('Please fill out all required fields before sending.');
+            return;
+        }
+        showSuccess('Thank you for your message! Our team will get back to you shortly.');
+        setSelectedTopic('');
         setFormData({
             name: '',
             email: '',
@@ -35,115 +117,231 @@ export default function ContactPage() {
 
     return (
         <PageLayout
-            heroTitle="Contact Us"
-            heroDescription="Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible."
+            heroEyebrow="Support & Partnerships"
+            heroEyebrowIcon={<FiMail size={12} />}
+            heroTitle="Get in Touch With the LifeHub Team"
+            heroDescription="Have feedback on a destination listing, data correction, partnership inquiry, or technical question? Send us a message and our team will respond promptly."
+            heroImage="/images/banners/contact-banner.jpg"
+            heroImageAlt="Warm sunlit stone courtyard doorway overlooking pine-covered Indian hills at dusk"
+            heroStats={[
+                { value: 'New Delhi', label: 'India HQ' },
+                { value: 'Mon–Fri', label: '9am–6pm' },
+                { value: '< 24h', label: 'Response' },
+            ]}
         >
-            <div className={styles.contentWrapper}>   {/* ✅ fixed class name */}
-                {/* Contact Info */}
-                <div className={styles.contactInfoSection}>
-                    <h2 className={styles.sectionTitle}>Get in Touch</h2>
-                    <p className={styles.sectionDescription}>
-                        We're here to help with any questions about our services or platform.
-                    </p>
+            <div className={styles.contactStack}>
+                <div className={styles.contactGrid}>
+                    {/* Contact Info Column */}
+                    <div className={styles.contactInfoSection}>
+                        <div className={styles.infoIntro}>
+                            <h2 className={styles.sectionTitle}>Reach Out Directly</h2>
+                            <p className={styles.sectionDescription}>
+                                We&apos;re here to help with destination submissions, postal
+                                directory updates, or creator account support.
+                            </p>
+                        </div>
 
-                    <div className={styles.contactDetails}>
-                        <div className={styles.contactItem}>
-                            <div className={styles.contactIcon}>
-                                <FaMapMarkerAlt />
+                        <div className={styles.contactDetails}>
+                            <div className={styles.contactItem}>
+                                <div className={styles.contactItemLeft}>
+                                    <div className={styles.contactIcon}>
+                                        <FiMapPin />
+                                    </div>
+                                    <div className={styles.contactItemBody}>
+                                        <h3>Visit Us</h3>
+                                        <p>
+                                            123 Travel Street, Connaught Place
+                                            <br />
+                                            New Delhi, India 110001
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
-                            <div>
-                                <h3>Visit Us</h3>
-                                <p>123 Travel Street<br />Delhi, India 110001</p>
+
+                            <div className={styles.contactItem}>
+                                <div className={styles.contactItemLeft}>
+                                    <div className={styles.contactIcon}>
+                                        <FiPhone />
+                                    </div>
+                                    <div className={styles.contactItemBody}>
+                                        <h3>Call Us</h3>
+                                        <p>
+                                            +91 98765 43210
+                                            <br />
+                                            Mon–Fri, 9:00 AM – 6:00 PM IST
+                                        </p>
+                                    </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    className={`${styles.copyActionBtn} ${
+                                        copiedKey === 'phone' ? styles.copyActionSuccess : ''
+                                    }`}
+                                    onClick={() =>
+                                        handleCopy('phone', '+91 98765 43210', 'Phone number')
+                                    }
+                                >
+                                    {copiedKey === 'phone' ? <FiCheck size={12} /> : <FiCopy size={12} />}
+                                    <span>{copiedKey === 'phone' ? 'Copied' : 'Copy'}</span>
+                                </button>
+                            </div>
+
+                            <div className={styles.contactItem}>
+                                <div className={styles.contactItemLeft}>
+                                    <div className={styles.contactIcon}>
+                                        <FiMail />
+                                    </div>
+                                    <div className={styles.contactItemBody}>
+                                        <h3>Email Us</h3>
+                                        <p>
+                                            support@lifehub.com
+                                            <br />
+                                            info@lifehub.com
+                                        </p>
+                                    </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    className={`${styles.copyActionBtn} ${
+                                        copiedKey === 'email' ? styles.copyActionSuccess : ''
+                                    }`}
+                                    onClick={() =>
+                                        handleCopy('email', 'support@lifehub.com', 'Support email')
+                                    }
+                                >
+                                    {copiedKey === 'email' ? <FiCheck size={12} /> : <FiCopy size={12} />}
+                                    <span>{copiedKey === 'email' ? 'Copied' : 'Copy'}</span>
+                                </button>
                             </div>
                         </div>
 
-                        <div className={styles.contactItem}>
-                            <div className={styles.contactIcon}>
-                                <FaPhoneAlt />
-                            </div>
-                            <div>
-                                <h3>Call Us</h3>
-                                <p>+91 9876543210<br />Mon-Fri, 9am-6pm</p>
-                            </div>
-                        </div>
-
-                        <div className={styles.contactItem}>
-                            <div className={styles.contactIcon}>
-                                <FaEnvelope />
-                            </div>
-                            <div>
-                                <h3>Email Us</h3>
-                                <p>support@lifehub.com<br />info@lifehub.com</p>
-                            </div>
+                        <div className={styles.hoursBanner}>
+                            <FiClock size={16} className={styles.hoursIcon} />
+                            <p className={styles.hoursText}>
+                                <strong>Fast Turnaround:</strong> Include the city/pincode or URL
+                                slug in your message for faster listing and directory updates.
+                            </p>
                         </div>
                     </div>
-                </div>
 
-                {/* Contact Form */}
-                <div className={styles.contactFormSection}>
-                    <h2 className={styles.sectionTitle}>Send a Message</h2>
-                    <form onSubmit={handleSubmit} className={styles.contactForm}>
-                        <div className={styles.formGroup}>
-                            <label htmlFor="name" className={styles.formLabel}>Name *</label>
-                            <input
-                                type="text"
-                                id="name"
-                                name="name"
-                                value={formData.name}
-                                onChange={handleChange}
-                                className={styles.formInput}
-                                required
-                                placeholder="Your name"
-                            />
+                    {/* Contact Form Card */}
+                    <div className={styles.contactFormSection}>
+                        <div className={styles.formHeader}>
+                            <h2 className={styles.sectionTitle}>Send a Message</h2>
+                            <p className={styles.formSubtext}>
+                                Choose a quick topic below or write your subject manually.
+                            </p>
                         </div>
 
-                        <div className={styles.formGroup}>
-                            <label htmlFor="email" className={styles.formLabel}>Email *</label>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                value={formData.email}
-                                onChange={handleChange}
-                                className={styles.formInput}
-                                required
-                                placeholder="Your email address"
-                            />
+                        <div className={styles.topicChipsWrap} role="group" aria-label="Inquiry topic">
+                            {TOPICS.map((topic) => (
+                                <button
+                                    key={topic}
+                                    type="button"
+                                    onClick={() => handleTopicSelect(topic)}
+                                    className={`${styles.topicChip} ${
+                                        selectedTopic === topic ? styles.topicChipActive : ''
+                                    }`}
+                                >
+                                    {topic}
+                                </button>
+                            ))}
                         </div>
 
-                        <div className={styles.formGroup}>
-                            <label htmlFor="subject" className={styles.formLabel}>Subject *</label>
-                            <input
-                                type="text"
-                                id="subject"
+                        <form onSubmit={handleSubmit} className={styles.contactForm}>
+                            <div className={styles.formRowTwo}>
+                                <SimpleInput
+                                    label="Name"
+                                    name="name"
+                                    type="text"
+                                    value={formData.name}
+                                    onChange={handleChange}
+                                    placeholder="Your full name"
+                                    required
+                                    size="md"
+                                />
+                                <SimpleInput
+                                    label="Email"
+                                    name="email"
+                                    type="email"
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    placeholder="you@example.com"
+                                    required
+                                    size="md"
+                                />
+                            </div>
+
+                            <SimpleInput
+                                label="Subject"
                                 name="subject"
+                                type="text"
                                 value={formData.subject}
                                 onChange={handleChange}
-                                className={styles.formInput}
-                                required
                                 placeholder="What is this regarding?"
+                                required
+                                size="md"
                             />
-                        </div>
 
-                        <div className={styles.formGroup}>
-                            <label htmlFor="message" className={styles.formLabel}>Message *</label>
-                            <textarea
-                                id="message"
+                            <SimpleTextarea
+                                label="Message"
                                 name="message"
                                 value={formData.message}
                                 onChange={handleChange}
-                                className={styles.formTextarea}
+                                placeholder="Tell us more about your inquiry..."
+                                rows={5}
                                 required
-                                placeholder="Your message..."
-                                rows="5"
+                                size="md"
                             />
-                        </div>
 
-                        <button type="submit" className={styles.submitButton}>
-                            Send Message
-                        </button>
-                    </form>
+                            <div className={styles.submitRow}>
+                                <Button
+                                    type="submit"
+                                    variant="primary"
+                                    size="md"
+                                    icon={<FiSend size={15} />}
+                                >
+                                    Send Message
+                                </Button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
+
+                {/* Quick Support FAQs */}
+                <section className={styles.faqSection}>
+                    <div className={styles.faqHeader}>
+                        <h2 className={styles.sectionTitle}>Quick Help &amp; FAQs</h2>
+                        <span className={styles.formSubtext}>Common support questions</span>
+                    </div>
+
+                    <div className={styles.faqGrid}>
+                        {SUPPORT_FAQS.map((item, idx) => {
+                            const isOpen = openFaqIndex === idx;
+                            return (
+                                <div key={item.q} className={styles.faqItem}>
+                                    <button
+                                        type="button"
+                                        className={styles.faqQuestionBtn}
+                                        aria-expanded={isOpen}
+                                        onClick={() =>
+                                            setOpenFaqIndex((prev) => (prev === idx ? -1 : idx))
+                                        }
+                                    >
+                                        <span>{item.q}</span>
+                                        <FiChevronDown
+                                            size={16}
+                                            className={`${styles.faqChevron} ${
+                                                isOpen ? styles.faqChevronOpen : ''
+                                            }`}
+                                        />
+                                    </button>
+                                    {isOpen && <p className={styles.faqAnswer}>{item.a}</p>}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </section>
             </div>
         </PageLayout>
     );

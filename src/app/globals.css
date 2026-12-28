@@ -86,6 +86,25 @@
    Define all design tokens as CSS custom properties in :root and .dark
 ------------------------------------------------------------------- */
 :root {
+  /* ThemeToggle animation variables */
+  --step: 0.5s;
+  --ease: linear(0 0%,
+      0.2342 12.49%,
+      0.4374 24.99%,
+      0.6093 37.49%,
+      0.6835 43.74%,
+      0.7499 49.99%,
+      0.8086 56.25%,
+      0.8593 62.5%,
+      0.9023 68.75%,
+      0.9375 75%,
+      0.9648 81.25%,
+      0.9844 87.5%,
+      0.9961 93.75%,
+      1 100%);
+  --offset: calc(var(--step) * 0.5);
+  --font-size: 26px;
+
   /* Primary palette (from #667eea) */
   --primary-50: #f0f3ff;
   --primary-100: #e0e7ff;
@@ -117,6 +136,7 @@
   --success: #10b981;
   --error: #dc2626;
   --warning: #f59e0b;
+  --info: #0ea5e9;
 
   /* Text colors (semantic aliases) */
   --text-primary: var(--gray-800);
@@ -190,11 +210,12 @@
   --border: var(--gray-200);
   --input: var(--gray-200);
   --ring: var(--primary-500);
-  --chart-1: var(--primary-500);
-  --chart-2: var(--secondary-500);
-  --chart-3: var(--gray-600);
-  --chart-4: var(--gray-400);
-  --chart-5: var(--gray-300);
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: var(--warning);
+  --chart-4: var(--secondary-500);
+  --chart-5: var(--info);
+  --chart-6: var(--destructive);
   --sidebar: #ffffff;
   --sidebar-foreground: var(--gray-800);
   --sidebar-primary: var(--primary-500);
@@ -235,6 +256,7 @@
   --error: #ef4444;
   /* slightly brighter red */
   --warning: #f59e0b;
+  --info: #38bdf8;
 
   /* Text aliases using the new grayscale */
   --text-primary: var(--gray-800);
@@ -265,6 +287,12 @@
   --border: var(--gray-300);
   --input: var(--gray-300);
   --ring: var(--primary-500);
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: var(--warning);
+  --chart-4: var(--secondary-500);
+  --chart-5: var(--info);
+  --chart-6: var(--destructive);
   --sidebar: var(--gray-100);
   --sidebar-foreground: var(--gray-800);
   --sidebar-primary: var(--primary-500);

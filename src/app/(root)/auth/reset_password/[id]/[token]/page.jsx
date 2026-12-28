@@ -28,6 +28,8 @@ const ResetPasswordPage = ({ params }) => {
             password: "",
             password2: "",
         },
+        mode: "onChange",
+        reValidateMode: "onChange",
     });
 
     const handleResetPasswordSubmit = async (data) => {

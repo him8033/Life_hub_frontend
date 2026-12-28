@@ -24,11 +24,13 @@ export const travelspotApi = createApi({
                 method: "GET",
             }),
             transformResponse: (response) => {
+                const payload = response?.data || {};
+                const results = payload.results || [];
                 return {
-                    results: response.data.results,
-                    next: response.data.next,
-                    previous: response.data.previous,
-                    count: response.data.results.length,
+                    results,
+                    next: payload.next || null,
+                    previous: payload.previous || null,
+                    count: payload.total_count ?? payload.count ?? results.length,
                 };
             },
             providesTags: ["TravelSpotList"],

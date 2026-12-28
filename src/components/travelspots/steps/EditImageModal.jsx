@@ -1,6 +1,6 @@
 'use client';
 
-import { FiX } from 'react-icons/fi';
+import { FiX, FiUpload, FiLink } from 'react-icons/fi';
 
 // Custom Components
 import Button from '@/components/common/buttons/Button';
@@ -18,15 +18,19 @@ const EditImageModal = ({
     onSave,
     onCancel,
 }) => {
+    const [replaceMode, setReplaceMode] = useState('file'); // 'file' | 'url'
     const [editCaption, setEditCaption] = useState(image?.caption || '');
     const [editImageFile, setEditImageFile] = useState(null);
+    const [editImageUrl, setEditImageUrl] = useState('');
     const [editPreviewUrl, setEditPreviewUrl] = useState('');
 
     // Reset state when image changes
     useEffect(() => {
         if (image) {
+            setReplaceMode('file');
             setEditCaption(image.caption || '');
             setEditImageFile(null);
+            setEditImageUrl('');
             setEditPreviewUrl('');
         }
     }, [image]);
@@ -56,7 +60,8 @@ const EditImageModal = ({
     const handleSave = () => {
         onSave({
             caption: editCaption,
-            imageFile: editImageFile,
+            imageFile: replaceMode === 'file' ? editImageFile : null,
+            imageUrl: replaceMode === 'url' ? editImageUrl.trim() : '',
         });
     };
 
@@ -88,19 +93,65 @@ const EditImageModal = ({
                     {/* Replace Image Section */}
                     <div className={styles.replaceImageSection}>
                         <h4 className={styles.editSectionSubtitle}>Replace Image (Optional)</h4>
-                        <SquareImageUpload
-                            onImageSelect={handleEditImageSelect}
-                            onRemove={handleRemoveEditImage}
-                            previewUrl={editPreviewUrl}
-                            disabled={isSaving}
-                            loading={false}
-                            maxSizeMB={50}
-                            label="Choose New Image"
-                            size='medium'
-                            enableCrop={true}
-                            aspectRatio={16 / 9}
-                            showCropControls={true}
-                        />
+                        <div className={styles.replaceModeToggle}>
+                            <Button
+                                type="button"
+                                variant={replaceMode === 'file' ? 'primary' : 'outline'}
+                                size="sm"
+                                icon={<FiUpload />}
+                                disabled={isSaving}
+                                onClick={() => setReplaceMode('file')}
+                            >
+                                Upload File
+                            </Button>
+                            <Button
+                                type="button"
+                                variant={replaceMode === 'url' ? 'primary' : 'outline'}
+                                size="sm"
+                                icon={<FiLink />}
+                                disabled={isSaving}
+                                onClick={() => setReplaceMode('url')}
+                            >
+                                Image URL
+                            </Button>
+                        </div>
+
+                        {replaceMode === 'file' ? (
+                            <SquareImageUpload
+                                onImageSelect={handleEditImageSelect}
+                                onRemove={handleRemoveEditImage}
+                                previewUrl={editPreviewUrl}
+                                disabled={isSaving}
+                                loading={false}
+                                maxSizeMB={50}
+                                label="Choose New Image"
+                                size='medium'
+                                enableCrop={true}
+                                aspectRatio={16 / 9}
+                                showCropControls={true}
+                            />
+                        ) : (
+                            <div className={styles.urlReplaceContainer}>
+                                <SimpleInput
+                                    name="edit_image_url"
+                                    placeholder="https://example.com/travelspot/photo.jpg"
+                                    value={editImageUrl}
+                                    onChange={(e) => setEditImageUrl(e.target.value)}
+                                    size="md"
+                                    disabled={isSaving}
+                                    description="Leave blank to update only the caption"
+                                />
+                                {/^https?:\/\/\S+$/i.test(editImageUrl.trim()) && (
+                                    <div className={styles.urlPreviewBox}>
+                                        <img
+                                            src={editImageUrl.trim()}
+                                            alt="Replacement preview"
+                                            className={styles.currentImage}
+                                        />
+                                    </div>
+                                )}
+                            </div>
+                        )}
                     </div>
 
                     {/* Caption Section */}

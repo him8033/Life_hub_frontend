@@ -1,179 +1,287 @@
-/* Services Section */
-.servicesSection {
-    padding: var(--spacing-20) var(--spacing-5);
-    max-width: 1200px;
-    margin: 0 auto;
+/* Services.module.css
+   Full-width Services showcase grid, interactive module cards, workflow tracks,
+   and bottom CTA panel using globals.css CSS tokens exclusively.
+*/
+
+.servicesStack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    width: 100%;
+    min-width: 0;
+}
+
+.sectionHeaderRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-2);
+}
+
+.sectionHeading {
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    color: var(--foreground);
+    margin: 0;
+}
+
+.sectionSubheading {
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
+    margin: 0;
 }
 
 .servicesGrid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--spacing-8);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-6);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 680px) {
     .servicesGrid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (min-width: 1024px) {
     .servicesGrid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
 .serviceCard {
     background-color: var(--card);
     border-radius: var(--radius-xl);
-    padding: var(--spacing-10) var(--spacing-8);
-    box-shadow: var(--shadow-md);
+    padding: var(--spacing-6);
+    box-shadow: var(--shadow-sm-value);
     border: 1px solid var(--border);
-    text-align: center;
-    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    min-width: 0;
 }
 
 .serviceCard:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-xl);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg-value);
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
 }
 
-.serviceIcon {
-    font-size: 48px;
-    margin-bottom: var(--spacing-6);
+.cardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-2);
+}
+
+.serviceIconWrap {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--primary) 12%, var(--muted));
+    border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.moduleTag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.6rem;
+    border-radius: 9999px;
+    background: var(--muted);
+    color: var(--muted-foreground);
+    border: 1px solid var(--border);
 }
 
 .serviceTitle {
     font-size: var(--text-xl);
     font-weight: 700;
     color: var(--foreground);
-    margin: 0 0 var(--spacing-3) 0;
+    margin: 0;
 }
 
 .serviceDescription {
-    font-size: var(--text-base);
+    font-size: var(--text-sm);
     color: var(--muted-foreground);
     line-height: 1.6;
     margin: 0;
 }
 
-/* CTA Section */
+.featureList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 2px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.featureItem {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-size: var(--text-xs);
+    color: var(--foreground);
+    font-weight: 500;
+}
+
+.featureIcon {
+    color: var(--success);
+    flex-shrink: 0;
+}
+
+.cardActionRow {
+    margin-top: auto;
+    padding-top: var(--spacing-3);
+    border-top: 1px solid var(--border);
+}
+
+.inlineActionLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    color: var(--primary);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.serviceCard:hover .inlineActionLink {
+    transform: translateX(3px);
+}
+
+/* ── Audience Workflow Comparison Cards ───────────────────── */
+.tracksGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-6);
+}
+
+@media (min-width: 840px) {
+    .tracksGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.trackCard {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-6);
+    box-shadow: var(--shadow-sm-value);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+}
+
+.trackEyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.trackTitle {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--foreground);
+    margin: 4px 0 0;
+}
+
+.trackBullets {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+
+.trackBullet {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-2);
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
+    line-height: 1.5;
+}
+
+.trackBullet strong {
+    color: var(--foreground);
+}
+
+/* ── Bottom CTA Panel ─────────────────────────────────────── */
 .ctaSection {
-    padding: var(--spacing-20) var(--spacing-5);
-    background-color: var(--background);
-    text-align: center;
+    padding: var(--spacing-8);
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm-value);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-6);
+}
+
+.ctaCopy {
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
 }
 
 .ctaTitle {
-    font-size: var(--text-4xl);
+    font-size: var(--text-2xl);
     font-weight: 700;
     color: var(--foreground);
-    margin: 0 0 var(--spacing-4) 0;
+    margin: 0;
 }
 
 .ctaDescription {
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
     color: var(--muted-foreground);
-    max-width: 600px;
-    margin: 0 auto var(--spacing-8);
+    margin: 0;
     line-height: 1.6;
 }
 
 .ctaButtons {
     display: flex;
-    gap: var(--spacing-4);
-    justify-content: center;
+    gap: var(--spacing-3);
     flex-wrap: wrap;
 }
 
-.primaryButton,
-.secondaryButton {
-    padding: var(--spacing-3) var(--spacing-8);
-    border: none;
-    border-radius: var(--radius-lg);
-    font-size: var(--text-base);
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    min-width: 140px;
-}
+@media (max-width: 640px) {
+    .servicesStack {
+        gap: var(--spacing-5);
+    }
 
-.primaryButton {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-700) 100%);
-    color: var(--primary-foreground);
-}
+    .servicesGrid,
+    .tracksGrid {
+        gap: var(--spacing-4);
+    }
 
-.primaryButton:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-}
-
-.secondaryButton {
-    background-color: var(--background);
-    color: var(--foreground);
-    border: 2px solid var(--border);
-}
-
-.secondaryButton:hover {
-    background-color: var(--muted);
-    border-color: var(--muted-foreground);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .servicesSection,
+    .serviceCard,
+    .trackCard,
     .ctaSection {
-        padding: var(--spacing-10) var(--spacing-4);
-    }
-
-    .servicesGrid {
-        gap: var(--spacing-6);
-    }
-
-    .serviceCard {
-        padding: var(--spacing-8) var(--spacing-6);
+        padding: var(--spacing-5);
     }
 
     .ctaTitle {
-        font-size: var(--text-3xl);
-    }
-
-    .ctaDescription {
-        font-size: var(--text-base);
-        margin-bottom: var(--spacing-6);
-    }
-
-    .serviceTitle {
-        font-size: var(--text-lg);
-    }
-}
-
-@media (max-width: 480px) {
-    .servicesSection,
-    .ctaSection {
-        padding: var(--spacing-8) var(--spacing-4);
-    }
-
-    .serviceCard {
-        padding: var(--spacing-6) var(--spacing-4);
-    }
-
-    .serviceIcon {
-        font-size: 40px;
-        margin-bottom: var(--spacing-4);
+        font-size: var(--text-xl);
     }
 
     .ctaButtons {
-        flex-direction: column;
-        align-items: center;
-        gap: var(--spacing-3);
-    }
-
-    .primaryButton,
-    .secondaryButton {
         width: 100%;
-        max-width: 280px;
     }
 }

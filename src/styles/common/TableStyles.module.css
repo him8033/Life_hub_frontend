@@ -238,6 +238,22 @@
     color: var(--destructive);
 }
 
+.statusWarning,
+.statusExpired {
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+    color: var(--warning);
+}
+
+.statusPending {
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
+}
+
+.statusMuted {
+    background: var(--muted);
+    color: var(--muted-foreground);
+}
+
 /* Visibility Badges */
 .visibilityPublic {
     display: inline-flex;
@@ -401,6 +417,20 @@
 
 .dark .statusInactive {
     background: color-mix(in srgb, var(--destructive) 15%, transparent);
+}
+
+.dark .statusWarning,
+.dark .statusExpired {
+    background: color-mix(in srgb, var(--warning) 16%, transparent);
+}
+
+.dark .statusPending {
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.dark .statusMuted {
+    background: var(--gray-800);
+    color: var(--gray-400);
 }
 
 .dark .emptyTable {

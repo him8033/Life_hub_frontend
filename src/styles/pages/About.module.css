@@ -1,81 +1,357 @@
-/* Content Section */
-.contentSection {
-    padding: var(--spacing-20) var(--spacing-5);
-    max-width: 1200px;
-    margin: 0 auto;
+/* About.module.css
+   Full-width About LifeHub page body sections aligned with the shared PageLayout banner.
+   Uses globals.css CSS custom properties exclusively (zero raw hex/rgb literals).
+*/
+
+.aboutStack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    width: 100%;
+    min-width: 0;
+}
+
+/* ── Section 1: Story + Live Platform Footprint Bento ─────── */
+.storySection {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-6);
+    align-items: stretch;
+}
+
+@media (min-width: 980px) {
+    .storySection {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+    }
+}
+
+.storyCard {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-8);
+    box-shadow: var(--shadow-sm-value);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--spacing-5);
+    min-width: 0;
+}
+
+.sectionEyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.storyTitle {
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--foreground);
+    margin: 0;
+}
+
+.storyText {
+    font-size: var(--text-base);
+    color: var(--muted-foreground);
+    line-height: 1.65;
+    margin: 0;
+}
+
+.storyChecklist {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    padding-top: var(--spacing-4);
+    border-top: 1px solid var(--border);
+}
+
+.checkRow {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+    font-size: var(--text-sm);
+    color: var(--foreground);
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.checkIcon {
+    color: var(--success);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.numbersBento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-4);
+    min-width: 0;
+}
+
+.metricTile {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-6);
+    box-shadow: var(--shadow-sm-value);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    min-width: 0;
+}
+
+.metricIconWrap {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--primary) 12%, var(--muted));
+    border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.metricValue {
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    font-weight: 800;
+    color: var(--foreground);
+    line-height: 1.1;
+}
+
+.metricLabel {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--muted-foreground);
+}
+
+.metricHint {
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+    margin: 0;
+    line-height: 1.45;
+}
+
+/* ── Section 2: Core Mission / Vision / Values Pillars ────── */
+.sectionHeaderRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-2);
+}
+
+.sectionHeading {
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    color: var(--foreground);
+    margin: 0;
+}
+
+.sectionSubheading {
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
+    margin: 0;
 }
 
 .contentGrid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--spacing-10);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-6);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 680px) {
     .contentGrid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (min-width: 1024px) {
     .contentGrid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
 .contentCard {
     background-color: var(--card);
     border-radius: var(--radius-xl);
-    padding: var(--spacing-10) var(--spacing-8);
-    box-shadow: var(--shadow-md);
+    padding: var(--spacing-6);
+    box-shadow: var(--shadow-sm-value);
     border: 1px solid var(--border);
-    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    min-width: 0;
 }
 
 .contentCard:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-xl);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg-value);
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+}
+
+.cardTopRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-2);
+}
+
+.cardIconWrap {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--primary) 12%, var(--muted));
+    border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cardIndexTag {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--muted-foreground);
 }
 
 .contentCard h2 {
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
     font-weight: 700;
     color: var(--foreground);
-    margin: 0 0 var(--spacing-4) 0;
+    margin: 0;
 }
 
 .contentCard p {
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ── Section 3: How Data Gets Curated & Action Strip ──────── */
+.processBand {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-6);
+    box-shadow: var(--shadow-sm-value);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-5);
+}
+
+@media (min-width: 840px) {
+    .processBand {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.processStep {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    padding: var(--spacing-4);
+    border-radius: var(--radius-lg);
+    background: var(--muted);
+    border: 1px solid var(--border);
+}
+
+.processBadge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.processTitle {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--foreground);
+    margin: 0;
+}
+
+.processDesc {
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+    line-height: 1.55;
+    margin: 0;
+}
+
+.highlightsPanel {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-8);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-6);
+    box-shadow: var(--shadow-sm-value);
+}
+
+.highlightsCopy {
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+
+.highlightsTitle {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--foreground);
+    margin: 0;
+}
+
+.highlightsDesc {
     font-size: var(--text-base);
     color: var(--muted-foreground);
     line-height: 1.6;
     margin: 0;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .contentSection {
-        padding: var(--spacing-10) var(--spacing-4);
-    }
-
-    .contentCard {
-        padding: var(--spacing-8) var(--spacing-5);
-    }
-    
-    .contentCard h2 {
-        font-size: var(--text-xl);
-    }
+.highlightsActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-3);
 }
 
-@media (max-width: 480px) {
-    .contentSection {
-        padding: var(--spacing-8) var(--spacing-4);
+@media (max-width: 640px) {
+    .aboutStack {
+        gap: var(--spacing-5);
     }
-    
+
+    .storyCard,
+    .contentCard,
+    .processBand,
+    .highlightsPanel {
+        padding: var(--spacing-5);
+    }
+
+    .metricTile {
+        padding: var(--spacing-4);
+    }
+
     .contentGrid {
-        gap: var(--spacing-6);
+        gap: var(--spacing-4);
     }
-    
-    .contentCard {
-        padding: var(--spacing-6) var(--spacing-4);
+
+    .highlightsTitle {
+        font-size: var(--text-xl);
+    }
+
+    .highlightsActions {
+        width: 100%;
     }
 }

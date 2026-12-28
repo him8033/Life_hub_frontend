@@ -1,198 +1,341 @@
-/* Content Wrapper */
-.contentWrapper {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: var(--spacing-16) var(--spacing-5);
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--spacing-16);
+/* Contact.module.css
+   Full-width Contact Us section styles aligned with the shared PageLayout banner.
+   Includes quick-copy contact cards, topic quick-select chips, and FAQ accordion.
+   Uses globals.css CSS custom properties exclusively (zero raw hex/rgb literals).
+*/
+
+.contactStack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    width: 100%;
+    min-width: 0;
 }
 
-@media (min-width: 1024px) {
-    .contentWrapper {
-        grid-template-columns: 1fr 1fr;
-        gap: var(--spacing-20);
+.contactGrid {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-6);
+    align-items: start;
+}
+
+@media (min-width: 960px) {
+    .contactGrid {
+        grid-template-columns: 0.9fr 1.15fr;
+        gap: var(--spacing-8);
     }
 }
 
-/* Contact Info */
+/* ── Contact Details Column ───────────────────────────────── */
 .contactInfoSection {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-8);
-}
-
-.sectionTitle {
-    font-size: var(--text-4xl);
-    font-weight: 700;
-    color: var(--foreground);
-    margin: 0 0 var(--spacing-4) 0;
-}
-
-.sectionDescription {
-    font-size: var(--text-base);
-    color: var(--muted-foreground);
-    line-height: 1.6;
-    margin: 0 0 var(--spacing-8) 0;
-}
-
-.contactDetails {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-8);
-}
-
-.contactItem {
-    display: flex;
     gap: var(--spacing-5);
-    align-items: flex-start;
+    min-width: 0;
 }
 
-.contactIcon {
-    width: 48px;
-    height: 48px;
-    background: var(--brand-gradient);
-    color: white;
-    border-radius: var(--radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--text-xl);
-    flex-shrink: 0;
-}
-
-.contactItem h3 {
-    font-size: var(--text-lg);
-    font-weight: 600;
-    color: var(--foreground);
-    margin: 0 0 var(--spacing-2) 0;
-}
-
-.contactItem p {
-    font-size: var(--text-sm);
-    color: var(--muted-foreground);
-    line-height: 1.5;
-    margin: 0;
-}
-
-/* Contact Form */
-.contactFormSection {
-    background-color: var(--card);
-    border-radius: var(--radius-xl);
-    padding: var(--spacing-10);
-    box-shadow: var(--shadow-md);
-}
-
-.contactForm {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-6);
-}
-
-.formGroup {
+.infoIntro {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-2);
 }
 
-.formLabel {
+.sectionTitle {
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    color: var(--foreground);
+    margin: 0;
+}
+
+.sectionDescription {
     font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--foreground);
+    color: var(--muted-foreground);
+    line-height: 1.6;
+    margin: 0;
 }
 
-.formInput,
-.formTextarea {
-    padding: var(--spacing-3) var(--spacing-4);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-md);
-    font-size: var(--text-base);
-    transition: all 0.2s;
-    background-color: var(--background);
-    color: var(--foreground);
+.contactDetails {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
 }
 
-.formInput:focus,
-.formTextarea:focus {
-    outline: none;
-    border-color: var(--ring);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 20%, transparent);
+.contactItem {
+    display: flex;
+    gap: var(--spacing-4);
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: var(--spacing-4);
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm-value);
 }
 
-.formTextarea {
-    resize: vertical;
-    min-height: 120px;
+.contactItemLeft {
+    display: flex;
+    gap: var(--spacing-4);
+    align-items: flex-start;
+    min-width: 0;
 }
 
-.submitButton {
-    padding: var(--spacing-3) var(--spacing-8);
-    background: var(--brand-gradient);
-    color: white;
-    border: none;
+.contactIcon {
+    width: 42px;
+    height: 42px;
+    background: color-mix(in srgb, var(--primary) 12%, var(--muted));
+    border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+    color: var(--primary);
     border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: var(--text-base);
+    flex-shrink: 0;
+}
+
+.contactItemBody {
+    min-width: 0;
+}
+
+.contactItem h3 {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--foreground);
+    margin: 0 0 4px 0;
+}
+
+.contactItem p {
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
+    line-height: 1.55;
+    margin: 0;
+}
+
+.copyActionBtn {
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--muted-foreground);
+    padding: 0.35rem 0.65rem;
+    border-radius: var(--radius-md);
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.copyActionBtn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.copyActionSuccess {
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.hoursBanner {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+    padding: var(--spacing-4);
+    border-radius: var(--radius-xl);
+    background: var(--muted);
+    border: 1px solid var(--border);
+}
+
+.hoursIcon {
+    color: var(--primary);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.hoursText {
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+    line-height: 1.55;
+    margin: 0;
+}
+
+.hoursText strong {
+    color: var(--foreground);
+}
+
+/* ── Contact Form Card ────────────────────────────────────── */
+.contactFormSection {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-8);
+    box-shadow: var(--shadow-sm-value);
+    min-width: 0;
+}
+
+.formHeader {
+    margin-bottom: var(--spacing-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+}
+
+.formSubtext {
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
+    margin: 0;
+}
+
+.topicChipsWrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+    margin-bottom: var(--spacing-5);
+}
+
+.topicChip {
+    padding: 0.32rem 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s;
-    margin-top: var(--spacing-2);
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
-.submitButton:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
+.topicChip:hover {
+    border-color: var(--primary);
+    color: var(--foreground);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .contentWrapper {
-        padding: var(--spacing-10) var(--spacing-4);
-        gap: var(--spacing-10);
-    }
+.topicChipActive {
+    background: color-mix(in srgb, var(--primary) 12%, var(--card));
+    border-color: var(--primary);
+    color: var(--primary);
+}
 
-    .contactFormSection {
-        padding: var(--spacing-8) var(--spacing-6);
-    }
+.contactForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+}
 
-    .sectionTitle {
-        font-size: var(--text-3xl);
-    }
+.formRowTwo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-4);
+}
 
-    .sectionDescription {
-        margin: 0 0 var(--spacing-6) 0;
-    }
-
-    .contactDetails {
-        gap: var(--spacing-6);
-    }
-
-    .contactItem {
-        gap: var(--spacing-4);
-    }
-
-    .contactIcon {
-        width: 40px;
-        height: 40px;
-        font-size: var(--text-base);
-    }
-
-    .contactItem h3 {
-        font-size: var(--text-base);
+@media (min-width: 640px) {
+    .formRowTwo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-/* Small mobile devices */
-@media (max-width: 480px) {
-    .contactItem {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--spacing-3);
+.submitRow {
+    padding-top: var(--spacing-2);
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ── Quick Help FAQ Accordion Section ─────────────────────── */
+.faqSection {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-6);
+    box-shadow: var(--shadow-sm-value);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+}
+
+.faqHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-2);
+}
+
+.faqGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-3);
+}
+
+@media (min-width: 840px) {
+    .faqGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.faqItem {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--background);
+    overflow: hidden;
+}
+
+.faqQuestionBtn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: var(--spacing-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    text-align: left;
+    color: var(--foreground);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.faqQuestionBtn:hover {
+    background: var(--muted);
+}
+
+.faqChevron {
+    color: var(--muted-foreground);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.faqChevronOpen {
+    transform: rotate(180deg);
+    color: var(--primary);
+}
+
+.faqAnswer {
+    padding: 0 var(--spacing-4) var(--spacing-4);
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    .contactStack {
+        gap: var(--spacing-5);
     }
 
-    .contactFormSection {
-        padding: var(--spacing-6) var(--spacing-4);
+    .contactGrid {
+        gap: var(--spacing-5);
     }
 
-    .submitButton {
+    .contactFormSection,
+    .faqSection {
+        padding: var(--spacing-5);
+    }
+
+    .submitRow > button {
         width: 100%;
     }
 }

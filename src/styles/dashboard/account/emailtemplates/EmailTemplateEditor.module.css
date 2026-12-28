@@ -1,0 +1,566 @@
+/* Email Template Setup Form & Live Preview Layout */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.topBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.topBarLeft {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.backButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--radius-md);
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.backButton:hover {
+    background: var(--gray-100);
+    color: var(--text-primary);
+    border-color: var(--primary-300);
+}
+
+.pageHeading {
+    display: flex;
+    flex-direction: column;
+}
+
+.pageTitle {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.pageSubtitle {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    margin: 0.2rem 0 0 0;
+}
+
+/* Two-column split layout */
+.splitLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 1.75rem;
+    align-items: start;
+}
+
+@media (max-width: 1180px) {
+    .splitLayout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* -------------------------------------------------------------
+   Left Column: Email Setup Form
+------------------------------------------------------------- */
+.formCard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.formCardHeader {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.formCardTitle {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.formCardSubtitle {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    margin: 0.25rem 0 0 0;
+}
+
+.formGridTwo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 640px) {
+    .formGridTwo {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Placeholders bar */
+.placeholdersSection {
+    background: var(--gray-50);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.125rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+}
+
+.placeholdersHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.placeholdersTitle {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0;
+}
+
+.placeholdersHint {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Variables Grouping */
+.variablesGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+.variablesGroupHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.variablesGroupTitle {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.requiredTag {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-sm);
+    background: var(--error);
+    color: #ffffff;
+}
+
+.optionalTag {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-sm);
+    background: var(--muted);
+    color: var(--muted-foreground);
+}
+
+.placeholderChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.chipButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.35rem 0.65rem;
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    border: 1px solid var(--primary-200);
+    color: var(--primary-700);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+
+.chipButton:hover {
+    background: var(--primary-50);
+    border-color: var(--primary-400);
+    color: var(--primary-900);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.chipButton:active {
+    transform: translateY(0);
+}
+
+.chipPlus {
+    font-weight: 700;
+    color: var(--primary-500);
+    font-size: 0.85rem;
+}
+
+/* Required Chips Styling */
+.requiredChipMissing {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    border: 1.5px dashed var(--error);
+    color: var(--error);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+
+.requiredChipMissing:hover {
+    background: var(--gray-100);
+    border-color: var(--error);
+    transform: translateY(-1px);
+}
+
+.requiredChipIncluded {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    border: 1.5px solid var(--success);
+    color: var(--success);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+
+.requiredChipIncluded:hover {
+    background: var(--gray-100);
+    transform: translateY(-1px);
+}
+
+.statusBadge {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    margin-left: 0.25rem;
+}
+
+.statusMissing {
+    background: var(--error);
+    color: #ffffff;
+}
+
+.statusIncluded {
+    background: var(--success);
+    color: #ffffff;
+}
+
+/* Warning alert callout */
+.missingAlertCallout {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    border: 1px solid var(--error);
+    color: var(--error);
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.missingAlertIcon {
+    font-size: 1.125rem;
+    flex-shrink: 0;
+}
+
+.noVariablesNotice {
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+    font-style: italic;
+    margin: 0;
+}
+
+.formActions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.formActionsRight {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* -------------------------------------------------------------
+   Right Column: Mock Email Inbox Preview
+------------------------------------------------------------- */
+.previewSticky {
+    position: sticky;
+    top: 5.5rem;
+}
+
+.previewWindow {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Mock email toolbar (magenta / purple brand header) */
+.previewTopToolbar {
+    background: linear-gradient(135deg, var(--secondary-500) 0%, var(--primary-600) 100%);
+    color: #ffffff;
+    padding: 0.75rem 1.125rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.inboxBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    text-transform: uppercase;
+    background: transparent;
+    border: none;
+    cursor: default;
+}
+
+.previewToolbarIcons {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    color: #ffffff;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.previewModeBar {
+    background: var(--gray-100);
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 1.125rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.previewModeToggle {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+    color: var(--primary-700);
+    font-weight: 500;
+}
+
+.previewModeToggle:hover {
+    background: var(--primary-50);
+}
+
+/* Email Subject Banner */
+.previewSubjectBox {
+    padding: 1.125rem 1.25rem 0.875rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.previewSubjectLabel {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-tertiary);
+    margin-bottom: 0.25rem;
+}
+
+.previewSubjectText {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+/* Sender Meta Info */
+.previewSenderRow {
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--gray-50);
+}
+
+.senderAvatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-100);
+    color: var(--primary-700);
+    border: 1px solid var(--primary-300);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.senderInfo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.senderNameLine {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.senderName {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.previewTime {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+}
+
+.senderSubLine {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 0.125rem;
+}
+
+/* Email Body Canvas */
+.previewBodyCanvas {
+    padding: 1.5rem 1.25rem;
+    min-height: 320px;
+    max-height: 580px;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #111827;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.previewBodyCanvas :global(p) {
+    margin-bottom: 0.875rem;
+}
+
+.previewBodyCanvas :global(h1),
+.previewBodyCanvas :global(h2),
+.previewBodyCanvas :global(h3),
+.previewBodyCanvas :global(h4) {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    color: #111827;
+}
+
+.previewBodyCanvas :global(ul),
+.previewBodyCanvas :global(ol) {
+    margin-left: 1.25rem;
+    margin-bottom: 0.875rem;
+}
+
+.previewBodyCanvas :global(a) {
+    color: var(--primary-600);
+    text-decoration: underline;
+}
+
+.previewBodyCanvas :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.previewBodyCanvas :global(th),
+.previewBodyCanvas :global(td) {
+    border: 1px solid #e5e7eb;
+    padding: 0.5rem 0.75rem;
+}
+
+.emptyBodyNotice {
+    color: var(--text-tertiary);
+    font-style: italic;
+    text-align: center;
+    padding: 3rem 1rem;
+}

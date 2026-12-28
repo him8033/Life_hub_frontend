@@ -178,6 +178,32 @@
     text-align: center;
 }
 
+.replaceModeToggle {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    margin-bottom: var(--spacing-2);
+    flex-wrap: wrap;
+}
+
+.urlReplaceContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+
+.urlPreviewBox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-3);
+    background: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    max-height: 180px;
+    overflow: hidden;
+}
+
 /* Caption Section */
 .captionHint {
     font-size: var(--text-xs);
