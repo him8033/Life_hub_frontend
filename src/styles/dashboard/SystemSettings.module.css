@@ -1,0 +1,714 @@
+/* SystemSettings.module.css
+   Strictly references globals.css design tokens — zero hardcoded colors.
+*/
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-unit-3);
+    flex-wrap: wrap;
+}
+
+.sectionHint {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+}
+
+.kpiGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--spacing-unit-4);
+    margin-bottom: var(--spacing-unit-6);
+}
+
+.kpiCard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-unit-4);
+    box-shadow: var(--shadow-sm-value);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-unit-3);
+    min-width: 0;
+}
+
+.kpiIconBox {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-lg);
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
+}
+
+.kpiIconSuccess {
+    background: color-mix(in srgb, var(--success) 12%, transparent);
+    color: var(--success);
+}
+
+.kpiIconWarning {
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+    color: var(--warning);
+}
+
+.kpiIconInfo {
+    background: color-mix(in srgb, var(--info) 12%, transparent);
+    color: var(--info);
+}
+
+.kpiContent {
+    min-width: 0;
+    flex: 1;
+}
+
+.kpiLabel {
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+    font-weight: 500;
+}
+
+.kpiValue {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--foreground);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kpiSub {
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.guideBanner {
+    background: color-mix(in srgb, var(--primary) 6%, var(--card));
+    border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-unit-4);
+    margin-bottom: var(--spacing-unit-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-unit-3);
+}
+
+.guideHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-unit-3);
+    flex-wrap: wrap;
+}
+
+.guideTitle {
+    margin: 0;
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--foreground);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-unit-2);
+}
+
+.guideStepsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--spacing-unit-3);
+}
+
+.guideStepCard {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-unit-3);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-unit-3);
+}
+
+.guideStepNum {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guideStepTitle {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+.guideStepDesc {
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+    margin-top: 2px;
+    line-height: 1.45;
+}
+
+.twoColGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-unit-5);
+    margin-bottom: var(--spacing-unit-6);
+    align-items: stretch;
+}
+
+.fullWidthSection {
+    margin-bottom: var(--spacing-unit-6);
+}
+
+.cardBodyStack {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-unit-4);
+}
+
+.cardFooterRow {
+    margin-top: auto;
+    padding-top: var(--spacing-unit-4);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-unit-3);
+    flex-wrap: wrap;
+}
+
+.formatChoiceGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-unit-3);
+}
+
+.formatChoiceCard {
+    text-align: left;
+    padding: var(--spacing-unit-3);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--background);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.formatChoiceCard:hover {
+    border-color: var(--primary);
+    background: var(--accent);
+}
+
+.formatChoiceCardActive {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 8%, var(--card));
+    box-shadow: var(--shadow-sm-value);
+}
+
+.formatChoiceHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-unit-2);
+}
+
+.formatChoiceTitle {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+.formatChoiceTag {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: var(--radius-xl);
+    background: var(--muted);
+    color: var(--muted-foreground);
+}
+
+.formatChoiceCardActive .formatChoiceTag {
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.exportStatsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-unit-3);
+}
+
+.settingsDirectoryList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-unit-3);
+}
+
+.settingsDirectoryItem {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-unit-4);
+    padding: var(--spacing-unit-4);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--background);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.settingsDirectoryItem:hover {
+    border-color: var(--primary);
+    background: var(--accent);
+}
+
+.settingsDirectoryIcon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-xl);
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
+}
+
+.settingsDirectoryBody {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.settingsDirectoryTitleRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-unit-3);
+    flex-wrap: wrap;
+}
+
+.settingsDirectoryTitle {
+    margin: 0;
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+.settingsDirectoryDesc {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
+    line-height: 1.45;
+}
+
+.settingsTagRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-unit-2);
+    margin-top: 2px;
+}
+
+.settingsDirectoryAction {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.formGridTwo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-unit-4);
+}
+
+.panelCard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-unit-5);
+    box-shadow: var(--shadow-sm-value);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-unit-4);
+    min-width: 0;
+}
+
+.panelHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-unit-3);
+    padding-bottom: var(--spacing-unit-3);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.panelHeaderCollapsed {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.collapsibleHeader {
+    cursor: pointer;
+    user-select: none;
+}
+
+.panelTitle {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--foreground);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-unit-2);
+}
+
+.sectionBox {
+    background: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-unit-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-unit-3);
+}
+
+.sectionSubTitle {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--foreground);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-unit-2);
+}
+
+.modeTabs {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: var(--radius-md);
+    background: var(--muted);
+    border: 1px solid var(--border);
+    gap: 4px;
+}
+
+.modeTab {
+    border: none;
+    background: transparent;
+    color: var(--muted-foreground);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.modeTabActive {
+    background: var(--card);
+    color: var(--foreground);
+    box-shadow: var(--shadow-sm-value);
+}
+
+.fileDropBox {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-unit-5);
+    text-align: center;
+    background: var(--background);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-unit-2);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.fileDropBox:hover {
+    border-color: var(--primary);
+    background: var(--accent);
+}
+
+.fileInputHidden {
+    display: none;
+}
+
+.statusCallout {
+    border-radius: var(--radius-md);
+    padding: var(--spacing-unit-3);
+    font-size: var(--text-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border: 1px solid var(--border);
+    background: var(--muted);
+    color: var(--foreground);
+}
+
+.statusCalloutSuccess {
+    border-color: color-mix(in srgb, var(--success) 40%, var(--border));
+    background: color-mix(in srgb, var(--success) 8%, var(--card));
+}
+
+.statusCalloutWarning {
+    border-color: color-mix(in srgb, var(--warning) 40%, var(--border));
+    background: color-mix(in srgb, var(--warning) 8%, var(--card));
+}
+
+.statusCalloutDanger {
+    border-color: color-mix(in srgb, var(--destructive) 45%, var(--border));
+    background: color-mix(in srgb, var(--destructive) 8%, var(--card));
+    color: var(--destructive);
+}
+
+.tableScrollBox {
+    max-height: 290px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--background);
+}
+
+.miniTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-xs);
+}
+
+.miniTable th {
+    position: sticky;
+    top: 0;
+    background: var(--muted);
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--foreground);
+    font-weight: 600;
+}
+
+.miniTable td {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--foreground);
+}
+
+.miniTableRow:last-child td {
+    border-bottom: none;
+}
+
+.monoText {
+    font-family: monospace;
+    font-size: var(--text-xs);
+}
+
+.actionRow {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-unit-3);
+    flex-wrap: wrap;
+}
+
+.progressCard {
+    background: var(--card);
+    border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-unit-5);
+    margin-bottom: var(--spacing-unit-6);
+    box-shadow: var(--shadow-sm-value);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-unit-4);
+}
+
+.progressCardSuccess {
+    border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+}
+
+.progressCardDanger {
+    border-color: color-mix(in srgb, var(--destructive) 45%, var(--border));
+}
+
+.progressTopRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-unit-3);
+    flex-wrap: wrap;
+}
+
+.progressPercent {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.timerBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-xl);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--foreground);
+}
+
+.timerBadgeActive {
+    border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+    background: color-mix(in srgb, var(--primary) 10%, var(--card));
+    color: var(--primary);
+}
+
+.timerBadgeDone {
+    border-color: color-mix(in srgb, var(--success) 40%, var(--border));
+    background: color-mix(in srgb, var(--success) 10%, var(--card));
+    color: var(--success);
+}
+
+.timerBadgeFailed {
+    border-color: color-mix(in srgb, var(--destructive) 45%, var(--border));
+    background: color-mix(in srgb, var(--destructive) 10%, var(--card));
+    color: var(--destructive);
+}
+
+.progressBarTrack {
+    width: 100%;
+    height: 10px;
+    border-radius: 9999px;
+    background: var(--muted);
+    overflow: hidden;
+}
+
+.progressBarFill {
+    height: 100%;
+    border-radius: 9999px;
+    background: var(--primary);
+    transition: width 0.35s ease;
+}
+
+.progressBarFillSuccess {
+    background: var(--success);
+}
+
+.progressBarFillDanger {
+    background: var(--destructive);
+}
+
+.phaseRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-unit-2);
+}
+
+.phasePill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-xl);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--muted-foreground);
+}
+
+.phasePillActive {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 12%, var(--card));
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.phasePillDone {
+    border-color: color-mix(in srgb, var(--success) 40%, var(--border));
+    background: color-mix(in srgb, var(--success) 10%, var(--card));
+    color: var(--success);
+}
+
+.phasePillFailed {
+    border-color: color-mix(in srgb, var(--destructive) 45%, var(--border));
+    background: color-mix(in srgb, var(--destructive) 10%, var(--card));
+    color: var(--destructive);
+}
+
+.telemetryGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: var(--spacing-unit-3);
+}
+
+.telemetryBox {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-unit-3);
+    min-width: 0;
+}
+
+.telemetryLabel {
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+}
+
+.telemetryValue {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--foreground);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+    .twoColGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .formGridTwo,
+    .formatChoiceGrid,
+    .exportStatsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .settingsDirectoryItem {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .settingsDirectoryAction {
+        align-self: flex-end;
+    }
+}

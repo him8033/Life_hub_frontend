@@ -6,9 +6,7 @@
 
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQueryWithReauth } from "@/services/api/baseQueryWithReauth";
-import { tokenService } from "@/services/auth/token.service";
-
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "";
+import { downloadAuthenticatedFile } from "@/utils/download.utils";
 
 export const storageApi = createApi({
     reducerPath: "storageApi",
@@ -246,52 +244,6 @@ export const storageApi = createApi({
         }),
     }),
 });
-
-/**
- * Authenticated binary download helper for instance ZIP backups and individual assets.
- */
-async function downloadAuthenticatedFile(relativePath, fallbackFilename) {
-    const { access, session_id } = tokenService.get();
-    const headers = {};
-    if (access) headers["authorization"] = `Bearer ${access}`;
-    if (session_id && session_id !== "undefined" && session_id !== "null") {
-        headers["x-session-id"] = session_id;
-    }
-
-    const response = await fetch(`${BASE_URL}/api/v1/${relativePath}`, {
-        method: "GET",
-        headers,
-    });
-
-    if (!response.ok) {
-        let message = "Download failed";
-        try {
-            const errJson = await response.json();
-            message =
-                errJson?.errors?.non_field_errors?.[0] ||
-                errJson?.message ||
-                message;
-        } catch {
-            // ignore non-JSON body
-        }
-        throw new Error(message);
-    }
-
-    const disposition = response.headers.get("content-disposition") || "";
-    const match = disposition.match(/filename="?([^";]+)"?/i);
-    const filename = match?.[1] || response.headers.get("x-backup-filename") || fallbackFilename;
-
-    const blob = await response.blob();
-    const url = window.URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = filename;
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
-    window.URL.revokeObjectURL(url);
-    return filename;
-}
 
 export const downloadStorageInstanceBackup = (storageinstance_id, prefix = "instance") =>
     downloadAuthenticatedFile(
