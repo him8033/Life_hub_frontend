@@ -18,7 +18,13 @@ import {
     useDeleteSpotImageMutation,
     useReplaceSpotImageMutation
 } from '@/services/api/spotImageApi';
+import { useGetGlobalSystemSettingsQuery } from '@/services/api/dashboard/settings/settingsApi';
 import { extractErrorMessage } from '@/utils/errorHandler';
+import {
+    isBucketPathVariableRef,
+    resolveSpotImagePreviewUrl,
+    validateSpotImageReference,
+} from '@/utils/spotImageUrl';
 
 // Styles
 import styles from '@/styles/travelspots/steps/CommonStepStyles.module.css';
@@ -47,8 +53,10 @@ const Step4ImageManagement = ({
     const [editingImage, setEditingImage] = useState(null);
     const [openMenuId, setOpenMenuId] = useState(null);
 
-    // Fetch images
+    // Fetch images & optional System Settings common_bucket_path for $bucket_path live preview
     const { data: imagesData, isLoading: imagesLoading, refetch } = useGetTravelSpotImagesQuery(travelSpot.travelspot_id);
+    const { data: settingsConfigRes } = useGetGlobalSystemSettingsQuery();
+    const commonBucketPath = settingsConfigRes?.data?.common_bucket_path || '';
 
     // Mutations
     const [uploadSpotImage, { isLoading: isUploadSpotImage }] = useUploadSpotImageMutation();
@@ -102,22 +110,18 @@ const Step4ImageManagement = ({
         return `spot-image-${Date.now()}.${safeExt}`;
     };
 
-    const isValidExternalUrl = (value) => /^https?:\/\/\S+$/i.test((value || '').trim());
+    const urlValidation = validateSpotImageReference(externalImageUrl);
+    const resolvedPreviewUrl = resolveSpotImagePreviewUrl(externalImageUrl, commonBucketPath);
 
     const handleUploadImage = async () => {
         if (uploadMode === 'url') {
-            const trimmedUrl = externalImageUrl.trim();
-            if (!isValidExternalUrl(trimmedUrl)) {
-                showSnackbar('Please enter a valid http:// or https:// image URL', 'error', 4000);
-                return;
-            }
-            if (trimmedUrl.length > 255) {
-                showSnackbar('Image URL must be 255 characters or fewer', 'error', 4000);
+            if (!urlValidation.valid) {
+                showSnackbar(urlValidation.error, 'error', 4000);
                 return;
             }
 
             try {
-                const payload = { image_url: trimmedUrl };
+                const payload = { image_url: urlValidation.normalized };
                 if (imageCaption.trim()) {
                     payload.caption = imageCaption.trim();
                 }
@@ -220,18 +224,14 @@ const Step4ImageManagement = ({
                 formData.append('image', updatedData.imageFile, getSafeImageFilename(updatedData.imageFile));
                 payload = formData;
             } else if (updatedData.imageUrl) {
-                const trimmedUrl = updatedData.imageUrl.trim();
-                if (!isValidExternalUrl(trimmedUrl)) {
-                    showSnackbar('Please enter a valid http:// or https:// image URL', 'error', 4000);
-                    return;
-                }
-                if (trimmedUrl.length > 255) {
-                    showSnackbar('Image URL must be 255 characters or fewer', 'error', 4000);
+                const validation = validateSpotImageReference(updatedData.imageUrl);
+                if (!validation.valid) {
+                    showSnackbar(validation.error, 'error', 4000);
                     return;
                 }
                 payload = {
                     caption: captionValue,
-                    image_url: trimmedUrl,
+                    image_url: validation.normalized,
                 };
             } else {
                 const formData = new FormData();
@@ -399,9 +399,9 @@ const Step4ImageManagement = ({
                                 />
                             ) : (
                                 <div className={styles.urlPreviewBox}>
-                                    {isValidExternalUrl(externalImageUrl) && !urlPreviewError ? (
+                                    {resolvedPreviewUrl && !urlPreviewError ? (
                                         <img
-                                            src={externalImageUrl.trim()}
+                                            src={resolvedPreviewUrl}
                                             alt="Image URL preview"
                                             className={styles.urlPreviewImage}
                                             onError={() => setUrlPreviewError(true)}
@@ -412,7 +412,9 @@ const Step4ImageManagement = ({
                                             <span>
                                                 {urlPreviewError
                                                     ? 'Preview unavailable — verify the URL opens an image directly'
-                                                    : 'Paste a direct http:// or https:// image URL to preview'}
+                                                    : isBucketPathVariableRef(externalImageUrl) && !commonBucketPath
+                                                    ? 'Common Bucket Path is not set in General Settings yet; preview will appear once configured'
+                                                    : 'Paste http(s)://... or $bucket_path/travelhub/... to preview'}
                                             </span>
                                         </div>
                                     )}
@@ -424,8 +426,8 @@ const Step4ImageManagement = ({
                             {uploadMode === 'url' && (
                                 <SimpleInput
                                     name="image_url"
-                                    label="Hardcoded Image URL"
-                                    placeholder="https://example.com/travelspot/photo.jpg"
+                                    label="Image URL or $bucket_path Reference"
+                                    placeholder="https://... or $bucket_path/travelhub/spots/1.jpg"
                                     value={externalImageUrl}
                                     onChange={(e) => {
                                         setExternalImageUrl(e.target.value);
@@ -433,7 +435,11 @@ const Step4ImageManagement = ({
                                     }}
                                     size="md"
                                     disabled={isUploadSpotImage}
-                                    description="Direct HTTPS/HTTP image URL (max 255 characters)"
+                                    description={
+                                        commonBucketPath
+                                            ? `Active $bucket_path: ${commonBucketPath} (max 255 chars)`
+                                            : 'Supports http(s):// URL or $bucket_path/... configured in General Settings (max 255 chars)'
+                                    }
                                 />
                             )}
 
@@ -457,7 +463,7 @@ const Step4ImageManagement = ({
                                     loadingText={uploadMode === 'url' ? 'Saving URL...' : 'Uploading...'}
                                     disabled={
                                         isUploadSpotImage ||
-                                        (uploadMode === 'file' ? !newImage : !isValidExternalUrl(externalImageUrl))
+                                        (uploadMode === 'file' ? !newImage : !urlValidation.valid)
                                     }
                                     icon={uploadMode === 'url' ? <FiLink /> : <FiUpload />}
                                 >
@@ -522,6 +528,7 @@ const Step4ImageManagement = ({
                 {/* Edit Modal */}
                 <EditImageModal
                     image={editingImage}
+                    commonBucketPath={commonBucketPath}
                     isSaving={isReplaceSpotImage}
                     onSave={handleSaveEdit}
                     onCancel={handleCancelEdit}

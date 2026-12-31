@@ -37,12 +37,12 @@ export default function SettingsHubPage() {
             href: ROUTES.DASHBOARD.SETTINGS.GENERAL,
             icon: <FiSliders />,
             iconVariant: "",
-            tags: ["Platform Config", "Backup Defaults", "Email Alerts", "Custom Variables"],
+            tags: ["Platform Config", "Common Bucket Path", "Backup Defaults", "Custom Variables"],
             metaText: configData
                 ? `${configData.site_name || "Life Hub"} • Poll every ${
                       configData.backup_status_poll_interval_seconds ?? 10
-                  }s • ${configData.backup_notify_email ? "Alerts On" : "Alerts Off"}`
-                : "Site settings, defaults & dynamic items",
+                  }s • ${configData.common_bucket_path ? "Bucket Path Set" : "No Bucket Path"}`
+                : "Site settings, bucket path & dynamic items",
         },
         {
             key: "database",

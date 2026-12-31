@@ -179,6 +179,7 @@ export default function GeneralSettingsPage() {
             excluded_tables_text: "",
             backup_notify_email: "",
             backup_status_poll_interval_seconds: "10",
+            common_bucket_path: "",
         },
     });
 
@@ -201,6 +202,7 @@ export default function GeneralSettingsPage() {
                 backup_status_poll_interval_seconds: String(
                     configData.backup_status_poll_interval_seconds ?? 10
                 ),
+                common_bucket_path: configData.common_bucket_path || "",
             });
         }
     }, [configData, methods]);
@@ -237,6 +239,7 @@ export default function GeneralSettingsPage() {
                 backup_status_poll_interval_seconds: Number(
                     formData.backup_status_poll_interval_seconds
                 ),
+                common_bucket_path: (formData.common_bucket_path || "").trim().replace(/\/+$/, ""),
             };
             const res = await updateConfig(payload).unwrap();
             showSnackbar(res.message || "Platform settings updated successfully", "success", 5000);
@@ -419,6 +422,13 @@ export default function GeneralSettingsPage() {
                                 placeholder="contact@example.com"
                             />
                         </div>
+
+                        <FormInput
+                            name="common_bucket_path"
+                            label="Common Bucket Path ($bucket_path)"
+                            placeholder="https://example.supabase.co/storage/v1/object/public/LifeHub"
+                            description="Base bucket or CDN URL substituted automatically wherever a TravelSpot image uses $bucket_path/..."
+                        />
 
                         <div className={settingsStyles.formGridTwo}>
                             <div className={settingsStyles.sectionBox}>

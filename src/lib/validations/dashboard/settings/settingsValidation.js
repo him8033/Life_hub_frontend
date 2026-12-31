@@ -32,6 +32,16 @@ export const globalSystemSettingSchema = z.object({
         .int("Polling interval must be a whole number of seconds")
         .min(3, "Minimum 3 seconds")
         .max(300, "Maximum 300 seconds"),
+    common_bucket_path: z
+        .string()
+        .trim()
+        .max(500, "Common bucket path must be 500 characters or less")
+        .refine(
+            (val) => !val || /^https?:\/\/\S+$/i.test(val),
+            "Enter a valid http:// or https:// bucket URL"
+        )
+        .optional()
+        .or(z.literal("")),
 });
 
 export const systemSettingItemSchema = z
