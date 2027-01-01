@@ -7,7 +7,7 @@
     min-height: 600px;
     max-height: 800px;
     overflow: hidden;
-    background: var(--color-gray-900);
+    background: var(--overlay-strong);
     width: 100%;
 }
 
@@ -43,7 +43,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     text-align: center;
-    color: white;
+    color: var(--on-media);
     z-index: 10;
     width: 90%;
     max-width: 1000px;
@@ -54,15 +54,15 @@
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-2);
-    background: rgba(255, 255, 255, 0.15);
+    background: color-mix(in srgb, var(--on-media) 15%, transparent);
     backdrop-filter: blur(12px);
     padding: var(--spacing-2) var(--spacing-6);
-    border-radius: 40px;
+    border-radius: var(--radius-full);
     font-size: var(--text-sm);
     letter-spacing: 1.5px;
     margin-bottom: var(--spacing-6);
     text-transform: uppercase;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid color-mix(in srgb, var(--on-media) 22%, transparent);
     font-weight: 500;
 }
 
@@ -70,10 +70,10 @@
     font-size: clamp(3rem, 8vw, 5.5rem);
     font-weight: 800;
     margin-bottom: var(--spacing-4);
-    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+    text-shadow: 2px 2px 10px var(--overlay-bg);
     letter-spacing: -1px;
     line-height: 1.1;
-    color: white;
+    color: var(--on-media);
 }
 
 .heroSubtitle {
@@ -85,7 +85,7 @@
     margin-right: auto;
     line-height: 1.4;
     opacity: 0.95;
-    color: white;
+    color: var(--on-media);
 }
 
 /* Hero Actions - Modern Button Styles */
@@ -101,12 +101,12 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+    background: color-mix(in srgb, var(--card) 94%, transparent);
     backdrop-filter: blur(10px);
-    color: #1a1a2e;
+    color: var(--card-foreground);
     border: none;
-    border-radius: 50px;
-    padding: 12px 28px;
+    border-radius: var(--radius-full);
+    padding: var(--spacing-3) 28px;
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
@@ -115,7 +115,7 @@
     letter-spacing: 0.8px;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-md);
 }
 
 .heroActionButton::before {
@@ -125,7 +125,7 @@
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--on-media) 30%, transparent), transparent);
     transition: left 0.5s ease;
 }
 
@@ -135,8 +135,8 @@
 
 .heroActionButton:hover {
     transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-    background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+    box-shadow: var(--shadow-xl);
+    background: var(--card);
 }
 
 .heroActionButton:active {
@@ -145,33 +145,33 @@
 
 /* Individual button color variations */
 .heroActionButton:nth-child(1) {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: var(--brand-gradient);
+    color: var(--on-brand);
 }
 
 .heroActionButton:nth-child(2) {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    color: white;
+    background: linear-gradient(135deg, var(--secondary-500) 0%, var(--destructive) 100%);
+    color: var(--on-media);
 }
 
 .heroActionButton:nth-child(3) {
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-    color: white;
+    background: linear-gradient(135deg, var(--info) 0%, var(--primary) 100%);
+    color: var(--on-media);
 }
 
 .heroActionButton:nth-child(1):hover {
-    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
-    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    filter: brightness(1.06);
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--primary) 40%, transparent);
 }
 
 .heroActionButton:nth-child(2):hover {
-    background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
-    box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+    filter: brightness(1.06);
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--destructive) 40%, transparent);
 }
 
 .heroActionButton:nth-child(3):hover {
-    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-    box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+    filter: brightness(1.06);
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--info) 40%, transparent);
 }
 
 /* Navigation Arrows - Modern Gradient */
@@ -179,8 +179,8 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
-    border: none;
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    border: 1px solid var(--border);
     border-radius: 50%;
     width: 56px;
     height: 56px;
@@ -190,16 +190,16 @@
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 20;
-    color: #1a1a2e;
+    color: var(--card-foreground);
     font-size: var(--text-2xl);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-md);
     backdrop-filter: blur(5px);
 }
 
 .heroNav:hover {
-    background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+    background: var(--card);
     transform: translateY(-50%) scale(1.15);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--shadow-xl);
 }
 
 .heroNav:active {
@@ -229,7 +229,7 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.4);
+    background: color-mix(in srgb, var(--on-media) 40%, transparent);
     border: none;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -238,14 +238,14 @@
 }
 
 .heroDot:hover {
-    background: rgba(255, 255, 255, 0.8);
+    background: color-mix(in srgb, var(--on-media) 80%, transparent);
     transform: scale(1.3);
 }
 
 .heroDot.active {
-    background: white;
+    background: var(--on-media);
     width: 28px;
-    border-radius: 20px;
+    border-radius: var(--radius-2xl);
     transform: scale(1);
 }
 
@@ -258,16 +258,16 @@
     position: absolute;
     bottom: var(--spacing-10);
     right: var(--spacing-8);
-    background: rgba(0, 0, 0, 0.75);
+    background: var(--overlay-strong);
     backdrop-filter: blur(10px);
-    color: white;
+    color: var(--on-media);
     padding: var(--spacing-2) var(--spacing-5);
-    border-radius: 30px;
+    border-radius: var(--radius-full);
     font-size: var(--text-sm);
     font-weight: 600;
     z-index: 20;
     letter-spacing: 0.5px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid color-mix(in srgb, var(--on-media) 20%, transparent);
 }
 
 /* Scroll Indicator - Modern */
@@ -276,7 +276,7 @@
     bottom: var(--spacing-5);
     left: 50%;
     transform: translateX(-50%);
-    color: white;
+    color: var(--on-media);
     font-size: var(--text-sm);
     display: flex;
     flex-direction: column;
@@ -300,7 +300,7 @@
 }
 
 .heroScrollIndicator:focus {
-    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline: 2px solid color-mix(in srgb, var(--on-media) 50%, transparent);
     outline-offset: 4px;
     border-radius: var(--radius-sm);
 }
@@ -313,7 +313,7 @@
 
 /* No Images State */
 .heroSection.noImages {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--brand-gradient);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -321,7 +321,7 @@
 
 .noImageContent {
     text-align: center;
-    color: white;
+    color: var(--on-brand);
     padding: var(--spacing-10);
     max-width: 800px;
 }
@@ -329,7 +329,7 @@
 .noImageIcon {
     font-size: var(--text-5xl);
     margin-bottom: var(--spacing-8);
-    color: rgba(255, 255, 255, 0.7);
+    color: color-mix(in srgb, var(--on-brand) 75%, transparent);
     animation: float 3s ease-in-out infinite;
 }
 
@@ -337,16 +337,16 @@
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-2);
-    background: rgba(255, 255, 255, 0.15);
+    background: color-mix(in srgb, var(--on-brand) 15%, transparent);
     backdrop-filter: blur(10px);
     padding: var(--spacing-2) var(--spacing-6);
-    border-radius: 40px;
+    border-radius: var(--radius-full);
     font-size: var(--text-sm);
     letter-spacing: 1.5px;
     margin-top: var(--spacing-5);
     text-transform: uppercase;
     font-weight: 500;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid color-mix(in srgb, var(--on-brand) 30%, transparent);
 }
 
 /* Animations */
@@ -480,8 +480,8 @@
     }
 
     .heroActionButton {
-        padding: 8px 18px;
-        font-size: 0.75rem;
+        padding: var(--spacing-2) 18px;
+        font-size: var(--text-xs);
         gap: 6px;
     }
 }

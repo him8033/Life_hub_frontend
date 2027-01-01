@@ -6,11 +6,16 @@ import { useRouter, usePathname } from 'next/navigation';
 import styles from '@/styles/layout/Header.module.css';
 import { ROUTES } from '@/routes/routes.constants';
 import { tokenService } from '@/services/auth/token.service';
+import { useSiteSettings } from '@/context/SiteSettingsContext';
 import { FaBars, FaTimes } from 'react-icons/fa';
 
 export default function Header() {
     const router = useRouter();
     const pathname = usePathname();
+    const { site } = useSiteSettings();
+    const siteName = site?.name || 'LifeHub';
+    const lightLogoUrl = site?.logo_url || '';
+    const darkLogoUrl = site?.dark_logo_url || '';
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [userName, setUserName] = useState('');
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -64,8 +69,27 @@ export default function Header() {
             <div className={styles.container}>
                 {/* Logo */}
                 <div className={styles.logoSection}>
-                    <Link href={ROUTES.PUBLIC.HOME} className={styles.logo}>
-                        <span className={styles.logoText}>LifeHub</span>
+                    <Link href={ROUTES.PUBLIC.HOME} className={styles.logo} aria-label={siteName}>
+                        {lightLogoUrl || darkLogoUrl ? (
+                            <>
+                                {lightLogoUrl && (
+                                    <img
+                                        src={lightLogoUrl}
+                                        alt={siteName}
+                                        className={`${styles.logoImage} ${darkLogoUrl ? styles.logoImageLightWithDark : ''}`}
+                                    />
+                                )}
+                                {darkLogoUrl && (
+                                    <img
+                                        src={darkLogoUrl}
+                                        alt={siteName}
+                                        className={`${styles.logoImage} ${styles.logoImageDark}`}
+                                    />
+                                )}
+                            </>
+                        ) : (
+                            <span className={styles.logoText}>{siteName}</span>
+                        )}
                     </Link>
                 </div>
 

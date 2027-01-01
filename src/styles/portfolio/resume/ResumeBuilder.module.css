@@ -45,14 +45,6 @@
 }
 
 /* Dark Mode */
-.dark .comingSoon h3 {
-    color: var(--gray-100);
-}
-
-.dark .comingSoon p {
-    color: var(--gray-400);
-}
-
 /* Responsive */
 @media (max-width: 480px) {
     .comingSoon {

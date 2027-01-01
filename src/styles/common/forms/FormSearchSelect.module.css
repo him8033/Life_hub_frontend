@@ -56,7 +56,7 @@
 
 .inputWrapper:focus-within {
     border-color: var(--ring);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 20%, transparent);
+    box-shadow: var(--focus-ring);
 }
 
 .inputWrapper.error {
@@ -78,8 +78,8 @@
     outline: none;
     background: transparent;
     color: var(--foreground);
-    padding-left: 3rem;
-    padding-right: 5rem;
+    padding-left: var(--spacing-12);
+    padding-right: var(--spacing-20);
 }
 
 .input::placeholder {
@@ -140,7 +140,7 @@
     align-items: center;
     justify-content: center;
     color: var(--muted-foreground);
-    padding: 4px;
+    padding: var(--spacing-1);
     border-radius: 50%;
     transition: all 0.2s ease;
 }
@@ -161,7 +161,7 @@
     background: var(--background) !important;
     border: 1px solid var(--border) !important;
     border-radius: var(--radius-md) !important;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
+    box-shadow: var(--shadow-xl-value) !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     z-index: 99999 !important;
@@ -202,7 +202,7 @@
 .optionsList {
     overflow-y: auto !important;
     max-height: inherit !important;
-    padding: 4px !important;
+    padding: var(--spacing-1) !important;
     min-height: 50px !important;
 }
 
@@ -216,7 +216,7 @@
 
 .optionsList::-webkit-scrollbar-thumb {
     background: var(--border);
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
 }
 
 .optionsList::-webkit-scrollbar-thumb:hover {
@@ -230,7 +230,7 @@
     display: flex !important;
     align-items: center !important;
     gap: 0.75rem !important;
-    padding: 0.65rem 1rem !important;
+    padding: 0.65rem var(--spacing-4) !important;
     cursor: pointer !important;
     color: var(--foreground) !important;
     transition: background 0.15s ease !important;
@@ -272,7 +272,7 @@
     font-size: var(--text-xs);
     color: var(--muted-foreground);
     background: var(--muted);
-    padding: 1px 8px;
+    padding: 1px var(--spacing-2);
     border-radius: var(--radius-full);
     display: inline-block;
     width: fit-content;
@@ -315,8 +315,8 @@
    SELECTED DISPLAY
    ============================================ */
 .selectedDisplay {
-    margin-top: 8px;
-    padding: 8px 12px;
+    margin-top: var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-3);
     background: var(--accent);
     border-radius: var(--radius-sm);
 }
@@ -336,7 +336,7 @@
 }
 
 .selectedIcon {
-    font-size: 1rem;
+    font-size: var(--text-base);
     flex-shrink: 0;
 }
 
@@ -350,7 +350,7 @@
     font-size: var(--text-xs);
     color: var(--muted-foreground);
     background: var(--background);
-    padding: 1px 8px;
+    padding: 1px var(--spacing-2);
     border-radius: var(--radius-full);
     flex-shrink: 0;
 }
@@ -363,7 +363,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 1.5rem;
+    padding: var(--spacing-6);
     gap: 0.75rem;
     color: var(--muted-foreground);
     font-size: var(--text-sm);
@@ -392,7 +392,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 1.5rem;
+    padding: var(--spacing-6);
     gap: 0.5rem;
     color: var(--muted-foreground);
     font-size: var(--text-sm);
@@ -409,7 +409,7 @@
    ============================================ */
 .loadMoreBtn {
     width: 100%;
-    padding: 0.5rem;
+    padding: var(--spacing-2);
     border: none;
     border-top: 1px solid var(--border);
     background: var(--muted);
@@ -447,60 +447,16 @@
 }
 
 /* ============================================
-   DARK MODE
+   DARK MODE (inherited via globals.css semantic tokens)
    ============================================ */
-.dark .inputWrapper {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-}
-
 .dark .inputWrapper:focus-within {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
+    box-shadow: var(--focus-ring);
 }
 
-.dark .dropdown {
-    background: var(--gray-800) !important;
-    border-color: var(--gray-700) !important;
-}
-
-.dark .option:hover {
-    background: var(--gray-700) !important;
-}
-
-.dark .highlight {
-    background: color-mix(in srgb, var(--primary) 20%, var(--gray-800)) !important;
-}
-
+.dark .highlight,
 .dark .selected {
-    background: color-mix(in srgb, var(--primary) 20%, var(--gray-800)) !important;
-}
-
-.dark .optionCategory {
-    background: var(--gray-700);
-    color: var(--gray-400);
-}
-
-.dark .selectedDisplay {
-    background: var(--gray-700);
-}
-
-.dark .selectedCategory {
-    background: var(--gray-800);
-    color: var(--gray-400);
-}
-
-.dark .loadMoreBtn {
-    background: var(--gray-700);
-    border-color: var(--gray-600);
-}
-
-.dark .loadMoreBtn:hover:not(:disabled) {
-    background: var(--gray-600);
-}
-
-.dark .clear:hover {
-    background: var(--gray-700);
+    background: color-mix(in srgb, var(--primary) 20%, var(--card)) !important;
 }
 
 /* ============================================
@@ -508,13 +464,13 @@
    ============================================ */
 @media (max-width: 640px) {
     .input {
-        padding-left: 2.5rem;
-        padding-right: 4rem;
+        padding-left: var(--spacing-10);
+        padding-right: var(--spacing-16);
         font-size: var(--text-sm);
     }
 
     .option {
-        padding: 0.55rem 0.75rem !important;
+        padding: 0.55rem var(--spacing-3) !important;
         min-height: 38px !important;
     }
 

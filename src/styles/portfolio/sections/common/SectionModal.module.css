@@ -3,7 +3,7 @@
 .modalOverlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: var(--overlay-bg);
     backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
@@ -129,7 +129,7 @@
 
 .modalBody::-webkit-scrollbar-thumb {
     background: var(--border);
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
 }
 
 .modalBody::-webkit-scrollbar-thumb:hover {
@@ -144,25 +144,6 @@
     padding: var(--spacing-4) var(--spacing-6);
     border-top: 1px solid var(--border);
     flex-shrink: 0;
-}
-
-/* Dark Mode */
-.dark .modalContent {
-    background: var(--gray-900);
-    border-color: var(--gray-800);
-}
-
-.dark .modalHeader {
-    border-color: var(--gray-800);
-}
-
-.dark .modalCloseBtn {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-}
-
-.dark .modalActions {
-    border-color: var(--gray-800);
 }
 
 /* Responsive */

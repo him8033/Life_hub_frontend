@@ -23,7 +23,7 @@
 
 .photoCount {
     background: var(--brand-gradient);
-    color: white;
+    color: var(--on-brand);
     padding: var(--spacing-1) var(--spacing-4);
     border-radius: var(--radius-2xl);
     font-size: var(--text-xs);
@@ -117,8 +117,8 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
-    color: white;
+    background: linear-gradient(transparent, var(--overlay-strong));
+    color: var(--on-media);
     padding: var(--spacing-4);
     font-size: var(--text-sm);
     opacity: 0;
@@ -137,7 +137,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--overlay-bg);
     display: flex;
     gap: var(--spacing-2);
     align-items: center;
@@ -147,19 +147,19 @@
 }
 
 .photoActionBtn {
-    background: rgba(255, 255, 255, 0.9) !important;
-    color: var(--foreground) !important;
+    background: color-mix(in srgb, var(--card) 92%, transparent) !important;
+    color: var(--card-foreground) !important;
     border: none !important;
 }
 
 .photoActionBtn:hover {
-    background: white !important;
+    background: var(--card) !important;
     transform: scale(1.05);
 }
 
 .deleteBtn:hover {
     background: var(--destructive) !important;
-    color: white !important;
+    color: var(--destructive-foreground) !important;
 }
 
 .primaryBadge {

@@ -24,6 +24,7 @@ import SimpleInput from '@/components/common/forms/SimpleInput';
 import SimpleTextarea from '@/components/common/forms/SimpleTextarea';
 import Button from '@/components/common/buttons/Button';
 import { useSnackbar } from '@/context/SnackbarContext';
+import { useSiteSettings, useSiteVariable } from '@/context/SiteSettingsContext';
 import styles from '@/styles/pages/Contact.module.css';
 
 const TOPICS = [
@@ -54,6 +55,15 @@ const SUPPORT_FAQS = [
 
 export default function ContactPage() {
     const { showSuccess, showError } = useSnackbar();
+    const { site } = useSiteSettings();
+    const siteName = site?.name || 'LifeHub';
+    const supportEmail = site?.support_email || 'support@lifehub.com';
+    const contactEmail = site?.contact_email || 'info@lifehub.com';
+    const contactPhone = useSiteVariable('contact_phone', '+91 98765 43210');
+    const contactAddress = useSiteVariable('contact_address', '123 Travel Street, Connaught Place');
+    const contactCity = useSiteVariable('contact_city', 'New Delhi, India 110001');
+    const businessHours = useSiteVariable('business_hours', 'Mon–Fri, 9:00 AM – 6:00 PM IST');
+    const responseSla = useSiteVariable('support_response_sla', '< 24h');
     const [copiedKey, setCopiedKey] = useState(null);
     const [selectedTopic, setSelectedTopic] = useState('');
     const [openFaqIndex, setOpenFaqIndex] = useState(0);
@@ -119,14 +129,14 @@ export default function ContactPage() {
         <PageLayout
             heroEyebrow="Support & Partnerships"
             heroEyebrowIcon={<FiMail size={12} />}
-            heroTitle="Get in Touch With the LifeHub Team"
+            heroTitle={`Get in Touch With the ${siteName} Team`}
             heroDescription="Have feedback on a destination listing, data correction, partnership inquiry, or technical question? Send us a message and our team will respond promptly."
             heroImage="/images/banners/contact-banner.jpg"
             heroImageAlt="Warm sunlit stone courtyard doorway overlooking pine-covered Indian hills at dusk"
             heroStats={[
-                { value: 'New Delhi', label: 'India HQ' },
+                { value: contactCity.split(',')[0] || 'New Delhi', label: 'India HQ' },
                 { value: 'Mon–Fri', label: '9am–6pm' },
-                { value: '< 24h', label: 'Response' },
+                { value: responseSla, label: 'Response' },
             ]}
         >
             <div className={styles.contactStack}>
@@ -150,9 +160,9 @@ export default function ContactPage() {
                                     <div className={styles.contactItemBody}>
                                         <h3>Visit Us</h3>
                                         <p>
-                                            123 Travel Street, Connaught Place
+                                            {contactAddress}
                                             <br />
-                                            New Delhi, India 110001
+                                            {contactCity}
                                         </p>
                                     </div>
                                 </div>
@@ -166,9 +176,9 @@ export default function ContactPage() {
                                     <div className={styles.contactItemBody}>
                                         <h3>Call Us</h3>
                                         <p>
-                                            +91 98765 43210
+                                            {contactPhone}
                                             <br />
-                                            Mon–Fri, 9:00 AM – 6:00 PM IST
+                                            {businessHours}
                                         </p>
                                     </div>
                                 </div>
@@ -178,7 +188,7 @@ export default function ContactPage() {
                                         copiedKey === 'phone' ? styles.copyActionSuccess : ''
                                     }`}
                                     onClick={() =>
-                                        handleCopy('phone', '+91 98765 43210', 'Phone number')
+                                        handleCopy('phone', contactPhone, 'Phone number')
                                     }
                                 >
                                     {copiedKey === 'phone' ? <FiCheck size={12} /> : <FiCopy size={12} />}
@@ -194,9 +204,9 @@ export default function ContactPage() {
                                     <div className={styles.contactItemBody}>
                                         <h3>Email Us</h3>
                                         <p>
-                                            support@lifehub.com
+                                            {supportEmail}
                                             <br />
-                                            info@lifehub.com
+                                            {contactEmail}
                                         </p>
                                     </div>
                                 </div>
@@ -206,7 +216,7 @@ export default function ContactPage() {
                                         copiedKey === 'email' ? styles.copyActionSuccess : ''
                                     }`}
                                     onClick={() =>
-                                        handleCopy('email', 'support@lifehub.com', 'Support email')
+                                        handleCopy('email', supportEmail, 'Support email')
                                     }
                                 >
                                     {copiedKey === 'email' ? <FiCheck size={12} /> : <FiCopy size={12} />}

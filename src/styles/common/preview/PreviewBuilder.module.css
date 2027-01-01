@@ -54,7 +54,7 @@
 }
 
 .actionSelect select {
-    font-size: 11px;
+    font-size: var(--text-2xs);
     padding: 3px 6px;
     height: 30px;
     border-radius: var(--radius-md);
@@ -86,7 +86,7 @@
 .right {
     display: flex;
     flex-direction: column;
-    background: #e2e8f0;
+    background: var(--muted);
     min-width: 200px;
     transition: width 0.3s ease;
     padding: 0;
@@ -118,7 +118,7 @@
     width: 3px;
     height: 40px;
     background: var(--muted-foreground);
-    border-radius: 2px;
+    border-radius: var(--radius-xs);
     opacity: 0;
     transition: opacity 0.2s;
 }
@@ -128,17 +128,7 @@
     opacity: 1;
 }
 
-/* ============================================
-   DARK MODE
-   ============================================ */
-
-.dark .topBar {
-    background: var(--gray-900);
-}
-
-.dark .right {
-    background: var(--gray-950);
-}
+/* Dark Mode handled automatically via globals.css semantic tokens */
 
 /* ============================================
    RESPONSIVE

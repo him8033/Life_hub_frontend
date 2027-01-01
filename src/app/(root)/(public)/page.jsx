@@ -15,7 +15,7 @@ import { FiArrowRight, FiCheckCircle, FiCompass } from "react-icons/fi";
 import Button from "@/components/common/buttons/Button";
 import { ROUTES } from "@/routes/routes.constants";
 import { tokenService } from "@/services/auth/token.service";
-import { useGetPublicHomeSummaryQuery } from "@/services/api/publicApi";
+import { usePublicHomeSummary } from "@/context/SiteSettingsContext";
 import {
     DEFAULT_PUBLIC_SUMMARY,
     SECTION_STEPS,
@@ -43,9 +43,7 @@ import styles from "@/styles/pages/Landing.module.css";
 export default function LandingPage() {
     const router = useRouter();
     const [activeStep, setActiveStep] = useState("02");
-    const { data: summaryResponse } = useGetPublicHomeSummaryQuery();
-
-    const summary = summaryResponse?.data || DEFAULT_PUBLIC_SUMMARY;
+    const summary = usePublicHomeSummary() || DEFAULT_PUBLIC_SUMMARY;
     const stats = summary.stats || DEFAULT_PUBLIC_SUMMARY.stats;
     const featuredSpots =
         summary.featured_spots?.length > 0

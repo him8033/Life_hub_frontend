@@ -7,7 +7,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--overlay-bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -145,7 +145,7 @@
     top: -8px;
     right: -8px;
     background: var(--destructive);
-    color: white;
+    color: var(--destructive-foreground);
     border: none;
     border-radius: var(--radius-full);
     width: 24px;
@@ -154,14 +154,14 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 12px;
+    font-size: var(--text-xs);
     transition: all 0.2s ease;
     z-index: 10;
 }
 
 .removeImageButton:hover {
     transform: scale(1.1);
-    background: var(--destructive-600);
+    filter: brightness(0.92);
 }
 
 .editImageUpload {
@@ -216,7 +216,7 @@
 
 .captionHint::before {
     content: '💡';
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
 }
 
 /* Modal Actions */
@@ -233,16 +233,12 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(255, 255, 255, 0.8);
+    background: color-mix(in srgb, var(--card) 82%, transparent);
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: var(--radius-lg);
     z-index: 20;
-}
-
-.dark .loadingOverlay {
-    background: rgba(0, 0, 0, 0.8);
 }
 
 .loadingSpinner {
@@ -381,36 +377,4 @@
         height: 20px;
         font-size: 10px;
     }
-}
-
-/* Dark Mode Specific */
-.dark .editModal {
-    background: var(--card);
-    border-color: var(--border);
-}
-
-.dark .currentImagePreview {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-}
-
-.dark .editModalHeader {
-    background: var(--gray-800);
-    border-bottom-color: var(--gray-700);
-}
-
-.dark .closeButton:hover {
-    background: var(--gray-700);
-}
-
-.dark .editModal::-webkit-scrollbar-track {
-    background: var(--gray-800);
-}
-
-.dark .editModal::-webkit-scrollbar-thumb {
-    background: var(--gray-600);
-}
-
-.dark .editModal::-webkit-scrollbar-thumb:hover {
-    background: var(--gray-500);
 }

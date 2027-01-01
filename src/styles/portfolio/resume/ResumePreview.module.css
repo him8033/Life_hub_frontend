@@ -1,13 +1,12 @@
-/* ResumePreview.module.css */
+/* ResumePreview.module.css - Toolbar chrome uses globals.css tokens; A4 paper stays fixed light paper */
 
 .previewWrapper {
     min-height: 100vh;
-    background: #f1f5f9;
+    background: var(--muted);
     display: flex;
     flex-direction: column;
 }
 
-/* Top Bar */
 .topBar {
     position: sticky;
     top: 0;
@@ -15,9 +14,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 24px;
-    background: white;
-    border-bottom: 1px solid #e2e8f0;
+    padding: var(--spacing-3) var(--spacing-6);
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
     flex-wrap: wrap;
     gap: 12px;
 }
@@ -28,17 +27,18 @@
     gap: 6px;
     padding: 6px 14px;
     background: transparent;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    color: #475569;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--muted-foreground);
     font-size: 13px;
     cursor: pointer;
     transition: all 0.2s;
 }
 
 .backBtn:hover {
-    background: #f8fafc;
-    border-color: #94a3b8;
+    background: var(--accent);
+    color: var(--accent-foreground);
+    border-color: var(--primary);
 }
 
 .topBarInfo {
@@ -51,10 +51,9 @@
 .topBarTitle {
     font-size: 15px;
     font-weight: 600;
-    color: #0f172a;
+    color: var(--foreground);
 }
 
-/* Template Switcher */
 .templateSwitcher {
     position: relative;
 }
@@ -63,24 +62,25 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 12px;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    font-size: 12px;
-    color: #475569;
+    padding: var(--spacing-1) var(--spacing-3);
+    background: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
     cursor: pointer;
     transition: all 0.2s;
 }
 
 .templateBadge:hover {
-    background: #e2e8f0;
+    background: var(--accent);
+    color: var(--accent-foreground);
 }
 
 .templateBadge.changed {
-    background: #fef3c7;
-    border-color: #f59e0b;
-    color: #92400e;
+    background: color-mix(in srgb, var(--warning) 18%, transparent);
+    border-color: var(--warning);
+    color: var(--warning);
 }
 
 .templateDropdown {
@@ -88,21 +88,21 @@
     top: calc(100% + 8px);
     left: 0;
     min-width: 220px;
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
-    padding: 8px 0;
+    background: var(--popover);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xl-value);
+    padding: var(--spacing-2) 0;
     z-index: 1000;
     max-height: 300px;
     overflow-y: auto;
 }
 
 .dropdownHeader {
-    padding: 8px 16px;
-    font-size: 11px;
+    padding: var(--spacing-2) var(--spacing-4);
+    font-size: var(--text-2xs);
     font-weight: 600;
-    color: #94a3b8;
+    color: var(--muted-foreground);
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -110,29 +110,30 @@
 .dropdownItem {
     display: block;
     width: 100%;
-    padding: 8px 16px;
+    padding: var(--spacing-2) var(--spacing-4);
     background: transparent;
     border: none;
     text-align: left;
     font-size: 13px;
-    color: #1e293b;
+    color: var(--foreground);
     cursor: pointer;
     transition: background 0.15s;
 }
 
 .dropdownItem:hover {
-    background: #f1f5f9;
+    background: var(--accent);
 }
 
 .dropdownItem.active {
-    background: #e2e8f0;
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
     font-weight: 600;
 }
 
 .dropdownDivider {
     height: 1px;
-    background: #e2e8f0;
-    margin: 4px 0;
+    background: var(--border);
+    margin: var(--spacing-1) 0;
 }
 
 .topBarActions {
@@ -142,13 +143,12 @@
     flex-wrap: wrap;
 }
 
-/* Zoom Controls */
 .zoomControls {
     display: flex;
     align-items: center;
     gap: 4px;
-    background: #f1f5f9;
-    border-radius: 6px;
+    background: var(--muted);
+    border-radius: var(--radius-sm);
     padding: 2px;
 }
 
@@ -160,53 +160,55 @@
     height: 28px;
     background: transparent;
     border: none;
-    border-radius: 4px;
-    color: #475569;
+    border-radius: var(--radius-sm);
+    color: var(--muted-foreground);
     cursor: pointer;
     transition: background 0.2s;
 }
 
 .zoomBtn:hover {
-    background: #e2e8f0;
+    background: var(--accent);
+    color: var(--foreground);
 }
 
 .zoomLevel {
-    font-size: 12px;
+    font-size: var(--text-xs);
     font-weight: 500;
-    color: #1e293b;
+    color: var(--foreground);
     min-width: 40px;
     text-align: center;
 }
 
 .zoomResetBtn {
-    padding: 4px 10px;
+    padding: var(--spacing-1) 10px;
     background: transparent;
     border: none;
-    font-size: 11px;
-    color: #64748b;
+    font-size: var(--text-2xs);
+    color: var(--muted-foreground);
     cursor: pointer;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
 }
 
 .zoomResetBtn:hover {
-    background: #e2e8f0;
+    background: var(--accent);
+    color: var(--foreground);
 }
 
 .pageCount {
-    font-size: 12px;
-    color: #64748b;
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
     font-weight: 500;
-    padding: 4px 8px;
-    background: #f1f5f9;
-    border-radius: 4px;
+    padding: var(--spacing-1) var(--spacing-2);
+    background: var(--muted);
+    border-radius: var(--radius-sm);
 }
 
 .previewBadge {
     padding: 3px 10px;
-    background: #fef3c7;
-    color: #92400e;
-    border-radius: 12px;
-    font-size: 11px;
+    background: color-mix(in srgb, var(--warning) 18%, transparent);
+    color: var(--warning);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-2xs);
     font-weight: 500;
 }
 
@@ -215,61 +217,55 @@
     align-items: center;
     gap: 6px;
     padding: 6px 14px;
-    background: #0f172a;
+    background: var(--primary);
     border: none;
-    border-radius: 6px;
-    color: white;
+    border-radius: var(--radius-sm);
+    color: var(--primary-foreground);
     font-size: 13px;
     cursor: pointer;
     transition: background 0.2s;
 }
 
 .topBarBtn:hover {
-    background: #1e293b;
+    background: var(--primary-600);
 }
 
-/* Preview Content */
 .previewContent {
     flex: 1;
-    padding: 40px 20px;
+    padding: var(--spacing-10) var(--spacing-5);
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    background: #f1f5f9;
+    background: var(--muted);
     overflow-x: auto;
-    /* Allow horizontal scrolling when zoomed */
     overflow-y: auto;
 }
 
 .previewContent.embedded {
     padding: 0;
-    background: white;
+    background: var(--on-media);
 }
 
-/* A4 Page Container */
 .a4PageContainer {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 16px;
     width: 100%;
-    /* No max-width restriction - let scaling handle it */
     transition: transform 0.2s ease;
     flex-shrink: 0;
-    /* Prevent container from shrinking */
     margin: 0 auto;
-    /* Center the container */
 }
 
-/* Page Navigation */
 .pageNavigation {
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 8px 16px;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    padding: var(--spacing-2) var(--spacing-4);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm-value);
     width: 100%;
     justify-content: center;
 }
@@ -280,17 +276,18 @@
     gap: 6px;
     padding: 6px 14px;
     background: transparent;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    color: #475569;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--muted-foreground);
     font-size: 13px;
     cursor: pointer;
     transition: all 0.2s;
 }
 
 .navBtn:hover:not(:disabled) {
-    background: #f1f5f9;
-    border-color: #94a3b8;
+    background: var(--accent);
+    color: var(--accent-foreground);
+    border-color: var(--primary);
 }
 
 .navBtn:disabled {
@@ -300,64 +297,55 @@
 
 .pageIndicator {
     font-size: 13px;
-    color: #1e293b;
+    color: var(--foreground);
     font-weight: 500;
     min-width: 100px;
     text-align: center;
 }
 
-/* A4 Page - Fixed dimensions, never responsive */
+/* Physical A4 print paper — intentionally fixed white surface */
 .a4Page {
     width: 794px;
-    /* 210mm at 96dpi - FIXED, never changes */
     min-height: 1123px;
-    /* 297mm at 96dpi - FIXED, never changes */
-    background: white;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-    border-radius: 4px;
+    background: var(--on-media);
+    box-shadow: var(--shadow-lg-value);
+    border-radius: var(--radius-sm);
     overflow: hidden;
     position: relative;
     flex-shrink: 0;
-    /* Prevent shrinking */
 }
 
-/* A4 Content */
 .a4Content {
     width: 100%;
     min-height: 1123px;
-    /* FIXED height, never changes */
     padding: 0;
-    background: white;
+    background: var(--on-media);
     flex-shrink: 0;
-    /* Prevent shrinking */
 }
 
-/* Page Number Indicator at Bottom */
 .pageNumberIndicator {
     text-align: center;
-    font-size: 12px;
-    color: #94a3b8;
-    padding: 4px 0;
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+    padding: var(--spacing-1) 0;
 }
 
-/* Embedded Mode Badge */
 .embeddedBadge {
     position: fixed;
     bottom: 16px;
     right: 16px;
     padding: 6px 14px;
-    background: rgba(15, 23, 42, 0.85);
-    color: white;
-    border-radius: 20px;
-    font-size: 11px;
+    background: var(--overlay-strong);
+    color: var(--on-media);
+    border-radius: var(--radius-2xl);
+    font-size: var(--text-2xs);
     font-weight: 500;
     pointer-events: none;
 }
 
-/* Print Styles */
 @media print {
     .previewWrapper {
-        background: white !important;
+        background: var(--on-media) !important;
     }
 
     .topBar {
@@ -366,7 +354,7 @@
 
     .previewContent {
         padding: 0 !important;
-        background: white !important;
+        background: var(--on-media) !important;
     }
 
     .a4PageContainer {
@@ -377,9 +365,7 @@
 
     .a4Page {
         width: 794px !important;
-        /* Keep fixed A4 width for print */
         min-height: 1123px !important;
-        /* Keep fixed A4 height for print */
         box-shadow: none !important;
         border-radius: 0 !important;
         page-break-after: always;
@@ -387,42 +373,26 @@
 
     .a4Content {
         min-height: 1123px !important;
-        /* Keep fixed A4 height for print */
     }
 
-    .pageNavigation {
-        display: none !important;
-    }
-
-    .pageNumberIndicator {
-        display: none !important;
-    }
-
+    .pageNavigation,
+    .pageNumberIndicator,
     .embeddedBadge {
         display: none !important;
     }
 }
 
-/* Responsive - Only UI elements, NOT A4 page dimensions */
 @media (max-width: 900px) {
     .previewContent {
-        padding: 20px 12px;
+        padding: var(--spacing-5) var(--spacing-3);
     }
 
     .topBar {
-        padding: 10px 16px;
+        padding: 10px var(--spacing-4);
     }
 
-    .topBarInfo {
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .topBarActions {
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
+    .topBarInfo,
+    .topBarActions,
     .pageNavigation {
         flex-wrap: wrap;
         gap: 8px;
@@ -430,7 +400,7 @@
 
     .pageIndicator {
         min-width: auto;
-        padding: 0 8px;
+        padding: 0 var(--spacing-2);
     }
 }
 
@@ -441,11 +411,7 @@
         gap: 8px;
     }
 
-    .topBarInfo {
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
+    .topBarInfo,
     .topBarActions {
         flex-wrap: wrap;
         gap: 8px;
@@ -457,21 +423,18 @@
     }
 
     .previewContent {
-        padding: 12px 8px;
-        /* Reduced padding for mobile */
+        padding: var(--spacing-3) var(--spacing-2);
     }
 
     .pageNavigation {
         flex-direction: column;
         align-items: center;
         gap: 8px;
-        padding: 12px;
+        padding: var(--spacing-3);
     }
 
     .navBtn {
         width: 100%;
         justify-content: center;
     }
-
-    /* NO changes to .a4Page or .a4Content - they remain fixed */
 }

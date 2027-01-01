@@ -247,8 +247,7 @@ const menuItems = [
                 id: 'settings',
                 label: 'Settings',
                 icon: <FiSettings />,
-                href: '/dashboard/settings',
-                show: true,
+                href: ROUTES.DASHBOARD.SETTINGS.HOME,
             }
         ]
     }

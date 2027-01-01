@@ -7,7 +7,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: var(--overlay-bg);
     backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
@@ -93,23 +93,23 @@
 }
 
 .iconWrapper.default {
-    background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
-    color: #4f46e5;
+    background: color-mix(in srgb, var(--primary) 15%, transparent);
+    color: var(--primary);
 }
 
 .iconWrapper.danger {
-    background: linear-gradient(135deg, #fee2e2, #fecaca);
-    color: #dc2626;
+    background: color-mix(in srgb, var(--destructive) 15%, transparent);
+    color: var(--destructive);
 }
 
 .iconWrapper.warning {
-    background: linear-gradient(135deg, #fef3c7, #fde68a);
-    color: #d97706;
+    background: color-mix(in srgb, var(--warning) 18%, transparent);
+    color: var(--warning);
 }
 
 .iconWrapper.info {
-    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
-    color: #2563eb;
+    background: color-mix(in srgb, var(--info) 15%, transparent);
+    color: var(--info);
 }
 
 .iconSvg {
@@ -172,7 +172,7 @@
 
 .cancelButton:focus {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 20%, transparent);
+    box-shadow: var(--focus-ring);
 }
 
 .cancelButton:disabled {
@@ -197,48 +197,48 @@
 }
 
 .confirmButton.default {
-    background: linear-gradient(135deg, #4f46e5, #4338ca);
-    color: white;
+    background: var(--primary);
+    color: var(--primary-foreground);
 }
 
 .confirmButton.default:hover:not(:disabled) {
-    background: linear-gradient(135deg, #4338ca, #3730a3);
+    background: var(--primary-600);
     transform: translateY(-1px);
 }
 
 .confirmButton.danger {
-    background: linear-gradient(135deg, #dc2626, #b91c1c);
-    color: white;
+    background: var(--destructive);
+    color: var(--destructive-foreground);
 }
 
 .confirmButton.danger:hover:not(:disabled) {
-    background: linear-gradient(135deg, #b91c1c, #991b1b);
+    background: color-mix(in srgb, var(--destructive) 85%, var(--foreground));
     transform: translateY(-1px);
 }
 
 .confirmButton.warning {
-    background: linear-gradient(135deg, #d97706, #b45309);
-    color: white;
+    background: var(--warning);
+    color: var(--warning-foreground);
 }
 
 .confirmButton.warning:hover:not(:disabled) {
-    background: linear-gradient(135deg, #b45309, #92400e);
+    background: color-mix(in srgb, var(--warning) 85%, var(--foreground));
     transform: translateY(-1px);
 }
 
 .confirmButton.info {
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
-    color: white;
+    background: var(--info);
+    color: var(--info-foreground);
 }
 
 .confirmButton.info:hover:not(:disabled) {
-    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    background: color-mix(in srgb, var(--info) 85%, var(--foreground));
     transform: translateY(-1px);
 }
 
 .confirmButton:focus {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+    box-shadow: var(--focus-ring);
 }
 
 .confirmButton:disabled {
@@ -251,8 +251,8 @@
 .spinner {
     width: 1rem;
     height: 1rem;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-top-color: white;
+    border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-top-color: currentColor;
     border-radius: 50%;
     animation: spin 0.6s linear infinite;
 }
@@ -263,24 +263,7 @@
     }
 }
 
-/* Dark Mode */
-.dark .modal {
-    background: var(--gray-800);
-}
-
-.dark .cancelButton {
-    background: var(--gray-700);
-    border-color: var(--gray-600);
-    color: var(--gray-200);
-}
-
-.dark .cancelButton:hover:not(:disabled) {
-    background: var(--gray-600);
-}
-
-.dark .message {
-    color: var(--gray-400);
-}
+/* Dark mode handled automatically via globals.css semantic tokens */
 
 /* Responsive Design */
 @media (max-width: 640px) {

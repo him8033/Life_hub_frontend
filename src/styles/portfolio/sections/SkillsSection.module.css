@@ -45,7 +45,7 @@
     font-weight: 500;
     color: var(--muted-foreground);
     background: var(--muted);
-    padding: 0.1rem 0.5rem;
+    padding: 0.1rem var(--spacing-2);
     border-radius: var(--radius-full);
 }
 
@@ -67,7 +67,7 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    padding: 0.75rem 1rem;
+    padding: var(--spacing-3) var(--spacing-4);
     transition: all 0.3s ease;
 }
 
@@ -120,7 +120,7 @@
 }
 
 .skillIcon {
-    font-size: 1.25rem;
+    font-size: var(--text-xl);
 }
 
 .skillName {
@@ -137,9 +137,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.2rem;
-    padding: 0.1rem 0.5rem;
+    padding: 0.1rem var(--spacing-2);
     background: var(--warning);
-    color: #ffffff;
+    color: var(--warning-foreground);
     border-radius: var(--radius-full);
     font-size: 0.6rem;
     font-weight: 600;
@@ -153,7 +153,7 @@
 }
 
 .skillLevel {
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     color: var(--muted-foreground);
 }
 
@@ -191,17 +191,19 @@
 
 .actionBtn:hover:not(:disabled) {
     background: var(--primary);
-    color: #ffffff;
+    color: var(--primary-foreground);
     border-color: var(--primary);
 }
 
 .actionBtn.deleteBtn:hover {
     background: var(--destructive);
+    color: var(--destructive-foreground);
     border-color: var(--destructive);
 }
 
 .actionBtn.featureBtn:hover {
     background: var(--warning);
+    color: var(--warning-foreground);
     border-color: var(--warning);
 }
 
@@ -246,7 +248,7 @@
 
 .orderBtn:hover:not(:disabled) {
     background: var(--primary);
-    color: #ffffff;
+    color: var(--primary-foreground);
     border-color: var(--primary);
 }
 
@@ -274,7 +276,7 @@
     flex: 1;
     height: 4px;
     background: var(--border);
-    border-radius: 2px;
+    border-radius: var(--radius-xs);
     transition: all 0.2s ease;
 }
 
@@ -294,7 +296,7 @@
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    padding: 0.25rem 0;
+    padding: var(--spacing-1) 0;
     overflow: visible !important;
     position: relative;
     z-index: 1;
@@ -327,7 +329,7 @@
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
-    padding: 1rem 1.25rem;
+    padding: var(--spacing-4) var(--spacing-5);
     background: var(--muted);
     border-bottom: 1px solid var(--border);
 }
@@ -362,7 +364,7 @@
 }
 
 .sectionContent {
-    padding: 1.25rem;
+    padding: var(--spacing-5);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -389,7 +391,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
-    padding: 0.75rem 1rem;
+    padding: var(--spacing-3) var(--spacing-4);
     background: var(--muted);
     border-radius: var(--radius-md);
     border: 1px solid var(--border);
@@ -424,7 +426,7 @@
     gap: 0.5rem;
     font-size: 0.8rem;
     color: var(--warning);
-    padding: 0.5rem 0.75rem;
+    padding: var(--spacing-2) var(--spacing-3);
     background: color-mix(in srgb, var(--warning) 8%, transparent);
     border-radius: var(--radius-sm);
     border: 1px solid color-mix(in srgb, var(--warning) 15%, transparent);
@@ -444,7 +446,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 4rem 2rem;
+    padding: var(--spacing-16) var(--spacing-8);
     text-align: center;
     border: 2px dashed var(--border);
     border-radius: var(--radius-xl);
@@ -460,7 +462,7 @@
     border-radius: 50%;
     background: var(--card);
     color: var(--muted-foreground);
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--spacing-6);
     border: 2px solid var(--border);
 }
 
@@ -470,21 +472,21 @@
 }
 
 .emptyTitle {
-    font-size: 1.25rem;
+    font-size: var(--text-xl);
     font-weight: 600;
     color: var(--foreground);
-    margin: 0 0 0.5rem 0;
+    margin: 0 0 var(--spacing-2) 0;
 }
 
 .emptyDescription {
     font-size: 0.95rem;
     color: var(--muted-foreground);
-    margin: 0 0 1.5rem 0;
+    margin: 0 0 var(--spacing-6) 0;
     max-width: 400px;
 }
 
 .emptyButton {
-    padding: 0.6rem 1.5rem;
+    padding: 0.6rem var(--spacing-6);
 }
 
 /* ===========================
@@ -533,11 +535,11 @@
     }
 
     .sectionHeader {
-        padding: 0.75rem 1rem;
+        padding: var(--spacing-3) var(--spacing-4);
     }
 
     .sectionContent {
-        padding: 1rem;
+        padding: var(--spacing-4);
     }
 
     .formRow {
@@ -550,7 +552,7 @@
     }
 
     .emptyState {
-        padding: 3rem 1.5rem;
+        padding: var(--spacing-12) var(--spacing-6);
     }
 
     .emptyIcon {
@@ -572,7 +574,7 @@
     }
 
     .categoryTitle {
-        font-size: 0.75rem;
+        font-size: var(--text-xs);
     }
 
     .skillName {
@@ -586,7 +588,7 @@
 
 @media (max-width: 480px) {
     .skillCard {
-        padding: 0.6rem 0.75rem;
+        padding: 0.6rem var(--spacing-3);
         border-radius: var(--radius-md);
     }
 
@@ -596,7 +598,7 @@
     }
 
     .skillIcon {
-        font-size: 1rem;
+        font-size: var(--text-base);
     }
 
     .actionBtn {
@@ -657,11 +659,11 @@
     }
 
     .sectionHeader {
-        padding: 0.6rem 0.75rem;
+        padding: 0.6rem var(--spacing-3);
     }
 
     .sectionContent {
-        padding: 0.75rem;
+        padding: var(--spacing-3);
     }
 
     .sectionIcon {
@@ -674,11 +676,11 @@
     }
 
     .sectionDescription {
-        font-size: 0.75rem;
+        font-size: var(--text-xs);
     }
 
     .levelPreview {
-        padding: 0.5rem 0.75rem;
+        padding: var(--spacing-2) var(--spacing-3);
     }
 
     .levelText {
@@ -691,7 +693,7 @@
     }
 
     .emptyState {
-        padding: 2.5rem 1rem;
+        padding: var(--spacing-10) var(--spacing-4);
     }
 
     .emptyIcon {
@@ -705,7 +707,7 @@
     }
 
     .emptyTitle {
-        font-size: 1rem;
+        font-size: var(--text-base);
     }
 
     .emptyDescription {
@@ -732,15 +734,15 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.6rem 1rem;
+    padding: 0.6rem var(--spacing-4);
     background: var(--muted);
     border-radius: var(--radius-md);
     border: 1px solid var(--border);
-    margin-top: 0.25rem;
+    margin-top: var(--spacing-1);
 }
 
 .disabledSelectIcon {
-    font-size: 1.25rem;
+    font-size: var(--text-xl);
     width: 32px;
     height: 32px;
     display: flex;
@@ -758,7 +760,7 @@
 }
 
 .disabledSelectCategory {
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     color: var(--muted-foreground);
     margin-left: auto;
     padding: 0.1rem 0.6rem;
@@ -776,11 +778,11 @@
     gap: 0.5rem;
     font-size: 0.8rem;
     color: var(--warning);
-    padding: 0.5rem 0.75rem;
+    padding: var(--spacing-2) var(--spacing-3);
     background: color-mix(in srgb, var(--warning) 8%, transparent);
     border-radius: var(--radius-sm);
     border: 1px solid color-mix(in srgb, var(--warning) 15%, transparent);
-    margin-top: 0.5rem;
+    margin-top: var(--spacing-2);
 }
 
 .editNotice svg {
@@ -793,7 +795,7 @@
 
 .actionBtn.editBtn:hover {
     background: var(--primary);
-    color: #ffffff;
+    color: var(--primary-foreground);
     border-color: var(--primary);
 }
 
@@ -817,7 +819,7 @@
     .disabledSelectIcon {
         width: 28px;
         height: 28px;
-        font-size: 1rem;
+        font-size: var(--text-base);
     }
 
     .disabledSelectName {
@@ -825,7 +827,7 @@
     }
 
     .editNotice {
-        font-size: 0.75rem;
+        font-size: var(--text-xs);
         padding: 0.4rem 0.6rem;
     }
 }
@@ -835,7 +837,7 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 0.4rem;
-        padding: 0.5rem 0.75rem;
+        padding: var(--spacing-2) var(--spacing-3);
     }
 
     .disabledSelectIcon {
@@ -866,11 +868,11 @@
     gap: 0.5rem;
     font-size: 0.8rem;
     color: var(--warning);
-    padding: 0.5rem 0.75rem;
+    padding: var(--spacing-2) var(--spacing-3);
     background: color-mix(in srgb, var(--warning) 8%, transparent);
     border-radius: var(--radius-sm);
     border: 1px solid color-mix(in srgb, var(--warning) 15%, transparent);
-    margin-top: 0.5rem;
+    margin-top: var(--spacing-2);
 }
 
 .editNotice svg {
@@ -883,7 +885,7 @@
 
 .actionBtn.editBtn:hover {
     background: var(--primary);
-    color: #ffffff;
+    color: var(--primary-foreground);
     border-color: var(--primary);
 }
 
@@ -893,7 +895,7 @@
 
 @media (max-width: 768px) {
     .editNotice {
-        font-size: 0.75rem;
+        font-size: var(--text-xs);
         padding: 0.4rem 0.6rem;
     }
 }
@@ -930,12 +932,12 @@
     position: absolute;
     left: 12px;
     color: var(--muted-foreground);
-    font-size: 16px;
+    font-size: var(--text-base);
 }
 
 .skillSearchInput {
     width: 100%;
-    padding: 10px 40px 10px 38px;
+    padding: 10px var(--spacing-10) 10px 38px;
     border: 2px solid var(--border);
     border-radius: var(--radius-md);
     background: var(--background);
@@ -947,7 +949,7 @@
 
 .skillSearchInput:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+    box-shadow: var(--focus-ring);
 }
 
 .skillSearchInput.error {
@@ -966,7 +968,7 @@
     border: none;
     color: var(--muted-foreground);
     cursor: pointer;
-    padding: 4px;
+    padding: var(--spacing-1);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -988,7 +990,7 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-xl);
     max-height: 300px;
     overflow: hidden;
     z-index: 9999;
@@ -1010,7 +1012,7 @@
     background: var(--background);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-xl);
     overflow-y: auto;
     z-index: 9999 !important;
     /* Force high z-index */
@@ -1031,13 +1033,13 @@
 .skillList {
     max-height: 250px;
     overflow-y: auto;
-    padding: 4px;
+    padding: var(--spacing-1);
 }
 
 .skillOption {
     display: flex;
     align-items: center;
-    padding: 8px 12px;
+    padding: var(--spacing-2) var(--spacing-3);
     cursor: pointer;
     border-radius: var(--radius-sm);
     transition: all 0.15s ease;
@@ -1054,7 +1056,7 @@
 }
 
 .skillOptionIcon {
-    font-size: 18px;
+    font-size: var(--text-lg);
     flex-shrink: 0;
 }
 
@@ -1069,7 +1071,7 @@
     font-size: var(--text-xs);
     color: var(--muted-foreground);
     background: var(--muted);
-    padding: 2px 8px;
+    padding: 2px var(--spacing-2);
     border-radius: var(--radius-full);
     flex-shrink: 0;
 }
@@ -1080,7 +1082,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: var(--spacing-6);
     color: var(--muted-foreground);
     font-size: var(--text-sm);
     gap: 8px;
@@ -1108,7 +1110,7 @@
 
 .loadMoreBtn {
     width: 100%;
-    padding: 8px;
+    padding: var(--spacing-2);
     border: none;
     border-top: 1px solid var(--border);
     background: var(--muted);
@@ -1133,8 +1135,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 8px;
-    padding: 8px 12px;
+    margin-top: var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-3);
     background: var(--accent);
     border-radius: var(--radius-sm);
     gap: 8px;
@@ -1150,14 +1152,14 @@
     font-size: var(--text-xs);
     color: var(--muted-foreground);
     background: var(--background);
-    padding: 2px 8px;
+    padding: 2px var(--spacing-2);
     border-radius: var(--radius-full);
 }
 
 /* Error Text */
 .errorText {
     display: block;
-    margin-top: 4px;
+    margin-top: var(--spacing-1);
     font-size: var(--text-xs);
     color: var(--destructive);
 }
@@ -1182,71 +1184,16 @@
 
 .skillList::-webkit-scrollbar-track {
     background: var(--muted);
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
 }
 
 .skillList::-webkit-scrollbar-thumb {
     background: var(--border);
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
 }
 
 .skillList::-webkit-scrollbar-thumb:hover {
     background: var(--muted-foreground);
-}
-
-/* ============================================
-   DARK MODE
-   ============================================ */
-
-.dark .skillSearchInput {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-    color: var(--gray-200);
-}
-
-.dark .skillSearchInput:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
-}
-
-.dark .skillDropdown {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-}
-
-.dark .skillOption:hover {
-    background: var(--gray-700);
-}
-
-.dark .skillOption.selected {
-    background: color-mix(in srgb, var(--primary) 20%, var(--gray-800));
-}
-
-.dark .skillOptionCategory {
-    background: var(--gray-700);
-    color: var(--gray-400);
-}
-
-.dark .selectedSkillDisplay {
-    background: var(--gray-700);
-}
-
-.dark .selectedSkillCategory {
-    background: var(--gray-800);
-    color: var(--gray-400);
-}
-
-.dark .loadMoreBtn {
-    background: var(--gray-700);
-    border-color: var(--gray-600);
-}
-
-.dark .loadMoreBtn:hover:not(:disabled) {
-    background: var(--gray-600);
-}
-
-.dark .clearSkillBtn:hover {
-    background: var(--gray-700);
 }
 
 /* ============================================
@@ -1276,7 +1223,7 @@
 @media (max-width: 480px) {
     .skillSearchInput {
         font-size: var(--text-xs);
-        padding: 8px 36px 8px 34px;
+        padding: var(--spacing-2) 36px var(--spacing-2) 34px;
     }
 
     .skillOption {
@@ -1300,5 +1247,5 @@
 
 .modalOverflow :global(.modal-body) {
     overflow: visible !important;
-    padding-bottom: 1rem;
+    padding-bottom: var(--spacing-4);
 }

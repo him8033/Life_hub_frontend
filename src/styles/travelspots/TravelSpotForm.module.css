@@ -9,7 +9,7 @@
 
 /* Form Sections */
 .formSection {
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--spacing-6);
 }
 
 .formSection:last-child {
@@ -33,7 +33,7 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: 1rem;
-    margin-top: 0.75rem;
+    margin-top: var(--spacing-3);
 }
 
 @media (min-width: 768px) {
@@ -45,17 +45,17 @@
 
 /* Labels and Descriptions */
 .labelContainer {
-    margin-bottom: 0.75rem;
+    margin-bottom: var(--spacing-3);
 }
 
 .label {
     display: flex !important;
     align-items: center !important;
     gap: 6px !important;
-    font-size: 14px;
+    font-size: var(--text-sm);
     font-weight: 600;
-    color: #374151;
-    margin-bottom: 0.25rem;
+    color: var(--foreground);
+    margin-bottom: var(--spacing-1);
 }
 
 .label svg {
@@ -65,37 +65,37 @@
 
 /* Ensure proper form item spacing */
 .formItem {
-    margin-bottom: 20px;
+    margin-bottom: var(--spacing-5);
 }
 
 .coordinateLabel {
     display: block;
-    font-size: 14px;
+    font-size: var(--text-sm);
     font-weight: 600;
-    color: #374151;
-    margin-bottom: 0.5rem;
+    color: var(--foreground);
+    margin-bottom: var(--spacing-2);
 }
 
 .sectionLabel {
     display: block;
-    font-size: 16px;
+    font-size: var(--text-base);
     font-weight: 700;
-    color: #374151;
-    margin-bottom: 0.5rem;
+    color: var(--foreground);
+    margin-bottom: var(--spacing-2);
 }
 
 
 /* Helper Text */
 .helperText {
     font-size: 0.85rem;
-    color: #6b7280;
-    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+    margin-top: var(--spacing-2);
     line-height: 1.4;
 }
 
 /* Validation */
 .validationContainer {
-    margin-top: 0.75rem;
+    margin-top: var(--spacing-3);
 }
 
 .validationItem {
@@ -106,7 +106,7 @@
 }
 
 .validationValid {
-    color: #10b981;
+    color: var(--success);
     font-weight: 500;
     display: flex;
     align-items: center;
@@ -114,7 +114,7 @@
 }
 
 .validationInvalid {
-    color: #ef4444;
+    color: var(--destructive);
     font-weight: 500;
     display: flex;
     align-items: center;
@@ -122,44 +122,47 @@
 }
 
 .fieldInfo {
-    font-size: 12px;
-    color: #6b7280;
-    margin-top: 0.25rem;
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+    margin-top: var(--spacing-1);
 }
 
 .required {
-    color: #dc2626;
+    color: var(--destructive);
     margin-left: 0.125rem;
 }
 
 /* Input Fields */
 .input {
     width: 100%;
-    padding: 0.5rem 1rem;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    font-size: 14px;
-    background-color: white;
+    padding: var(--spacing-2) var(--spacing-4);
+    border: 1px solid var(--input);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    background-color: var(--card);
+    color: var(--foreground);
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .input:focus {
     outline: none;
-    border-color: #4F46E5;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    border-color: var(--primary);
+    box-shadow: var(--focus-ring);
 }
 
 .input::placeholder {
-    color: #9ca3af;
+    color: var(--muted-foreground);
 }
 
 /* Textarea */
 .textarea {
     width: 100%;
-    padding: 0.5rem 1rem;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    font-size: 14px;
+    padding: var(--spacing-2) var(--spacing-4);
+    border: 1px solid var(--input);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    background-color: var(--card);
+    color: var(--foreground);
     min-height: 80px;
     resize: vertical;
     transition: border-color 0.2s, box-shadow 0.2s;
@@ -168,66 +171,67 @@
 
 .textarea:focus {
     outline: none;
-    border-color: #4F46E5;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    border-color: var(--primary);
+    box-shadow: var(--focus-ring);
 }
 
 .charCount {
-    font-size: 12px;
-    color: #6b7280;
-    margin-top: 0.5rem;
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+    margin-top: var(--spacing-2);
     text-align: right;
 }
 
 /* Select Component */
 .select {
     width: 100%;
-    padding: 0.5rem 1rem;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    font-size: 14px;
-    background-color: white;
+    padding: var(--spacing-2) var(--spacing-4);
+    border: 1px solid var(--input);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    background-color: var(--card);
+    color: var(--foreground);
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .select:focus {
     outline: none;
-    border-color: #4F46E5;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    border-color: var(--primary);
+    box-shadow: var(--focus-ring);
 }
 
 .selectContent {
-    border: 1px solid #e5e7eb;
-    border-radius: 6px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    background-color: var(--popover);
     max-height: 300px;
     overflow-y: auto;
 }
 
 .selectItem {
-    padding: 0.5rem 1rem;
-    font-size: 14px;
-    color: #374151;
+    padding: var(--spacing-2) var(--spacing-4);
+    font-size: var(--text-sm);
+    color: var(--popover-foreground);
     cursor: pointer;
     transition: background-color 0.2s;
 }
 
 .selectItem:hover {
-    background-color: #f3f4f6;
+    background-color: var(--accent);
 }
 
 .selectItem[data-state="checked"] {
-    background-color: #f5f3ff;
-    color: #4F46E5;
+    background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
     font-weight: 500;
 }
 
 /* Separator */
 .separator {
     height: 1px;
-    background-color: #e5e7eb;
-    margin: 1.5rem 0;
+    background-color: var(--border);
+    margin: var(--spacing-6) 0;
 }
 
 /* Coordinates Section */
@@ -242,9 +246,9 @@
 
 /* Error Messages */
 .errorMessage {
-    font-size: 12px;
-    color: #dc2626;
-    margin-top: 0.25rem;
+    font-size: var(--text-xs);
+    color: var(--destructive);
+    margin-top: var(--spacing-1);
 }
 
 /* Form Actions */
@@ -252,25 +256,25 @@
     display: flex;
     justify-content: flex-end;
     gap: 1rem;
-    padding-top: 1.5rem;
-    margin-top: 1.5rem;
-    border-top: 1px solid #e5e7eb;
+    padding-top: var(--spacing-6);
+    margin-top: var(--spacing-6);
+    border-top: 1px solid var(--border);
 }
 
 .primaryButton {
-    padding: 0.5rem 1.5rem;
-    background-color: #4F46E5;
-    color: white;
+    padding: var(--spacing-2) var(--spacing-6);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
     border: none;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     font-weight: 500;
-    font-size: 14px;
+    font-size: var(--text-sm);
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: filter 0.2s;
 }
 
 .primaryButton:hover:not(:disabled) {
-    background-color: #4338CA;
+    filter: brightness(0.92);
 }
 
 .primaryButton:disabled {
@@ -279,20 +283,20 @@
 }
 
 .secondaryButton {
-    padding: 0.5rem 1.5rem;
-    background-color: white;
-    color: #374151;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
+    padding: var(--spacing-2) var(--spacing-6);
+    background-color: var(--card);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
     font-weight: 500;
-    font-size: 14px;
+    font-size: var(--text-sm);
     cursor: pointer;
     transition: background-color 0.2s, border-color 0.2s;
 }
 
 .secondaryButton:hover:not(:disabled) {
-    background-color: #f9fafb;
-    border-color: #9ca3af;
+    background-color: var(--muted);
+    border-color: var(--primary);
 }
 
 .secondaryButton:disabled {
@@ -316,11 +320,11 @@
 
 @media (max-width: 480px) {
     .formSection {
-        margin-bottom: 1.25rem;
+        margin-bottom: var(--spacing-5);
     }
 
     .separator {
-        margin: 1.25rem 0;
+        margin: var(--spacing-5) 0;
     }
 
     .sectionLabel {
@@ -330,13 +334,13 @@
     .input,
     .textarea,
     .select {
-        padding: 0.4rem 0.75rem;
+        padding: 0.4rem var(--spacing-3);
         font-size: 13px;
     }
 
     .formActions {
-        margin-top: 1.25rem;
-        padding-top: 1.25rem;
+        margin-top: var(--spacing-5);
+        padding-top: var(--spacing-5);
     }
 }
 
@@ -349,11 +353,11 @@
 
 /* Pricing & Timing section specific styles */
 .pricingTimingSection {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 24px;
+    background-color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-5);
+    margin-bottom: var(--spacing-6);
 }
 
 .sectionHeading {
@@ -362,19 +366,19 @@
     gap: 10px;
     font-size: 1.1rem;
     font-weight: 600;
-    color: #1e293b;
-    margin: 0 0 8px 0;
+    color: var(--foreground);
+    margin: 0 0 var(--spacing-2) 0;
 }
 
 .sectionIcon {
-    color: #3b82f6;
+    color: var(--primary);
     flex-shrink: 0;
 }
 
 .sectionDescription {
-    color: #64748b;
+    color: var(--muted-foreground);
     margin-top: 0;
-    margin-bottom: 20px;
+    margin-bottom: var(--spacing-5);
     font-size: 0.9rem;
     line-height: 1.5;
 }
@@ -393,12 +397,12 @@
     left: 12px;
     top: 50%;
     transform: translateY(-50%);
-    color: #94a3b8;
+    color: var(--muted-foreground);
     pointer-events: none;
 }
 
 .inputIcon~input {
-    padding-left: 40px;
+    padding-left: var(--spacing-10);
 }
 
 /* Time fields alignment */
@@ -414,9 +418,9 @@
 
 /* Coordinate section styling */
 .coordinatesSection {
-    margin-top: 24px;
-    padding-top: 24px;
-    border-top: 1px solid #e2e8f0;
+    margin-top: var(--spacing-6);
+    padding-top: var(--spacing-6);
+    border-top: 1px solid var(--border);
 }
 
 
@@ -432,7 +436,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 40px;
+    margin-bottom: var(--spacing-10);
     position: relative;
 }
 
@@ -449,19 +453,19 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background-color: #e5e7eb;
+    background-color: var(--muted);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #6b7280;
+    color: var(--muted-foreground);
     font-weight: 600;
-    font-size: 16px;
+    font-size: var(--text-base);
     transition: all 0.3s ease;
 }
 
 .stepCircle.activeStep {
-    background-color: #3b82f6;
-    color: white;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
 }
 
 .stepIcon {
@@ -470,25 +474,25 @@
 }
 
 .stepNumber {
-    font-size: 16px;
+    font-size: var(--text-base);
 }
 
 .stepTitle {
-    margin-top: 8px;
-    font-size: 14px;
-    color: #6b7280;
+    margin-top: var(--spacing-2);
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
     text-align: center;
     transition: all 0.3s ease;
 }
 
 .stepTitle.activeStepTitle {
-    color: #3b82f6;
+    color: var(--primary);
     font-weight: 500;
 }
 
 .stepIconEmoji {
     margin-right: 6px;
-    font-size: 16px;
+    font-size: var(--text-base);
 }
 
 .stepConnector {
@@ -497,15 +501,15 @@
     left: calc(50% + 20px);
     right: calc(-50% + 20px);
     height: 2px;
-    background-color: #e5e7eb;
+    background-color: var(--border);
     z-index: 0;
 }
 
 .formContainer {
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    padding: 32px;
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-8);
 }
 
 .stepContent {
@@ -513,15 +517,15 @@
 }
 
 .stepTitle {
-    font-size: 1.5rem;
+    font-size: var(--text-2xl);
     font-weight: 600;
-    color: #1f2937;
-    margin-bottom: 8px;
+    color: var(--foreground);
+    margin-bottom: var(--spacing-2);
 }
 
 .stepDescription {
-    color: #6b7280;
-    margin-bottom: 32px;
+    color: var(--muted-foreground);
+    margin-bottom: var(--spacing-8);
     font-size: 0.95rem;
     line-height: 1.5;
 }
@@ -530,9 +534,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 32px;
-    border-top: 1px solid #e5e7eb;
-    margin-top: 40px;
+    padding-top: var(--spacing-8);
+    border-top: 1px solid var(--border);
+    margin-top: var(--spacing-10);
 }
 
 .navigationRight {
@@ -540,18 +544,18 @@
 }
 
 .nextButton {
-    background-color: #3b82f6;
-    color: white;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
     border: none;
-    padding: 10px 24px;
-    border-radius: 6px;
+    padding: 10px var(--spacing-6);
+    border-radius: var(--radius-sm);
     font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: filter 0.2s;
 }
 
 .nextButton:hover:not(:disabled) {
-    background-color: #2563eb;
+    filter: brightness(0.92);
 }
 
 .nextButton:disabled {
@@ -561,25 +565,25 @@
 
 .secondaryButton {
     background: none;
-    border: 1px solid #d1d5db;
-    color: #4b5563;
-    padding: 10px 24px;
-    border-radius: 6px;
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    padding: 10px var(--spacing-6);
+    border-radius: var(--radius-sm);
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s;
 }
 
 .secondaryButton:hover:not(:disabled) {
-    background-color: #f9fafb;
-    border-color: #9ca3af;
+    background-color: var(--muted);
+    border-color: var(--primary);
 }
 
 .stepIndicator {
     text-align: center;
-    color: #6b7280;
-    font-size: 0.875rem;
-    margin-top: 20px;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    margin-top: var(--spacing-5);
     font-weight: 500;
 }
 
@@ -593,7 +597,7 @@
 
     .stepWrapper {
         flex: 0 0 calc(50% - 20px);
-        margin-bottom: 20px;
+        margin-bottom: var(--spacing-5);
     }
 
     .stepConnector {

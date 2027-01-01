@@ -11,9 +11,11 @@ import SquareImageUpload from '@/components/common/SquareImageUpload';
 // Styles
 import styles from '@/styles/travelspots/steps/EditImageModal.module.css';
 import { useEffect, useState } from 'react';
+import { resolveSpotImagePreviewUrl } from '@/utils/spotImageUrl';
 
 const EditImageModal = ({
     image,
+    commonBucketPath = '',
     isSaving,
     onSave,
     onCancel,
@@ -134,17 +136,17 @@ const EditImageModal = ({
                             <div className={styles.urlReplaceContainer}>
                                 <SimpleInput
                                     name="edit_image_url"
-                                    placeholder="https://example.com/travelspot/photo.jpg"
+                                    placeholder="https://... or $bucket_path/travelhub/spots/1.jpg"
                                     value={editImageUrl}
                                     onChange={(e) => setEditImageUrl(e.target.value)}
                                     size="md"
                                     disabled={isSaving}
-                                    description="Leave blank to update only the caption"
+                                    description="Supports http(s):// URL or $bucket_path/... — leave blank to update caption only"
                                 />
-                                {/^https?:\/\/\S+$/i.test(editImageUrl.trim()) && (
+                                {resolveSpotImagePreviewUrl(editImageUrl, commonBucketPath) && (
                                     <div className={styles.urlPreviewBox}>
                                         <img
-                                            src={editImageUrl.trim()}
+                                            src={resolveSpotImagePreviewUrl(editImageUrl, commonBucketPath)}
                                             alt="Replacement preview"
                                             className={styles.currentImage}
                                         />

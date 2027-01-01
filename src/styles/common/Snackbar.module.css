@@ -1,4 +1,7 @@
-/* src/styles/common/Snackbar.module.css */
+/* src/styles/common/Snackbar.module.css
+   Uses runtime --sb-* custom properties injected by snackbarConfig.js,
+   falling back strictly to globals.css semantic design tokens.
+*/
 
 /* ================= WRAPPER ================= */
 
@@ -15,61 +18,59 @@
 
 /* ================= POSITION VARIANTS ================= */
 
-/* Bottom Center (default) */
 .bottom-center {
-    bottom: var(--spacing-6);
+    bottom: var(--sb-offset, var(--spacing-6));
     left: 50%;
     transform: translateX(-50%);
     justify-content: center;
 }
 
-/* Bottom Left */
 .bottom-left {
-    bottom: var(--spacing-6);
-    left: var(--spacing-6);
+    bottom: var(--sb-offset, var(--spacing-6));
+    left: var(--sb-offset, var(--spacing-6));
 }
 
-/* Bottom Right */
 .bottom-right {
-    bottom: var(--spacing-6);
-    right: var(--spacing-6);
+    bottom: var(--sb-offset, var(--spacing-6));
+    right: var(--sb-offset, var(--spacing-6));
 }
 
-/* Top Center */
 .top-center {
-    top: var(--spacing-6);
+    top: var(--sb-offset, var(--spacing-6));
     left: 50%;
     transform: translateX(-50%);
     justify-content: center;
 }
 
-/* Top Left */
 .top-left {
-    top: var(--spacing-6);
-    left: var(--spacing-6);
+    top: var(--sb-offset, var(--spacing-6));
+    left: var(--sb-offset, var(--spacing-6));
 }
 
-/* Top Right */
 .top-right {
-    top: var(--spacing-6);
-    right: var(--spacing-6);
+    top: var(--sb-offset, var(--spacing-6));
+    right: var(--sb-offset, var(--spacing-6));
 }
 
 /* ================= SNACKBAR BOX ================= */
 
 .snackbar {
     position: relative;
-    background: var(--card);
-    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--sb-bg, var(--card));
+    border: 1px solid var(--border);
+    border-radius: var(--sb-radius, var(--radius-md));
     box-shadow: var(--shadow-lg-value);
     overflow: hidden;
-    min-width: 320px;
-    max-width: 420px;
+    min-width: var(--sb-min-width, 320px);
+    max-width: var(--sb-max-width, 420px);
+    min-height: var(--sb-min-height, 56px);
 }
 
 /* ================= ANIMATIONS ================= */
 
-/* Bottom → slide up */
 @keyframes slideUp {
     from {
         opacity: 0;
@@ -82,7 +83,6 @@
     }
 }
 
-/* Top → slide down */
 @keyframes slideDownTop {
     from {
         opacity: 0;
@@ -95,7 +95,6 @@
     }
 }
 
-/* Exit animation */
 @keyframes slideDownExit {
     from {
         opacity: 1;
@@ -130,32 +129,24 @@
     }
 }
 
-/* Apply animation based on position */
-
-/* Bottom positions */
 .bottom-center .snackbar,
 .bottom-left .snackbar,
 .bottom-right .snackbar {
     animation: slideUp 0.3s ease forwards;
 }
 
-/* Top positions */
 .top-center .snackbar,
 .top-left .snackbar,
 .top-right .snackbar {
     animation: slideDownTop 0.3s ease forwards;
 }
 
-/* Exit animations */
-
-/* Bottom exit */
 .bottom-center.exiting .snackbar,
 .bottom-left.exiting .snackbar,
 .bottom-right.exiting .snackbar {
     animation: slideDownExit 0.3s ease forwards;
 }
 
-/* Top exit */
 .top-center.exiting .snackbar,
 .top-left.exiting .snackbar,
 .top-right.exiting .snackbar {
@@ -173,24 +164,25 @@
 }
 
 .success .leftStrip {
-    background: var(--success);
+    background: var(--sb-success, var(--success));
 }
 
 .error .leftStrip {
-    background: var(--error);
+    background: var(--sb-error, var(--error));
 }
 
 .warning .leftStrip {
-    background: var(--warning);
+    background: var(--sb-warning, var(--warning));
 }
 
 .info .leftStrip {
-    background: var(--primary-500);
+    background: var(--sb-info, var(--primary));
 }
 
 /* ================= CONTENT ================= */
 
 .snackbarContent {
+    flex: 1;
     display: flex;
     align-items: center;
     gap: var(--spacing-2);
@@ -207,19 +199,19 @@
 }
 
 .success .iconWrapper {
-    color: var(--success);
+    color: var(--sb-success, var(--success));
 }
 
 .error .iconWrapper {
-    color: var(--error);
+    color: var(--sb-error, var(--error));
 }
 
 .warning .iconWrapper {
-    color: var(--warning);
+    color: var(--sb-warning, var(--warning));
 }
 
 .info .iconWrapper {
-    color: var(--primary-500);
+    color: var(--sb-info, var(--primary));
 }
 
 .icon {
@@ -235,14 +227,15 @@
 }
 
 .message {
-    color: var(--text-primary);
+    color: var(--sb-fg, var(--foreground));
     font-size: var(--text-sm);
     font-weight: 500;
     line-height: 1.4;
+    word-break: break-word;
 }
 
 .timeRemaining {
-    color: var(--text-tertiary);
+    color: var(--sb-muted, var(--muted-foreground));
     font-size: var(--text-xs);
     margin-top: 1px;
 }
@@ -252,21 +245,21 @@
 .closeButton {
     background: transparent;
     border: none;
-    color: var(--gray-400);
+    color: var(--sb-muted, var(--muted-foreground));
     cursor: pointer;
     width: 24px;
     height: 24px;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
+    transition: background var(--transition-fast), color var(--transition-fast);
     flex-shrink: 0;
 }
 
 .closeButton:hover {
     background: var(--muted);
-    color: var(--text-secondary);
+    color: var(--sb-fg, var(--foreground));
 }
 
 .closeButton svg {
@@ -280,6 +273,7 @@
     height: 2px;
     background: var(--border);
     overflow: hidden;
+    flex-shrink: 0;
 }
 
 .progressBar {
@@ -287,23 +281,22 @@
     width: 100%;
     transform-origin: left;
     transition: width 0.1s linear;
-    /* synced with JS */
 }
 
 .success .progressBar {
-    background: var(--success);
+    background: var(--sb-success, var(--success));
 }
 
 .error .progressBar {
-    background: var(--error);
+    background: var(--sb-error, var(--error));
 }
 
 .warning .progressBar {
-    background: var(--warning);
+    background: var(--sb-warning, var(--warning));
 }
 
 .info .progressBar {
-    background: var(--primary-500);
+    background: var(--sb-info, var(--primary));
 }
 
 /* ================= RESPONSIVE ================= */
@@ -322,25 +315,7 @@
     }
 
     .snackbarContent {
-        padding: var(--spacing-3) var(--spacing-3);
+        padding: var(--spacing-3);
         gap: var(--spacing-2);
     }
-
-    .message {
-        font-size: var(--text-sm);
-    }
-
-    .timeRemaining {
-        font-size: var(--text-xs);
-    }
-
-    .icon {
-        width: 18px;
-        height: 18px;
-    }
 }
-
-/* ================= DARK MODE ================= */
-
-/* Dark mode is handled by the global CSS variables */
-/* No need for @media (prefers-color-scheme: dark) since we use CSS variables */

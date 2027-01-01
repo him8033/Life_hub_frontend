@@ -22,6 +22,7 @@ const routeAccessRegistry = {
     '/dashboard/account': 'admin',
     '/dashboard/portfolio/admin': 'admin',
     '/dashboard/storage': 'admin',
+    '/dashboard/settings': 'admin',
 };
 
 /**
@@ -139,6 +140,20 @@ export const ROUTES = {
             INSTANCES: defineRoute("/dashboard/storage/instances", "admin"),
             ASSETS: defineRoute("/dashboard/storage/assets", "admin"),
             SECURITY: defineRoute("/dashboard/storage/security", "admin"),
+        },
+
+        // System Settings & Database Backup (Default: admin only)
+        SETTINGS: {
+            HOME: defineRoute("/dashboard/settings", "admin"),
+            GENERAL: defineRoute("/dashboard/settings/general", "admin"),
+            BRANDING: defineRoute("/dashboard/settings/branding", "admin"),
+            SEO: defineRoute("/dashboard/settings/seo", "admin"),
+            SOCIAL: defineRoute("/dashboard/settings/social", "admin"),
+            CONTACT: defineRoute("/dashboard/settings/contact", "admin"),
+            NOTIFICATIONS: defineRoute("/dashboard/settings/notifications", "admin"),
+            NOTICES: defineRoute("/dashboard/settings/notices", "admin"),
+            VARIABLES: defineRoute("/dashboard/settings/variables", "admin"),
+            DATABASE: defineRoute("/dashboard/settings/database", "admin"),
         },
 
         TRAVELSPOT: {

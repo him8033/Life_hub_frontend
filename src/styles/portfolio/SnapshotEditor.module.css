@@ -84,7 +84,7 @@
 
 .roleBadge {
     font-size: var(--text-xs);
-    padding: 2px 8px;
+    padding: 2px var(--spacing-2);
     background: color-mix(in srgb, var(--primary) 10%, transparent);
     color: var(--primary);
     border-radius: var(--radius-full);
@@ -105,14 +105,14 @@
     flex: 1;
     height: 6px;
     background: var(--muted);
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     overflow: hidden;
 }
 
 .progressFill {
     height: 100%;
     background: var(--brand-gradient);
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     transition: width 0.5s ease;
 }
 

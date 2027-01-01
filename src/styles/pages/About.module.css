@@ -39,7 +39,7 @@
 }
 
 .sectionEyebrow {
-    font-size: 11px;
+    font-size: var(--text-2xs);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -266,7 +266,7 @@
 }
 
 .processBadge {
-    font-size: 11px;
+    font-size: var(--text-2xs);
     font-weight: 700;
     color: var(--primary);
     text-transform: uppercase;

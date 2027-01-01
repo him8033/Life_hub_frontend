@@ -7,7 +7,7 @@
 
 .heroSection {
     background: var(--brand-gradient);
-    color: white;
+    color: var(--primary-foreground);
     padding: var(--spacing-16) var(--spacing-5);
     text-align: center;
 }

@@ -76,15 +76,7 @@
     border-top: 1px solid var(--border);
 }
 
-/* Dark Mode */
-.dark .section {
-    background: var(--gray-900);
-    border-color: var(--gray-800);
-}
-
-.dark .helpText {
-    color: var(--gray-400);
-}
+/* Dark Mode handled automatically via globals.css semantic tokens */
 
 /* Responsive */
 @media (max-width: 768px) {

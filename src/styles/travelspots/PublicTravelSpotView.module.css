@@ -126,7 +126,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: var(--on-brand);
     font-size: var(--text-xl);
     flex-shrink: 0;
 }
@@ -442,7 +442,7 @@
 /* Active tab styling */
 .activeTab {
     background: var(--brand-gradient);
-    color: white;
+    color: var(--on-brand);
     box-shadow: var(--shadow-md), 0 4px 12px color-mix(in srgb, var(--primary) 30%, transparent);
 }
 
@@ -451,11 +451,11 @@
 }
 
 .activeTab svg {
-    color: white;
+    color: var(--on-brand);
 }
 
 .activeTab:hover {
-    color: white;
+    color: var(--on-brand);
     transform: translateY(-1px);
     box-shadow: var(--shadow-md), 0 4px 12px color-mix(in srgb, var(--primary) 30%, transparent);
 }
@@ -477,7 +477,7 @@
     left: 20%;
     right: 20%;
     height: 3px;
-    background: white;
+    background: var(--on-brand);
     border-radius: var(--radius-full);
 }
 
@@ -501,7 +501,7 @@
 }
 
 .activeTab:focus-visible {
-    outline-color: white;
+    outline-color: var(--on-brand);
 }
 
 /* ============================================
@@ -643,7 +643,7 @@
     .mapHeader .button,
     .mapHeader button {
         padding: var(--spacing-1) var(--spacing-2);
-        font-size: 11px;
+        font-size: var(--text-2xs);
     }
 
     .quickInfoGrid {
@@ -703,7 +703,7 @@
 /* For extremely small screens */
 @media (max-width: 360px) {
     .mapTitle {
-        font-size: 11px;
+        font-size: var(--text-2xs);
     }
 
     .mapHeader .button,

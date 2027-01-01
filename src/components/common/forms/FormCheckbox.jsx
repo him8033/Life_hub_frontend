@@ -10,6 +10,7 @@ export default function FormCheckbox({
     disabled = false,
     size = 'md',
     className = '',
+    onChange,
 }) {
     const { control } = useFormContext();
 
@@ -23,7 +24,11 @@ export default function FormCheckbox({
                         <input
                             type="checkbox"
                             checked={!!field.value}
-                            onChange={(e) => field.onChange(e.target.checked)}
+                            onChange={(e) => {
+                                const checked = e.target.checked;
+                                field.onChange(checked);
+                                if (onChange) onChange(checked);
+                            }}
                             disabled={disabled}
                             className="w-4 h-4 accent-[var(--primary-500)]"
                         />

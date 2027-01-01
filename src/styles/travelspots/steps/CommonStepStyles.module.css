@@ -106,7 +106,7 @@
 }
 
 .previewUrl {
-    font-family: monospace;
+    font-family: var(--font-mono);
     font-size: var(--text-sm);
     color: var(--foreground);
     word-break: break-all;
@@ -393,7 +393,7 @@
 }
 
 .noImagesIcon {
-    font-size: 1.25rem;
+    font-size: var(--text-xl);
     opacity: 0.5;
 }
 
@@ -435,7 +435,7 @@
 }
 
 .confirmationIcon {
-    font-size: 1rem;
+    font-size: var(--text-base);
 }
 
 .confirmationText {
@@ -517,7 +517,7 @@
     }
 
     .emptyIllustration {
-        font-size: 3rem;
+        font-size: var(--text-5xl);
     }
 
     .emptyTitle {

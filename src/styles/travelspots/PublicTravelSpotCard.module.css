@@ -27,7 +27,7 @@
 
 .card:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 45%, transparent);
+    box-shadow: var(--focus-ring);
 }
 
 /* ── Media / Editorial Cover Header ─────────────────────── */
@@ -125,7 +125,7 @@
 .artworkIconRing {
     width: 54px;
     height: 54px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: color-mix(in srgb, var(--card) 85%, transparent);
     border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
     color: var(--primary);
@@ -163,9 +163,9 @@
 }
 
 .feeBadge {
-    padding: 4px 10px;
-    border-radius: 9999px;
-    font-size: 11px;
+    padding: var(--spacing-1) 10px;
+    border-radius: var(--radius-full);
+    font-size: var(--text-2xs);
     font-weight: 700;
     background: color-mix(in srgb, var(--card) 90%, transparent);
     backdrop-filter: blur(8px);
@@ -183,9 +183,9 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 4px 9px;
-    border-radius: 9999px;
-    font-size: 11px;
+    padding: var(--spacing-1) 9px;
+    border-radius: var(--radius-full);
+    font-size: var(--text-2xs);
     font-weight: 700;
     background: color-mix(in srgb, var(--card) 90%, transparent);
     backdrop-filter: blur(8px);
@@ -202,7 +202,7 @@
     background: color-mix(in srgb, var(--card) 90%, transparent);
     backdrop-filter: blur(10px);
     padding: 5px 11px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -221,7 +221,7 @@
 }
 
 .locationText {
-    font-size: 11px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     color: var(--foreground);
     overflow: hidden;
@@ -265,9 +265,9 @@
     background: color-mix(in srgb, var(--primary) 13%, transparent);
     color: var(--primary);
     border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
-    font-size: 11px;
+    font-size: var(--text-2xs);
     padding: 3px 10px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     font-weight: 600;
     line-height: 1.35;
     max-width: 100%;
@@ -280,9 +280,9 @@
     background: var(--muted);
     color: var(--muted-foreground);
     border: 1px solid var(--border);
-    font-size: 11px;
+    font-size: var(--text-2xs);
     padding: 3px 9px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     font-weight: 600;
     line-height: 1.35;
 }
@@ -291,7 +291,7 @@
     font-size: var(--text-sm);
     color: var(--muted-foreground);
     line-height: 1.55;
-    margin: 4px 0 0;
+    margin: var(--spacing-1) 0 0;
     overflow: hidden;
     text-overflow: ellipsis;
     overflow-wrap: anywhere;

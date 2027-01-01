@@ -1,116 +1,70 @@
 /* AuthLayout.module.css - With Complete CSS Variables */
 
-:root {
+.authContainer {
     /* ============================================
-       LAYOUT VARIABLES
+       LAYOUT VARIABLES (scoped — never overrides global :root)
     ============================================ */
     --left-width: 60%;
     --right-width: 40%;
     --top-right-radius: 80px;
     --transition-speed: 0.3s;
 
-    /* ============================================
-       COLOR VARIABLES
-    ============================================ */
-    /* Brand Colors */
-    --brand-gradient-start: #667eea;
-    --brand-gradient-end: #764ba2;
-    --brand-gradient: linear-gradient(135deg, var(--brand-gradient-start) 0%, var(--brand-gradient-end) 100%);
+    /* Overlay & text tokens on brand gradient */
+    --overlay-light: color-mix(in srgb, var(--primary-foreground) 12%, transparent);
+    --overlay-medium: color-mix(in srgb, var(--primary-foreground) 8%, transparent);
+    --overlay-dark: color-mix(in srgb, var(--foreground) 10%, transparent);
+    --border-light: color-mix(in srgb, var(--primary-foreground) 22%, transparent);
+    --border-white: color-mix(in srgb, var(--primary-foreground) 22%, transparent);
+    --text-white: var(--primary-foreground);
+    --text-white-dim: color-mix(in srgb, var(--primary-foreground) 82%, transparent);
+    --text-white-dimmer: color-mix(in srgb, var(--primary-foreground) 62%, transparent);
 
-    /* Overlay Colors */
-    --overlay-light: rgba(255, 255, 255, 0.1);
-    --overlay-medium: rgba(255, 255, 255, 0.08);
-    --overlay-dark: rgba(0, 0, 0, 0.1);
-
-    /* Border Colors */
-    --border-light: rgba(255, 255, 255, 0.2);
-    --border-white: rgba(255, 255, 255, 0.2);
-
-    /* Text Colors */
-    --text-white: #ffffff;
-    --text-white-dim: rgba(255, 255, 255, 0.8);
-    --text-white-dimmer: rgba(255, 255, 255, 0.6);
-
-    /* ============================================
-       FONT VARIABLES
-    ============================================ */
-    --font-family-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    /* Font & sizing */
+    --font-family-primary: var(--font-sans);
     --font-family-heading: inherit;
-
-    /* Font Sizes */
     --logo-size: 120px;
     --logo-size-mobile: 80px;
     --logo-size-small: 60px;
-
     --title-size: var(--text-4xl);
     --title-size-mobile: var(--text-3xl);
     --title-size-small: var(--text-2xl);
-
     --tagline-size: var(--text-lg);
     --tagline-size-mobile: var(--text-base);
     --tagline-size-small: var(--text-sm);
-
-    /* Font Weights */
     --font-weight-light: 300;
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
     --font-weight-extrabold: 800;
-
-    /* ============================================
-       SPACING VARIABLES
-    ============================================ */
     --section-padding: var(--spacing-8);
     --section-padding-mobile: var(--spacing-6);
     --section-padding-small: var(--spacing-4);
-
     --content-max-width: 400px;
     --content-min-height: 600px;
     --content-max-height: 90vh;
-
     --card-padding: var(--spacing-8);
     --card-padding-mobile: var(--spacing-4);
-
     --feature-gap: var(--spacing-3);
     --feature-padding: var(--spacing-6);
-
-    /* ============================================
-       SHADOW VARIABLES
-    ============================================ */
     --logo-shadow: var(--shadow-xl);
     --card-shadow: var(--shadow-xl);
-    --glow-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
-    --glow-shadow-hover: 0 0 0 20px rgba(255, 255, 255, 0);
-
-    /* ============================================
-       ANIMATION VARIABLES
-    ============================================ */
+    --glow-shadow: 0 0 0 0 color-mix(in srgb, var(--primary-foreground) 40%, transparent);
+    --glow-shadow-hover: 0 0 0 20px transparent;
     --animation-duration-slow: 20s;
     --animation-duration-medium: 15s;
     --animation-duration-normal: 0.5s;
     --animation-duration-fast: 0.3s;
-
     --animation-ease: ease;
     --animation-ease-in-out: ease-in-out;
-
-    /* ============================================
-       BACKDROP FILTER VARIABLES
-    ============================================ */
     --backdrop-blur: blur(10px);
     --backdrop-blur-light: blur(5px);
-
-    /* ============================================
-       DECORATIVE ELEMENT VARIABLES
-    ============================================ */
     --decor-circle-1-size: 600px;
     --decor-circle-2-size: 4000px;
     --decor-circle-3-size: 300px;
     --decor-circle-4-size: 200px;
     --decor-circle-5-size: 150px;
-}
 
-.authContainer {
     min-height: 100vh;
     display: flex;
     background: var(--background);
@@ -184,7 +138,7 @@
     position: absolute;
     width: var(--decor-circle-4-size);
     height: var(--decor-circle-4-size);
-    background: rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--primary-foreground) 6%, transparent);
     border-radius: 50%;
     top: 20%;
     right: 10%;
@@ -195,7 +149,7 @@
     position: absolute;
     width: var(--decor-circle-5-size);
     height: var(--decor-circle-5-size);
-    background: rgba(255, 255, 255, 0.05);
+    background: color-mix(in srgb, var(--primary-foreground) 5%, transparent);
     border-radius: 50%;
     bottom: 15%;
     right: 20%;
@@ -225,7 +179,7 @@
 }
 
 .brandContent::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.3);
+    background: color-mix(in srgb, var(--primary-foreground) 30%, transparent);
     border-radius: var(--radius-full);
 }
 
@@ -235,7 +189,7 @@
     margin-top: var(--spacing-4);
     margin-bottom: var(--spacing-4);
     border-radius: 50%;
-    background: white;
+    background: var(--card);
     padding: var(--spacing-2);
     box-shadow: var(--logo-shadow);
     align-self: center;
@@ -295,7 +249,7 @@
     justify-content: center;
     width: 24px;
     height: 24px;
-    background: rgba(255, 255, 255, 0.2);
+    background: color-mix(in srgb, var(--primary-foreground) 20%, transparent);
     border-radius: 50%;
     font-size: var(--text-sm);
     font-weight: var(--font-weight-bold);
@@ -336,7 +290,7 @@
 }
 
 .footerSeparator {
-    color: rgba(255, 255, 255, 0.4);
+    color: color-mix(in srgb, var(--primary-foreground) 40%, transparent);
     font-size: var(--text-xs);
 }
 
@@ -510,7 +464,7 @@
     height: 100%;
     background: linear-gradient(90deg,
             transparent,
-            rgba(255, 255, 255, 0.05),
+            color-mix(in srgb, var(--foreground) 5%, transparent),
             transparent);
     animation: shimmer 3s infinite;
     pointer-events: none;
@@ -526,85 +480,16 @@
 
 /* ============================================
    PRESET CONFIGURATIONS
+   Override scoped variables on .authContainer
+   if you want a different split width or corner
+   radius; brand colors always come from globals.css.
    ============================================ */
-
-/* 50% - 50% Split */
-/* :root {
-    --left-width: 50%;
-    --right-width: 50%;
-} */
-
-/* 70% - 30% Split */
-/* :root {
-    --left-width: 70%;
-    --right-width: 30%;
-} */
-
-/* 40% - 60% Split */
-/* :root {
-    --left-width: 40%;
-    --right-width: 60%;
-} */
-
-/* 30% - 70% Split */
-/* :root {
-    --left-width: 30%;
-    --right-width: 70%;
-} */
-
-/* 66% - 34% Split (Golden ratio) */
-/* :root {
-    --left-width: 66%;
-    --right-width: 34%;
-} */
-
-/* Different Color Schemes */
-
-/* Purple Theme */
-/* :root {
-    --brand-gradient-start: #8B5CF6;
-    --brand-gradient-end: #6D28D9;
-} */
-
-/* Blue Theme */
-/* :root {
-    --brand-gradient-start: #3B82F6;
-    --brand-gradient-end: #1E3A8A;
-} */
-
-/* Green Theme */
-/* :root {
-    --brand-gradient-start: #10B981;
-    --brand-gradient-end: #064E3B;
-} */
-
-/* Orange Theme */
-/* :root {
-    --brand-gradient-start: #F59E0B;
-    --brand-gradient-end: #78350F;
-} */
-
-/* Pink Theme */
-/* :root {
-    --brand-gradient-start: #EC4899;
-    --brand-gradient-end: #831843;
-} */
-
-/* Larger Rounded Corner */
-/* :root {
-    --top-right-radius: 120px;
-} */
-
-/* Smaller Rounded Corner */
-/* :root {
-    --top-right-radius: 40px;
-} */
 
 /* ============================================
    RESPONSIVE - TABLET AND MOBILE
    ============================================ */
 @media (max-width: 968px) {
-    :root {
+    .authContainer {
         --left-width: 100%;
         --right-width: 100%;
         --logo-size: var(--logo-size-mobile);
@@ -725,7 +610,7 @@
 }
 
 @media (max-width: 640px) {
-    :root {
+    .authContainer {
         --logo-size: var(--logo-size-small);
         --title-size: var(--title-size-small);
         --tagline-size: var(--tagline-size-small);

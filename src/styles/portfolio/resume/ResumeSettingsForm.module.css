@@ -3,7 +3,7 @@
 .formContainer {
     max-width: 800px;
     margin: 0 auto;
-    padding: 1.5rem;
+    padding: var(--spacing-6);
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
@@ -15,7 +15,7 @@
 ====================== */
 
 .section {
-    margin-bottom: 2rem;
+    margin-bottom: var(--spacing-8);
 }
 
 .section:last-child {
@@ -27,10 +27,10 @@
     align-items: center;
     gap: 0.5rem;
 
-    margin: 0 0 1rem;
-    padding-bottom: 0.75rem;
+    margin: 0 0 var(--spacing-4);
+    padding-bottom: var(--spacing-3);
 
-    font-size: 1.125rem;
+    font-size: var(--text-lg);
     font-weight: 600;
     color: var(--foreground);
 
@@ -42,10 +42,10 @@
 }
 
 .sectionDesc {
-    margin-bottom: 1.25rem;
+    margin-bottom: var(--spacing-5);
 
     color: var(--muted-foreground);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     line-height: 1.5;
 }
 
@@ -54,14 +54,14 @@
 ====================== */
 
 .formGroup {
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--spacing-6);
 }
 
 .formRow {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--spacing-6);
 }
 
 /* ======================
@@ -69,11 +69,11 @@
 ====================== */
 
 .templatePreview {
-    margin-top: 1rem;
+    margin-top: var(--spacing-4);
     max-width: 320px;
 
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     border: 1px solid var(--border);
 
     background: var(--background);
@@ -90,13 +90,13 @@
 ====================== */
 
 .colorField {
-    margin-top: 1rem;
+    margin-top: var(--spacing-4);
 }
 
 .colorLabel {
     display: block;
 
-    margin-bottom: 0.75rem;
+    margin-bottom: var(--spacing-3);
 
     color: var(--foreground);
     font-size: 0.95rem;
@@ -126,13 +126,13 @@
 }
 
 .colorBtn.selected {
-    border-color: #fff;
+    border-color: var(--foreground);
     box-shadow:
-        0 0 0 3px rgba(37, 99, 235, .35);
+        0 0 0 3px color-mix(in srgb, var(--ring) 35%, transparent);
 }
 
 .fieldDescription {
-    margin-top: 0.75rem;
+    margin-top: var(--spacing-3);
 
     color: var(--muted-foreground);
     font-size: 0.85rem;
@@ -144,7 +144,7 @@
 ====================== */
 
 .visibilityField {
-    margin-top: 2rem;
+    margin-top: var(--spacing-8);
 }
 
 /* ======================
@@ -152,8 +152,8 @@
 ====================== */
 
 .formActions {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
+    margin-top: var(--spacing-8);
+    padding-top: var(--spacing-6);
 
     border-top: 1px solid var(--border);
 }
@@ -162,18 +162,6 @@
    Dark Theme
 ====================== */
 
-.dark .formContainer {
-    background: var(--gray-900);
-}
-
-.dark .templatePreview {
-    border-color: var(--gray-700);
-}
-
-.dark .formActions {
-    border-color: var(--gray-700);
-}
-
 /* ======================
    Tablet
 ====================== */
@@ -181,7 +169,7 @@
 @media (max-width: 768px) {
 
     .formContainer {
-        padding: 1.25rem;
+        padding: var(--spacing-5);
     }
 
     .formRow {
@@ -194,7 +182,7 @@
     }
 
     .sectionTitle {
-        font-size: 1rem;
+        font-size: var(--text-base);
     }
 
     .templatePreview {
@@ -207,7 +195,7 @@
     }
 
     .formActions {
-        margin-top: 1.5rem;
+        margin-top: var(--spacing-6);
     }
 }
 
@@ -218,11 +206,11 @@
 @media (max-width: 480px) {
 
     .formContainer {
-        padding: 1rem;
+        padding: var(--spacing-4);
     }
 
     .section {
-        margin-bottom: 1.5rem;
+        margin-bottom: var(--spacing-6);
     }
 
     .sectionTitle {
@@ -244,6 +232,6 @@
     }
 
     .formActions {
-        padding-top: 1rem;
+        padding-top: var(--spacing-4);
     }
 }

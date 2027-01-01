@@ -66,7 +66,7 @@
     width: 56px;
     height: 56px;
     background: var(--brand-gradient);
-    color: white;
+    color: var(--primary-foreground);
     border-radius: var(--radius-xl);
     font-size: var(--text-2xl);
     flex-shrink: 0;
@@ -99,7 +99,7 @@
     align-items: center;
     gap: 4px;
     font-size: var(--text-xs);
-    padding: 4px 12px;
+    padding: var(--spacing-1) var(--spacing-3);
     background: color-mix(in srgb, var(--primary) 10%, transparent);
     color: var(--primary);
     border-radius: var(--radius-full);
@@ -111,7 +111,7 @@
     align-items: center;
     gap: 4px;
     font-size: var(--text-xs);
-    padding: 4px 12px;
+    padding: var(--spacing-1) var(--spacing-3);
     border-radius: var(--radius-full);
     font-weight: 500;
     background: var(--muted);
@@ -133,12 +133,12 @@
     align-items: center;
     gap: 4px;
     font-size: var(--text-xs);
-    padding: 4px 10px;
+    padding: var(--spacing-1) 10px;
     background: var(--muted);
     color: var(--muted-foreground);
     border-radius: var(--radius-full);
     font-weight: 500;
-    font-family: monospace;
+    font-family: var(--font-mono);
 }
 
 .dateText {
@@ -204,7 +204,7 @@
     font-size: var(--text-base);
     font-weight: 600;
     color: var(--foreground);
-    margin: 0 0 4px 0;
+    margin: 0 0 var(--spacing-1) 0;
 }
 
 .createInfo p {
@@ -437,51 +437,12 @@
    DARK MODE
    ============================================ */
 
-.dark .headerCard,
-.dark .sectionsContainer {
-    background: var(--gray-900);
-    border-color: var(--gray-800);
-}
-
-.dark .createCard {
-    background: var(--gray-900);
-    border-color: var(--gray-700);
-}
-
-.dark .createCard:hover {
-    background: color-mix(in srgb, var(--primary) 5%, var(--gray-900));
-}
-
-.dark .tabsHeader {
-    background: var(--gray-800);
-}
-
-.dark .activeTab {
-    background: var(--gray-900);
-}
-
-.dark .sectionHeader,
-.dark .sectionFooter {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-}
-
-.dark .navButton {
-    background: var(--gray-900);
-    border-color: var(--gray-700);
-}
-
 .dark .roleBadge {
     background: color-mix(in srgb, var(--primary) 15%, transparent);
 }
 
 .dark .publicBadge {
     background: color-mix(in srgb, var(--success) 15%, transparent);
-}
-
-.dark .versionBadge,
-.dark .visibilityBadge.privateBadge {
-    background: var(--gray-800);
 }
 
 .dark .sectionIcon {
@@ -591,7 +552,7 @@
     .versionBadge,
     .dateText {
         font-size: 10px;
-        padding: 3px 8px;
+        padding: 3px var(--spacing-2);
     }
 
     .tab {
@@ -677,7 +638,7 @@
     font-size: var(--text-xs);
     color: var(--muted-foreground);
     background: var(--muted);
-    padding: 4px 10px;
+    padding: var(--spacing-1) 10px;
     border-radius: var(--radius-full);
     font-weight: 500;
 }
@@ -714,20 +675,6 @@
 }
 
 /* Dark Mode */
-.dark .connectedSection {
-    background: var(--gray-900);
-    border-color: var(--gray-800);
-}
-
-.dark .connectedCard {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-}
-
-.dark .connectedCount {
-    background: var(--gray-800);
-}
-
 /* Responsive */
 @media (max-width: 768px) {
     .connectedGrid {

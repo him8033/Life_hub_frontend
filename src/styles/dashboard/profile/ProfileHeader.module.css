@@ -83,15 +83,7 @@
     background: var(--muted-foreground);
 }
 
-/* Dark Mode */
-.dark .profileHeader {
-    background: var(--gray-900);
-    border-color: var(--gray-800);
-}
-
-.dark .userEmail::before {
-    background: var(--success);
-}
+/* Dark Mode handled automatically via globals.css semantic tokens */
 
 /* Responsive */
 @media (max-width: 992px) {
@@ -158,6 +150,6 @@
 
     .userRole {
         font-size: 10px;
-        padding: 2px 8px;
+        padding: 2px var(--spacing-2);
     }
 }

@@ -13,42 +13,66 @@ This document outlines the design principles, component structure, and styling g
 
 ## Color System
 
+> **Mandatory AI Agent Rule**: Before creating or modifying any CSS Module or UI component, read [`.agent/rules/design-tokens.md`](file:///d:/Practical/Life_Hub/.agent/rules/design-tokens.md).
+
 ### CSS Custom Properties
-All colors are defined as CSS custom properties in `globals.css`:
+All colors are defined in **`src/app/globals.css`** and dynamically overridable at runtime via `/dashboard/settings/variables` (`GlobalSystemSetting.theme_config` → `src/lib/siteTheme.js` → `<style id="site-theme-overrides">`).
 
-#### Light Mode (`:root`)
+#### Semantic Surface & Foreground Pairs (Use These Everywhere)
+Always pair each surface with its matching foreground token so both Light Mode, Dark Mode, and custom DB themes stay WCAG-readable:
 ```css
---primary-500: #667eea;        /* Primary brand color */
---secondary-500: #764ba2;      /* Secondary accent */
---gray-50: #f9fafb;            /* Lightest gray */
---gray-900: #111827;           /* Darkest gray */
---success: #10b981;            /* Success states */
---error: #dc2626;              /* Error states */
---warning: #f59e0b;            /* Warning states */
+--background   / --foreground
+--card         / --card-foreground
+--popover      / --popover-foreground
+--sidebar      / --sidebar-foreground
+--primary      / --primary-foreground
+--secondary    / --secondary-foreground
+--muted        / --muted-foreground
+--accent       / --accent-foreground
+--destructive  / --destructive-foreground
+--success      / --success-foreground
+--warning      / --warning-foreground
+--info         / --info-foreground
+--brand-gradient / --on-brand
+--border, --input, --ring, --chart-1 .. --chart-6
 ```
 
-#### Dark Mode (`.dark`)
+#### Overlay, Media & Glass Tokens
+Use these over photography, dark scrims, and dynamic JS-colored icon badges (never `--primary-foreground`, which flips to `#000000` in dark mode):
 ```css
---primary-500: #7f9cf5;        /* Lighter for contrast */
---secondary-500: #a78bfa;      /* Lighter purple */
---gray-50: #0a0a0a;            /* Near black */
---gray-900: #ffffff;           /* White */
---error: #ef4444;              /* Brighter red */
+--overlay-bg       /* standard modal backdrop / scrim */
+--overlay-strong   /* heavy dark scrim over imagery */
+--on-media         /* always-light text/icons over photos or dark scrims */
+--on-media-muted   /* secondary text/icons over photos */
+--on-media-surface /* translucent dark backing on photos */
+--surface-glass    /* translucent card glass */
 ```
+
+> **Important**: Never write `.dark` overrides using `--gray-50`..`--gray-900` inside component CSS Modules — `.dark` inverts the grayscale (`--gray-900` becomes `#ffffff`!). Semantic tokens above switch automatically with zero `.dark` blocks needed. Never write `:root` inside component CSS Modules, never use `var(--token, #hex)` fallbacks, and use `color-mix(in srgb, var(--primary) 15%, transparent)` instead of `--primary-rgb` (which does not exist).
 
 ### Usage Patterns
-```jsx
-// ✅ Correct - Use CSS variables
-<div className="bg-[var(--primary-500)] text-[var(--text-primary)]">
+```css
+/* ✅ Correct - Semantic tokens + color-mix */
+.card {
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+}
+.badge {
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  color: var(--primary);
+}
 
-// ❌ Incorrect - Hardcoded colors
-<div className="bg-[#667eea] text-[#1f2937]">
+/* ❌ Incorrect - Hardcoded colors, fallbacks, or inverted gray dark overrides */
+.card { background: #ffffff; color: var(--foreground, #111827); }
+.dark .card { background: var(--gray-900); }
 ```
 
 ## Typography
 
 ### Font Scale
 ```css
+--text-2xs: 0.6875rem; /* 11px */
 --text-xs: 0.75rem;    /* 12px */
 --text-sm: 0.875rem;   /* 14px */
 --text-base: 1rem;     /* 16px */
@@ -61,9 +85,11 @@ All colors are defined as CSS custom properties in `globals.css`:
 ```
 
 ### Font Families
+Driven dynamically from `src/lib/siteFonts.js` (`GlobalSystemSetting.font_key` / `editorial_font_key`); `layout.jsx` keeps `<body>` free of static `assistant.className` so `globals.css` controls the live body font everywhere:
 ```css
---font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
---font-mono: 'Courier New', monospace;
+--font-sans: var(--font-active-sans, var(--font-pick-assistant));
+--font-editorial: var(--font-active-editorial, var(--font-pick-instrument-serif));
+--font-mono: var(--font-mono-stack); /* ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, ... */
 ```
 
 ### Usage Patterns
@@ -111,6 +137,7 @@ All colors are defined as CSS custom properties in `globals.css`:
 
 ### Scale
 ```css
+--radius-xs: 2px;                          // Hairline / tiny bars
 --radius-sm: calc(var(--radius) - 4px);    // Small
 --radius-md: calc(var(--radius) - 2px);    // Medium
 --radius-lg: var(--radius);                 // Large (default)
@@ -118,6 +145,7 @@ All colors are defined as CSS custom properties in `globals.css`:
 --radius-2xl: calc(var(--radius) + 8px);   // 2x large
 --radius-3xl: calc(var(--radius) + 12px);  // 3x large
 --radius-4xl: calc(var(--radius) + 16px);  // 4x large
+--radius-full: 9999px;                     // Pills & avatars
 ```
 
 ### Usage Patterns
@@ -128,15 +156,32 @@ All colors are defined as CSS custom properties in `globals.css`:
 <div className="rounded-full">                        // Circle
 ```
 
-## Shadows
+## Shadows, Focus Rings & Layout Helpers
 
 ### Scale
 ```css
---shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
---shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
---shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
---shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
---shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+--shadow-sm: var(--shadow-sm-value);
+--shadow-md: var(--shadow-md-value);
+--shadow-lg: var(--shadow-lg-value);
+--shadow-xl: var(--shadow-xl-value);
+--shadow-2xl: var(--shadow-2xl-value);
+--focus-ring: 0 0 0 3px color-mix(in srgb, var(--ring) 20%, transparent);
+--focus-ring-error: 0 0 0 3px color-mix(in srgb, var(--destructive) 20%, transparent);
+
+--container-max: 1400px;
+--container-lg: 1200px;
+--container-md: 960px;
+--transition-fast: 0.15s ease;
+--transition-base: 0.2s ease;
+--transition-slow: 0.3s ease;
+--z-base: 1;
+--z-sticky: 20;
+--z-header: 50;
+--z-dropdown: 100;
+--z-overlay: 900;
+--z-modal: 1000;
+--z-popover: 1100;
+--z-toast: 9999;
 ```
 
 ### Usage Patterns
@@ -341,8 +386,8 @@ import { Loader } from "@/components/common/Loader";
 
 ### Skeleton Loading
 ```jsx
-// For complex UI, use skeleton loaders
-<div className="animate-pulse bg-[var(--gray-200)] h-4 w-full rounded" />
+// For complex UI, use semantic skeleton tokens (never --gray-*)
+<div className="animate-pulse bg-[var(--muted)] h-4 w-full rounded" />
 ```
 
 ## Accessibility
@@ -428,7 +473,9 @@ test('renders user list', () => {
 - Use loading states for async operations
 
 ### ❌ DON'T
-- Hardcode colors or values
+- Hardcode colors, `rgb()`, `hsl()`, `white`, `black`, or `var(--token, #hex)` fallbacks
+- Add `:root` blocks or redundant inverted `.dark` `--gray-*` overrides inside CSS Modules
+- Reference undefined tokens (`--primary-rgb`, `--gray-850`, `--gray-950`, `--destructive-600`)
 - Create duplicate global components
 - Use manual dark mode classes
 - Mix CSS Modules with inline styles unnecessarily
@@ -437,6 +484,9 @@ test('renders user list', () => {
 - Use any types
 - Ignore error states
 - Show unhandled loading states
+
+### Documented Intentional Exceptions
+Fixed print/PDF resume templates (`src/styles/portfolio/template/*.css`), user-selected portfolio themes (`src/styles/portfolio/theme/*.css`), physical A4 paper surfaces (`var(--on-media)`), Dracula `<pre>` syntax highlighting in `src/styles/rich-text.css`, and optical sun/moon switch internals in `src/styles/common/ThemeToggle.module.css` are documented exceptions — see [`.agent/rules/design-tokens.md`](file:///d:/Practical/Life_Hub/.agent/rules/design-tokens.md).
 
 ## Resources
 

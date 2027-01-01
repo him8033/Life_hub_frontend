@@ -1,40 +1,40 @@
-/* Settings Container */
+/* settings.module.css - Strictly uses globals.css tokens */
+
 .settingsContainer {
-    padding: 2rem;
+    padding: var(--spacing-8);
     max-width: 1400px;
     margin: 0 auto;
 }
 
-/* Back Button */
 .backButtonContainer {
-    margin-bottom: 2rem;
+    margin-bottom: var(--spacing-8);
 }
 
 .backButton {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    color: #6b7280;
+    gap: var(--spacing-2);
+    padding: var(--spacing-3) var(--spacing-6);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--muted-foreground);
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .backButton:hover {
-    background: #f9fafb;
-    border-color: #d1d5db;
+    background: var(--accent);
+    color: var(--accent-foreground);
+    border-color: var(--primary);
     transform: translateX(-4px);
 }
 
-/* Settings Content Layout */
 .settingsContent {
     display: grid;
     grid-template-columns: 1fr 2fr;
-    gap: 2rem;
+    gap: var(--spacing-8);
     min-height: calc(100vh - 120px);
 }
 
@@ -44,143 +44,140 @@
     }
 }
 
-/* Left Column - Info Card */
 .leftColumn {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: var(--spacing-6);
 }
 
 .infoCard {
-    background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
-    border-radius: 16px;
-    padding: 2rem;
-    border: 1px solid #667eea20;
+    background: color-mix(in srgb, var(--primary) 8%, var(--card));
+    border-radius: var(--radius-2xl);
+    padding: var(--spacing-8);
+    border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--border));
     height: fit-content;
 }
 
 .infoIcon {
     width: 80px;
     height: 80px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--brand-gradient);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 1.5rem;
-    color: white;
+    margin-bottom: var(--spacing-6);
+    color: var(--primary-foreground);
 }
 
 .infoTitle {
-    font-size: 1.5rem;
+    font-size: var(--text-2xl);
     font-weight: 600;
-    color: #1e293b;
-    margin-bottom: 1rem;
+    color: var(--foreground);
+    margin-bottom: var(--spacing-4);
 }
 
 .infoText {
-    color: #64748b;
+    color: var(--muted-foreground);
     line-height: 1.6;
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--spacing-6);
 }
 
 .requirementsList {
     list-style: none;
     padding: 0;
-    margin: 1.5rem 0;
+    margin: var(--spacing-6) 0;
 }
 
 .requirementsList li {
     position: relative;
-    padding-left: 1.5rem;
-    margin-bottom: 0.75rem;
-    color: #475569;
+    padding-left: var(--spacing-6);
+    margin-bottom: var(--spacing-3);
+    color: var(--foreground);
 }
 
 .requirementsList li::before {
     content: "✓";
     position: absolute;
     left: 0;
-    color: #10b981;
+    color: var(--success);
     font-weight: bold;
 }
 
 .securityTips {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #e2e8f0;
+    margin-top: var(--spacing-8);
+    padding-top: var(--spacing-6);
+    border-top: 1px solid var(--border);
 }
 
 .securityTips h4 {
-    font-size: 1.1rem;
+    font-size: var(--text-lg);
     font-weight: 600;
-    color: #1e293b;
-    margin-bottom: 1rem;
+    color: var(--foreground);
+    margin-bottom: var(--spacing-4);
 }
 
 .securityTips p {
-    color: #64748b;
-    font-size: 0.95rem;
-    margin-bottom: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    margin-bottom: var(--spacing-2);
 }
 
-/* Right Column - Form */
 .rightColumn {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: var(--spacing-8);
 }
 
-/* Form Header */
 .formHeader {
-    background: white;
-    border-radius: 12px;
-    padding: 1.5rem;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-6);
+    box-shadow: var(--shadow-sm-value);
 }
 
 .titleSection {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: var(--spacing-4);
 }
 
 .titleIcon {
-    color: #667eea;
+    color: var(--primary);
     font-size: 2rem;
 }
 
 .formTitle {
-    font-size: 1.75rem;
+    font-size: var(--text-2xl);
     font-weight: 700;
-    color: #1e293b;
-    margin-bottom: 0.25rem;
+    color: var(--foreground);
+    margin-bottom: var(--spacing-1);
 }
 
 .formSubtitle {
-    color: #64748b;
-    font-size: 1.1rem;
+    color: var(--muted-foreground);
+    font-size: var(--text-base);
 }
 
-/* Password Form Card */
 .passwordFormCard {
-    border: none;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--shadow-md-value);
+    border-radius: var(--radius-2xl);
     overflow: hidden;
 }
 
 .cardContent {
-    padding: 2rem !important;
+    padding: var(--spacing-8) !important;
 }
 
 .passwordForm {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: var(--spacing-6);
 }
 
-/* Form Items */
 .formItem {
     margin-bottom: 0;
 }
@@ -188,9 +185,9 @@
 .formLabel {
     display: block;
     font-weight: 500;
-    color: #374151;
-    margin-bottom: 0.5rem;
-    font-size: 0.95rem;
+    color: var(--foreground);
+    margin-bottom: var(--spacing-2);
+    font-size: var(--text-sm);
 }
 
 .inputContainer {
@@ -199,29 +196,30 @@
 
 .passwordInput {
     width: 100%;
-    /* padding-right: 3rem !important; */
     padding: 1.2rem !important;
-    border: 2px solid #e5e7eb;
-    border-radius: 8px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--background);
+    color: var(--foreground);
     transition: all 0.2s ease;
-    font-size: 1rem;
+    font-size: var(--text-base);
 }
 
 .passwordInput:focus {
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    border-color: var(--primary);
+    box-shadow: var(--focus-ring);
 }
 
 .eyeButton {
     position: absolute;
-    right: 1rem;
+    right: var(--spacing-4);
     top: 50%;
     transform: translateY(-50%);
     background: none;
     border: none;
-    color: #9ca3af;
+    color: var(--muted-foreground);
     cursor: pointer;
-    padding: 0.25rem;
+    padding: var(--spacing-1);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -229,41 +227,39 @@
 }
 
 .eyeButton:hover {
-    color: #6b7280;
+    color: var(--foreground);
 }
 
-/* Password Strength Meter */
 .strengthMeter {
-    margin-top: 1rem;
+    margin-top: var(--spacing-4);
 }
 
 .strengthBar {
     height: 6px;
-    background: #e5e7eb;
-    border-radius: 3px;
+    background: var(--muted);
+    border-radius: var(--radius-xs);
     overflow: hidden;
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--spacing-2);
 }
 
 .strengthFill {
     height: 100%;
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     transition: width 0.3s ease, background-color 0.3s ease;
 }
 
 .strengthText {
     display: flex;
     justify-content: space-between;
-    font-size: 0.875rem;
-    color: #6b7280;
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
 }
 
-/* Password Requirements */
 .requirementsGrid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
-    margin-top: 1rem;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-4);
 }
 
 @media (max-width: 768px) {
@@ -275,80 +271,79 @@
 .requirementItem {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.875rem;
+    gap: var(--spacing-2);
+    font-size: var(--text-sm);
 }
 
 .requirementIconValid {
-    color: #10b981;
+    color: var(--success);
     min-width: 16px;
 }
 
 .requirementIconInvalid {
-    color: #9ca3af;
+    color: var(--muted-foreground);
     min-width: 16px;
 }
 
 .requirementText {
-    color: #6b7280;
+    color: var(--muted-foreground);
 }
 
 .requirementMet {
-    color: #059669;
+    color: var(--success);
     font-weight: 500;
 }
 
-/* Password Match Indicator */
 .matchIndicator {
-    margin-top: 0.5rem;
-    font-size: 0.875rem;
+    margin-top: var(--spacing-2);
+    font-size: var(--text-sm);
 }
 
 .matchValid {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    color: #059669;
+    gap: var(--spacing-2);
+    color: var(--success);
     font-weight: 500;
 }
 
 .matchInvalid {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    color: #dc2626;
+    gap: var(--spacing-2);
+    color: var(--destructive);
 }
 
-/* Error Message */
 .errorMessage {
-    margin-top: 0.5rem !important;
-    font-size: 0.875rem;
+    margin-top: var(--spacing-2) !important;
+    font-size: var(--text-sm);
+    color: var(--destructive);
 }
 
-/* Form Actions */
 .formActions {
     display: flex;
-    gap: 1rem;
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #e5e7eb;
+    gap: var(--spacing-4);
+    margin-top: var(--spacing-8);
+    padding-top: var(--spacing-6);
+    border-top: 1px solid var(--border);
 }
 
 .cancelButton {
     flex: 1;
-    padding: 0.875rem 1.5rem;
-    background: white;
-    border: 2px solid #e5e7eb;
-    border-radius: 8px;
-    color: #6b7280;
+    padding: 0.875rem var(--spacing-6);
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--muted-foreground);
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .cancelButton:hover:not(:disabled) {
-    background: #f9fafb;
-    border-color: #d1d5db;
+    background: var(--accent);
+    color: var(--accent-foreground);
+    border-color: var(--primary);
 }
 
 .cancelButton:disabled {
@@ -358,11 +353,11 @@
 
 .submitButton {
     flex: 2;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: var(--brand-gradient);
+    color: var(--primary-foreground);
     border: none;
-    border-radius: 8px;
-    padding: 0.875rem 1.5rem;
+    border-radius: var(--radius-md);
+    padding: 0.875rem var(--spacing-6);
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -373,7 +368,7 @@
 
 .submitButton:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    box-shadow: var(--shadow-lg-value);
 }
 
 .submitButton:disabled {
@@ -381,36 +376,35 @@
     cursor: not-allowed;
 }
 
-/* Additional Info */
 .additionalInfo {
-    background: white;
-    border-radius: 12px;
-    padding: 1.5rem;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-6);
+    box-shadow: var(--shadow-sm-value);
 }
 
 .infoBox {
-    background: #f8fafc;
-    border-radius: 8px;
-    padding: 1.5rem;
-    border-left: 4px solid #3b82f6;
+    background: var(--muted);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-6);
+    border-left: 4px solid var(--info);
 }
 
 .infoBox h4 {
-    font-size: 1.1rem;
+    font-size: var(--text-lg);
     font-weight: 600;
-    color: #1e293b;
-    margin-bottom: 1rem;
+    color: var(--foreground);
+    margin-bottom: var(--spacing-4);
 }
 
 .infoBox p {
-    color: #64748b;
-    font-size: 0.95rem;
-    margin-bottom: 0.75rem;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    margin-bottom: var(--spacing-3);
     line-height: 1.5;
 }
 
-/* Animations */
 @keyframes slideIn {
     from {
         opacity: 0;
@@ -431,10 +425,9 @@
     animation: slideIn 0.5s ease-out 0.1s both;
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
     .settingsContainer {
-        padding: 1rem;
+        padding: var(--spacing-4);
     }
 
     .formActions {
@@ -442,6 +435,6 @@
     }
 
     .formTitle {
-        font-size: 1.5rem;
+        font-size: var(--text-xl);
     }
 }

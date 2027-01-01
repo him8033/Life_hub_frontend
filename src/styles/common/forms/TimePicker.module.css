@@ -38,7 +38,7 @@
 
 .timePickerInput:focus {
     border-color: var(--ring);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 20%, transparent);
+    box-shadow: var(--focus-ring);
 }
 
 .timePickerInput:hover:not(.disabled) {
@@ -71,7 +71,7 @@
     padding: var(--spacing-2) var(--spacing-3);
     min-height: 40px;
     font-size: var(--text-base);
-    padding-right: 80px;
+    padding-right: var(--spacing-20);
 }
 
 .pickerLg {
@@ -87,7 +87,7 @@
     top: 50%;
     transform: translateY(-50%);
     color: var(--muted-foreground);
-    font-size: 1rem;
+    font-size: var(--text-base);
     pointer-events: none;
 }
 
@@ -282,7 +282,7 @@
 .staticItem.selected {
     background: var(--primary);
     border-color: var(--primary);
-    color: white;
+    color: var(--primary-foreground);
 }
 
 /* Description */

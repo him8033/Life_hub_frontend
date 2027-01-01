@@ -218,7 +218,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--overlay-bg);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -236,13 +236,13 @@
 }
 
 .hoverIcon {
-    font-size: 1.5rem;
-    color: white;
+    font-size: var(--text-2xl);
+    color: var(--on-media);
 }
 
 .hoverText {
     font-size: var(--text-xs);
-    color: white;
+    color: var(--on-media);
     font-weight: 500;
 }
 
@@ -257,14 +257,14 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.8);
-    background: rgba(0, 0, 0, 0.6);
-    color: white;
+    border: 2px solid var(--on-media-muted);
+    background: var(--overlay-bg);
+    color: var(--on-media);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 12px;
+    font-size: var(--text-xs);
     z-index: 999999;
     transition: all 0.2s ease;
     backdrop-filter: blur(4px);
@@ -331,7 +331,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.75);
+    background: var(--overlay-strong);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -415,7 +415,7 @@
     position: relative;
     width: 100%;
     height: 400px;
-    background: var(--gray-900);
+    background: var(--overlay-strong);
 }
 
 /* ============================================
@@ -457,7 +457,7 @@
     -webkit-appearance: none;
     appearance: none;
     background: var(--border);
-    border-radius: 2px;
+    border-radius: var(--radius-xs);
     outline: none;
     cursor: pointer;
 }
@@ -470,7 +470,7 @@
     border-radius: 50%;
     background: var(--primary);
     cursor: pointer;
-    border: 2px solid white;
+    border: 2px solid var(--card);
     box-shadow: var(--shadow-sm);
 }
 
@@ -480,7 +480,7 @@
     border-radius: 50%;
     background: var(--primary);
     cursor: pointer;
-    border: 2px solid white;
+    border: 2px solid var(--card);
     box-shadow: var(--shadow-sm);
 }
 
@@ -551,78 +551,7 @@
     border-top: 1px solid var(--border);
 }
 
-/* ============================================
-   DARK MODE
-   ============================================ */
-
-.dark .imageWrapper {
-    border-color: var(--gray-700);
-    background: linear-gradient(135deg, var(--gray-800) 0%, var(--gray-700) 100%);
-}
-
-.dark .initialsText,
-.dark .uploadIcon {
-    color: var(--gray-400);
-}
-
-.dark .deleteButton {
-    color: var(--gray-400);
-    border-color: var(--gray-700);
-}
-
-.dark .deleteButton:hover {
-    background: color-mix(in srgb, var(--destructive) 15%, transparent);
-    color: var(--destructive);
-    border-color: var(--destructive);
-}
-
-.dark .shimmerCircle {
-    background: linear-gradient(90deg,
-            var(--gray-800) 25%,
-            var(--gray-700) 50%,
-            var(--gray-800) 75%);
-    background-size: 200% 100%;
-}
-
-.dark .loadingContainer {
-    background: var(--gray-800);
-}
-
-.dark .cropperContainer {
-    background: var(--gray-900);
-    border: 1px solid var(--gray-700);
-}
-
-.dark .cropControlsCompact,
-.dark .cropActionsCompact,
-.dark .cropperHeader {
-    border-color: var(--gray-700);
-}
-
-.dark .iconButtonCompact,
-.dark .resetButtonCompact,
-.dark .closeButton {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-    color: var(--gray-400);
-}
-
-.dark .iconButtonCompact:hover,
-.dark .resetButtonCompact:hover,
-.dark .closeButton:hover {
-    background: var(--gray-700);
-    color: var(--gray-200);
-}
-
-.dark .removeButton {
-    background: rgba(0, 0, 0, 0.8);
-    border-color: rgba(255, 255, 255, 0.5);
-}
-
-.dark .removeButton:hover {
-    background: var(--destructive);
-    border-color: var(--destructive);
-}
+/* Dark Mode handled automatically via globals.css semantic tokens */
 
 /* ============================================
    RESPONSIVE
@@ -638,7 +567,7 @@
     }
 
     .uploadIcon {
-        font-size: 1.5rem;
+        font-size: var(--text-2xl);
     }
 
     .cropperModal {
@@ -646,7 +575,7 @@
     }
 
     .hoverIcon {
-        font-size: 1.25rem;
+        font-size: var(--text-xl);
     }
 }
 
@@ -656,11 +585,11 @@
     }
 
     .initialsText {
-        font-size: 1.5rem;
+        font-size: var(--text-2xl);
     }
 
     .uploadIcon {
-        font-size: 1.25rem;
+        font-size: var(--text-xl);
     }
 
     .uploadText {

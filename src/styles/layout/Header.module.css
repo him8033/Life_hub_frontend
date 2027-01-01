@@ -31,6 +31,26 @@
     gap: var(--spacing-2);
 }
 
+.logoImage {
+    max-height: 36px;
+    width: auto;
+    max-width: 160px;
+    object-fit: contain;
+    display: block;
+}
+
+.logoImageDark {
+    display: none;
+}
+
+:global(.dark) .logoImageLightWithDark {
+    display: none;
+}
+
+:global(.dark) .logoImageDark {
+    display: block;
+}
+
 .logoText {
     font-size: var(--text-2xl);
     font-weight: 800;
@@ -38,6 +58,7 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    white-space: nowrap;
 }
 
 /* Desktop Navigation */
@@ -58,7 +79,7 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    gap: var(--spacing-8);
+    gap: var(--spacing-6);
 }
 
 .navLink {
@@ -69,6 +90,7 @@
     padding: var(--spacing-2) 0;
     position: relative;
     transition: color 0.2s;
+    white-space: nowrap;
 }
 
 .navLink:hover {
@@ -126,7 +148,7 @@
     height: 40px;
     border-radius: 50%;
     background: var(--brand-gradient);
-    color: white;
+    color: var(--primary-foreground);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -181,7 +203,7 @@
 .registerButton,
 .dashboardButton {
     background: var(--brand-gradient);
-    color: white;
+    color: var(--primary-foreground);
 }
 
 .registerButton:hover,
@@ -316,7 +338,7 @@
 .mobileRegisterButton,
 .mobileDashboardButton {
     background: var(--brand-gradient);
-    color: white;
+    color: var(--primary-foreground);
 }
 
 .mobileLogoutButton {

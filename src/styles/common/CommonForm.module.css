@@ -55,7 +55,7 @@
     gap: var(--spacing-2);
     padding: var(--spacing-2) var(--spacing-4);
     background: var(--primary);
-    color: white;
+    color: var(--primary-foreground);
     border-radius: var(--radius-md);
     font-size: var(--text-sm);
     font-weight: 500;
@@ -71,7 +71,7 @@
 }
 
 .addIcon {
-    font-size: 18px;
+    font-size: var(--text-lg);
 }
 
 /* Page Content */
@@ -114,7 +114,7 @@
     }
 
     .pageIcon {
-        font-size: 24px;
+        font-size: var(--text-2xl);
     }
 
     .pageDescription {
@@ -149,7 +149,7 @@
     }
 
     .pageIcon {
-        font-size: 20px;
+        font-size: var(--text-xl);
     }
 
     .pageDescription {

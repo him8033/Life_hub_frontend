@@ -1,0 +1,416 @@
+/* src/styles/common/SiteNotices.module.css
+   Strictly uses globals.css design tokens — zero hardcoded colors.
+*/
+
+.noticeStack {
+    position: relative;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.noticeBanner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    padding: var(--spacing-2) var(--spacing-5);
+    background: var(--notice-bg, var(--muted));
+    color: var(--notice-fg, var(--foreground));
+    border-bottom: 1px solid color-mix(in srgb, var(--notice-accent, var(--primary)) 28%, var(--border));
+    font-size: var(--text-sm);
+    line-height: 1.4;
+}
+
+.noticeBody {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+    flex: 1;
+    min-width: 0;
+}
+
+.noticeBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px var(--spacing-2);
+    border-radius: var(--radius-full);
+    background: var(--notice-accent, var(--primary));
+    color: var(--on-brand);
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.noticeTitle {
+    font-weight: 700;
+}
+
+.noticeMessage {
+    color: var(--notice-fg, var(--foreground));
+}
+
+.noticeSchedule {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px var(--spacing-2);
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--notice-accent, var(--primary)) 14%, var(--card));
+    color: var(--notice-fg, var(--foreground));
+    font-size: var(--text-xs);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.noticeCodeBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px var(--spacing-2);
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--notice-accent, var(--primary));
+    background: var(--card);
+    color: var(--foreground);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.noticeCodeBtn:hover {
+    background: var(--accent);
+}
+
+.noticeCta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px var(--spacing-3);
+    border-radius: var(--radius-md);
+    background: var(--notice-accent, var(--primary));
+    color: var(--on-brand);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity var(--transition-fast);
+}
+
+.noticeCta:hover {
+    opacity: 0.9;
+}
+
+.noticeCloseBtn {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--notice-fg, var(--foreground));
+    opacity: 0.75;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background var(--transition-fast), opacity var(--transition-fast);
+}
+
+.noticeCloseBtn:hover {
+    opacity: 1;
+    background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+/* Full-Page 503 Maintenance Screen (mirrors PageNotFound 404 split-card design) */
+.maintenanceScreen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-10) var(--spacing-5);
+    background: var(--notice-bg, var(--background));
+    color: var(--notice-fg, var(--foreground));
+    animation: maintenanceFadeIn 0.45s ease-out;
+}
+
+@keyframes maintenanceFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.maintenanceContentWrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 1200px;
+    width: 100%;
+    background: var(--card);
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-xl-value);
+    border: 1px solid var(--border);
+}
+
+@media (min-width: 1024px) {
+    .maintenanceContentWrapper {
+        grid-template-columns: 1fr 1fr;
+        min-height: 580px;
+    }
+}
+
+.maintenanceIllustrationSection {
+    background: linear-gradient(
+        135deg,
+        var(--muted) 0%,
+        color-mix(in srgb, var(--notice-accent, var(--warning)) 12%, var(--accent)) 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-16) var(--spacing-10);
+}
+
+.maintenanceIllustration {
+    max-width: 400px;
+    width: 100%;
+}
+
+.maintenanceIllustrationContent {
+    position: relative;
+    text-align: center;
+}
+
+.maintenanceCode {
+    font-size: 180px;
+    font-weight: 900;
+    color: color-mix(in srgb, var(--foreground) 6%, transparent);
+    line-height: 1;
+    user-select: none;
+}
+
+.maintenanceIconFloat {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 128px;
+    height: 128px;
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--notice-accent, var(--warning)) 16%, var(--card));
+    border: 1px solid color-mix(in srgb, var(--notice-accent, var(--warning)) 35%, var(--border));
+    color: var(--notice-accent, var(--warning));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-lg-value);
+    animation: maintenanceFloat 3s ease-in-out infinite;
+}
+
+@keyframes maintenanceFloat {
+    0%, 100% {
+        transform: translate(-50%, -50%) translateY(0);
+    }
+    50% {
+        transform: translate(-50%, -50%) translateY(-16px);
+    }
+}
+
+.maintenanceContentSection {
+    padding: var(--spacing-16) var(--spacing-10);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--card);
+}
+
+.maintenanceStatusBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: var(--spacing-2) var(--spacing-5);
+    background: color-mix(in srgb, var(--notice-accent, var(--warning)) 12%, transparent);
+    color: var(--notice-accent, var(--warning));
+    font-size: var(--text-xs);
+    font-weight: 700;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--spacing-5);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    width: fit-content;
+}
+
+.maintenanceBrand {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--muted-foreground);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: var(--spacing-2);
+}
+
+.maintenanceTitle {
+    margin: 0 0 var(--spacing-4) 0;
+    font-size: var(--text-5xl);
+    font-weight: 800;
+    color: var(--foreground);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+.maintenanceMessage {
+    margin: 0 0 var(--spacing-6) 0;
+    font-size: var(--text-base);
+    color: var(--muted-foreground);
+    line-height: 1.7;
+    word-break: break-word;
+}
+
+.maintenanceWindowBox {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: var(--radius-full);
+    border: 1px solid color-mix(in srgb, var(--notice-accent, var(--warning)) 35%, var(--border));
+    background: color-mix(in srgb, var(--notice-accent, var(--warning)) 10%, var(--card));
+    color: var(--foreground);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    width: fit-content;
+    margin-bottom: var(--spacing-6);
+}
+
+.maintenanceActions {
+    display: flex;
+    gap: var(--spacing-3);
+    margin-bottom: var(--spacing-8);
+    flex-wrap: wrap;
+}
+
+.maintenanceHelpSection {
+    padding-top: var(--spacing-6);
+    border-top: 1px solid var(--border);
+}
+
+.maintenanceHelpText {
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
+    margin: 0 0 var(--spacing-3) 0;
+    font-weight: 500;
+}
+
+.maintenanceSuggestions {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.maintenanceSuggestions li {
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
+    margin-bottom: var(--spacing-2);
+    padding-left: var(--spacing-2);
+}
+
+.maintenanceLink {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.maintenanceLink:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+    .maintenanceContentWrapper {
+        max-width: 640px;
+    }
+
+    .maintenanceIllustrationSection {
+        padding: var(--spacing-10) var(--spacing-5);
+    }
+
+    .maintenanceContentSection {
+        padding: var(--spacing-10) var(--spacing-6);
+    }
+
+    .maintenanceCode {
+        font-size: 140px;
+    }
+
+    .maintenanceIconFloat {
+        width: 104px;
+        height: 104px;
+    }
+
+    .maintenanceTitle {
+        font-size: var(--text-3xl);
+    }
+}
+
+@media (max-width: 640px) {
+    .noticeBanner {
+        padding: var(--spacing-2) var(--spacing-3);
+        align-items: flex-start;
+    }
+
+    .noticeBody {
+        justify-content: flex-start;
+    }
+
+    .maintenanceScreen {
+        padding: var(--spacing-4) var(--spacing-3);
+    }
+
+    .maintenanceContentWrapper {
+        border-radius: var(--radius-xl);
+    }
+
+    .maintenanceIllustrationSection {
+        padding: var(--spacing-8) var(--spacing-4);
+        min-height: 180px;
+    }
+
+    .maintenanceContentSection {
+        padding: var(--spacing-6) var(--spacing-4);
+    }
+
+    .maintenanceCode {
+        font-size: 100px;
+    }
+
+    .maintenanceIconFloat {
+        width: 80px;
+        height: 80px;
+    }
+
+    .maintenanceTitle {
+        font-size: var(--text-2xl);
+        margin-bottom: var(--spacing-3);
+    }
+
+    .maintenanceMessage {
+        font-size: var(--text-sm);
+    }
+
+    .maintenanceActions {
+        flex-direction: column;
+    }
+
+    .maintenanceActions button {
+        width: 100%;
+    }
+}

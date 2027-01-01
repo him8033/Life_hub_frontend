@@ -21,11 +21,6 @@
 }
 
 /* Dark Mode */
-.dark .formContainer {
-    background: var(--gray-900);
-    border-color: var(--gray-800);
-}
-
 /* Responsive */
 @media (max-width: 768px) {
     .formContainer {

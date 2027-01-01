@@ -574,7 +574,7 @@
 
 .tooltipTitle {
     font-weight: 700;
-    margin-bottom: 4px;
+    margin-bottom: var(--spacing-1);
     color: var(--foreground);
 }
 

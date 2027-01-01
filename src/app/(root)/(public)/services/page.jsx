@@ -23,15 +23,15 @@ import {
 
 import PageLayout from '@/components/layout/PageLayout';
 import Button from '@/components/common/buttons/Button';
-import { useGetPublicHomeSummaryQuery } from '@/services/api/publicApi';
+import { usePublicHomeSummary } from '@/context/SiteSettingsContext';
 import { DEFAULT_PUBLIC_SUMMARY } from '@/components/landing/LandingData';
 import { ROUTES } from '@/routes/routes.constants';
 import styles from '@/styles/pages/Services.module.css';
 
 export default function ServicesPage() {
     const router = useRouter();
-    const { data: summaryResponse } = useGetPublicHomeSummaryQuery();
-    const stats = summaryResponse?.data?.stats || DEFAULT_PUBLIC_SUMMARY.stats;
+    const summary = usePublicHomeSummary();
+    const stats = summary?.stats || DEFAULT_PUBLIC_SUMMARY.stats;
 
     const services = [
         {

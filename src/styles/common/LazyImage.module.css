@@ -61,14 +61,7 @@
     max-width: 100%;
 }
 
-/* Dark Mode */
-.dark .imagePlaceholder {
-    background: linear-gradient(135deg, var(--gray-800) 0%, var(--gray-700) 100%);
-}
-
-.dark .placeholderIcon {
-    color: var(--gray-500);
-}
+/* Dark Mode handled automatically via globals.css semantic tokens */
 
 /* Optional: Aspect Ratio Variants */
 .aspectRatio-1-1 {
@@ -101,5 +94,5 @@
 }
 
 .roundedFull {
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
 }

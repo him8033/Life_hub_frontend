@@ -55,7 +55,7 @@
 }
 
 .actionBtn {
-    padding: 4px 8px !important;
+    padding: var(--spacing-1) var(--spacing-2) !important;
     min-width: 28px !important;
     height: 28px !important;
 }

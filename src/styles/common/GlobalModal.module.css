@@ -1,12 +1,12 @@
 .backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
+    background: var(--overlay-bg);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 1000;
-    padding: 1.5rem;
+    padding: var(--spacing-6);
     backdrop-filter: blur(3px);
     animation: fadeIn 0.15s ease;
 }
@@ -23,14 +23,14 @@
 
 .modal {
     background: var(--card);
-    border-radius: 14px;
+    border-radius: var(--radius-xl);
     width: 100%;
     max-height: 90vh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.35),
+        var(--shadow-2xl-value),
         0 0 0 1px var(--border);
     animation: slideUp 0.2s ease;
 }
@@ -67,7 +67,7 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 1rem;
-    padding: 1.5rem 1.75rem 1.25rem;
+    padding: var(--spacing-6) 1.75rem var(--spacing-5);
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
     background: var(--card);
@@ -82,7 +82,7 @@
 }
 
 .icon {
-    font-size: 1.5rem;
+    font-size: var(--text-2xl);
     flex-shrink: 0;
     margin-top: 2px;
     display: flex;
@@ -90,7 +90,7 @@
     justify-content: center;
     width: 40px;
     height: 40px;
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     background: var(--accent);
 }
 
@@ -100,7 +100,7 @@
 }
 
 .title {
-    font-size: 1.125rem;
+    font-size: var(--text-lg);
     font-weight: 700;
     color: var(--text-primary);
     margin: 0 0 0.35rem 0;
@@ -117,7 +117,7 @@
 
 .subtitleLabel {
     display: block;
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     color: var(--text-tertiary);
     text-transform: uppercase;
     letter-spacing: 0.03em;
@@ -129,9 +129,9 @@
     border: none;
     cursor: pointer;
     padding: 0.4rem;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     color: var(--text-secondary);
-    font-size: 1.25rem;
+    font-size: var(--text-xl);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -155,7 +155,7 @@
 }
 
 .body {
-    padding: 1.5rem 1.75rem;
+    padding: var(--spacing-6) 1.75rem;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -194,7 +194,7 @@
 
 .body::-webkit-scrollbar-thumb {
     background: var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
 }
 
 .body::-webkit-scrollbar-thumb:hover {
