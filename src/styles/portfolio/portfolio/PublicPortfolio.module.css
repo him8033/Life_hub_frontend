@@ -17,11 +17,8 @@
 /* Print styles for public portfolio */
 @media print {
     .publicPage {
-        background: white !important;
+        background: var(--on-media) !important;
     }
 }
 
 /* Dark mode support */
-.dark .publicPage {
-    background: var(--gray-950);
-}

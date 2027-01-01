@@ -44,7 +44,7 @@
 .subtitle {
     font-size: var(--text-sm);
     color: var(--muted-foreground);
-    margin: 4px 0 0;
+    margin: var(--spacing-1) 0 0;
 }
 
 /* Card */
@@ -118,9 +118,9 @@
 }
 
 .sectionKey {
-    font-size: 11px;
+    font-size: var(--text-2xs);
     color: var(--muted-foreground);
-    font-family: monospace;
+    font-family: var(--font-mono);
 }
 
 /* Toggle Buttons */
@@ -220,19 +220,6 @@
 }
 
 /* Dark Mode */
-.dark .card {
-    background: var(--gray-900);
-    border-color: var(--gray-800);
-}
-
-.dark .cardHeader {
-    background: var(--gray-800);
-}
-
-.dark .item:hover {
-    background: var(--gray-800);
-}
-
 /* Responsive */
 @media (max-width: 768px) {
     .pageContainer {

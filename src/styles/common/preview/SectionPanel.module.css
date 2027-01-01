@@ -192,30 +192,14 @@
 
 .sectionContent::-webkit-scrollbar-thumb {
     background: var(--border);
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
 }
 
 .sectionContent::-webkit-scrollbar-thumb:hover {
     background: var(--muted-foreground);
 }
 
-/* ============================================
-   DARK MODE
-   ============================================ */
-
-.dark .desktopNav,
-.dark .mobileNav {
-    background: var(--gray-900);
-}
-
-.dark .mobileDropdown {
-    background: var(--gray-900);
-    border-color: var(--gray-700);
-}
-
-.dark .mobileItem:hover {
-    background: var(--gray-800);
-}
+/* Dark Mode handled automatically via globals.css semantic tokens */
 
 /* ============================================
    RESPONSIVE

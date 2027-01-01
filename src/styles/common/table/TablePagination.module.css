@@ -132,7 +132,7 @@
 .pageNumber.activePage {
     background: var(--primary);
     border-color: var(--primary);
-    color: white;
+    color: var(--primary-foreground);
 }
 
 .pageDots {

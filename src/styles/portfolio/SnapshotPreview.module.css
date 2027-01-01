@@ -68,7 +68,7 @@
 .previewRole {
     font-size: var(--text-sm);
     color: var(--primary);
-    margin: 4px 0 0 0;
+    margin: var(--spacing-1) 0 0 0;
 }
 
 /* Contact */

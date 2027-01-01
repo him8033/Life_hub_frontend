@@ -90,7 +90,7 @@
 .previewUrl {
     font-size: var(--text-sm);
     color: var(--muted-foreground);
-    font-family: monospace;
+    font-family: var(--font-mono);
     word-break: break-all;
 }
 

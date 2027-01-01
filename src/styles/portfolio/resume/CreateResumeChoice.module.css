@@ -3,7 +3,7 @@
 .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--overlay-bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -99,7 +99,7 @@
     align-items: center;
     justify-content: center;
     background: var(--brand-gradient);
-    color: white;
+    color: var(--primary-foreground);
     border-radius: var(--radius-lg);
     font-size: var(--text-2xl);
     flex-shrink: 0;
@@ -113,7 +113,7 @@
     font-size: var(--text-base);
     font-weight: 600;
     color: var(--foreground);
-    margin: 0 0 4px;
+    margin: 0 0 var(--spacing-1);
 }
 
 .optionDesc {
@@ -155,20 +155,6 @@
 }
 
 /* Dark Mode */
-.dark .modal {
-    background: var(--gray-900);
-    border-color: var(--gray-800);
-}
-
-.dark .optionCard {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-}
-
-.dark .optionCard:hover {
-    background: color-mix(in srgb, var(--primary) 8%, var(--gray-800));
-}
-
 /* Responsive */
 @media (max-width: 480px) {
     .modal {

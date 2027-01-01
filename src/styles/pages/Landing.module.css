@@ -40,7 +40,7 @@
 .glowOrbTwo,
 .glowOrbThree {
     position: absolute;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     filter: blur(90px);
     opacity: 0.22;
     animation: driftFloat 18s ease-in-out infinite alternate;
@@ -135,8 +135,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.25rem 0.7rem;
-    border-radius: 9999px;
+    padding: var(--spacing-1) 0.7rem;
+    border-radius: var(--radius-full);
     background: var(--foreground);
     color: var(--background);
     font-size: var(--text-xs);
@@ -149,8 +149,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
+    padding: var(--spacing-1) var(--spacing-3);
+    border-radius: var(--radius-full);
     background: color-mix(in srgb, var(--warning) 18%, transparent);
     color: var(--foreground);
     border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent);
@@ -234,7 +234,7 @@
     align-items: center;
     gap: var(--spacing-unit-2);
     padding: 0.35rem 0.85rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: color-mix(in srgb, var(--primary) 12%, var(--card));
     border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
     font-size: var(--text-xs);
@@ -247,7 +247,7 @@
 .pulseDot {
     width: 8px;
     height: 8px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: var(--success);
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 25%, transparent);
     animation: pulseLive 2s infinite;
@@ -327,7 +327,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing-unit-3);
-    padding: 0.75rem 1rem;
+    padding: var(--spacing-3) var(--spacing-4);
     background: var(--muted);
     border-bottom: 1px solid var(--border);
 }
@@ -343,7 +343,7 @@
 .dotGreen {
     width: 10px;
     height: 10px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
 }
 
 .dotRed {
@@ -364,14 +364,14 @@
     color: var(--muted-foreground);
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     padding: 0.2rem 0.85rem;
 }
 
 .browserTabGroup {
     display: flex;
     gap: 0.35rem;
-    padding: 0.75rem 1rem 0;
+    padding: var(--spacing-3) var(--spacing-4) 0;
     background: color-mix(in srgb, var(--muted) 45%, var(--card));
     border-bottom: 1px solid var(--border);
     overflow-x: auto;
@@ -383,7 +383,7 @@
     color: var(--muted-foreground);
     font-size: var(--text-xs);
     font-weight: 700;
-    padding: 0.5rem 0.85rem;
+    padding: var(--spacing-2) 0.85rem;
     border-radius: var(--radius-md) var(--radius-md) 0 0;
     cursor: pointer;
     display: inline-flex;
@@ -423,7 +423,7 @@
     display: inline-flex;
     align-items: center;
     padding: 0.2rem 0.6rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: color-mix(in srgb, var(--primary) 14%, transparent);
     color: var(--primary);
     font-size: var(--text-xs);
@@ -580,7 +580,7 @@
 .aboutAvatarRing {
     width: 76px;
     height: 76px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: color-mix(in srgb, var(--primary-foreground) 20%, transparent);
     border: 2px solid color-mix(in srgb, var(--primary-foreground) 50%, transparent);
     display: flex;
@@ -633,7 +633,7 @@
     background: var(--muted);
     color: var(--foreground);
     padding: 0.45rem 0.9rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     font-size: var(--text-xs);
     font-weight: 700;
     cursor: pointer;
@@ -746,7 +746,7 @@
 .checkCircle {
     width: 1.75rem;
     height: 1.75rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: var(--success);
     color: var(--primary-foreground);
     display: inline-flex;
@@ -855,7 +855,7 @@
 .stepNumberBadge {
     width: 46px;
     height: 46px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: var(--card);
     border: 2px solid var(--primary);
     color: var(--primary);
@@ -909,7 +909,7 @@
     align-items: center;
     gap: 0.45rem;
     padding: 0.4rem 0.9rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: var(--card);
     border: 1px solid var(--border);
     color: var(--foreground);
@@ -926,7 +926,7 @@
 
 .categoryCount {
     padding: 0.1rem 0.45rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: var(--muted);
     color: var(--muted-foreground);
 }
@@ -990,8 +990,8 @@
     position: absolute;
     bottom: 10px;
     left: 10px;
-    padding: 0.25rem 0.65rem;
-    border-radius: 9999px;
+    padding: var(--spacing-1) 0.65rem;
+    border-radius: var(--radius-full);
     background: var(--card);
     border: 1px solid color-mix(in srgb, var(--success) 45%, var(--border));
     color: var(--success);
@@ -1060,7 +1060,7 @@
 .teamAvatar {
     width: 64px;
     height: 64px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: color-mix(in srgb, var(--primary) 15%, var(--muted));
     border: 2px solid color-mix(in srgb, var(--primary) 35%, transparent);
     color: var(--primary);
@@ -1123,7 +1123,7 @@
     color: var(--foreground);
     background: var(--muted);
     padding: 0.2rem 0.6rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
 }
 
 .quoteText {
@@ -1145,7 +1145,7 @@
 .authorBadge {
     width: 36px;
     height: 36px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: var(--brand-gradient);
     color: var(--primary-foreground);
     display: flex;
@@ -1211,7 +1211,7 @@
     font-weight: 800;
     letter-spacing: 0.06em;
     padding: 0.2rem 0.85rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     text-transform: uppercase;
 }
 
@@ -1299,7 +1299,7 @@
 .faqToggleIcon {
     width: 28px;
     height: 28px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: var(--muted);
     color: var(--foreground);
     display: inline-flex;
@@ -1414,7 +1414,7 @@
 .mapPinPulse {
     width: 44px;
     height: 44px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: color-mix(in srgb, var(--destructive) 16%, transparent);
     color: var(--destructive);
     display: inline-flex;
@@ -1445,7 +1445,7 @@
     align-items: center;
     gap: 4px;
     padding: 6px 10px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: color-mix(in srgb, var(--card) 86%, transparent);
     backdrop-filter: blur(14px);
     border: 1px solid var(--border);
@@ -1456,11 +1456,11 @@
     min-width: 26px;
     height: 26px;
     padding: 0 6px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     border: 1px solid transparent;
     background: transparent;
     color: var(--muted-foreground);
-    font-size: 11px;
+    font-size: var(--text-2xs);
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;

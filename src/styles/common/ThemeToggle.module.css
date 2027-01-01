@@ -21,8 +21,8 @@
   inset: -4px;
   border-radius: 3em;
   background: linear-gradient(135deg,
-      rgba(102, 126, 234, 0.3),
-      rgba(118, 75, 162, 0.3));
+      color-mix(in srgb, var(--primary) 30%, transparent),
+      color-mix(in srgb, var(--secondary-500) 30%, transparent));
   opacity: 0.6;
   z-index: -1;
   transition: all 0.3s ease;
@@ -32,15 +32,15 @@
   opacity: 1;
   inset: -6px;
   background: linear-gradient(135deg,
-      rgba(102, 126, 234, 0.5),
-      rgba(118, 75, 162, 0.5));
+      color-mix(in srgb, var(--primary) 50%, transparent),
+      color-mix(in srgb, var(--secondary-500) 50%, transparent));
   filter: blur(4px);
 }
 
 .toggle[aria-pressed='true'] .outerGlow {
   background: linear-gradient(135deg,
-      rgba(255, 193, 7, 0.4),
-      rgba(255, 87, 34, 0.4));
+      color-mix(in srgb, var(--warning) 40%, transparent),
+      color-mix(in srgb, var(--error) 35%, transparent));
 }
 
 .toggle :is(.socket, .face) {
@@ -50,7 +50,7 @@
 
 /* Socket Styles - Enhanced Contrast */
 .socket {
-  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.3), -0.05em 0.1em 0.2em -0.2em white;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 30%, transparent), -0.05em 0.1em 0.2em -0.2em white;
   background: light-dark(hsl(0 0% 95%), hsl(0 0% 15%));
   position: relative;
   inset: 0;
@@ -60,7 +60,7 @@
 }
 
 .toggle:hover .socket {
-  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.6), -0.05em 0.1em 0.2em -0.2em white;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 60%, transparent), -0.05em 0.1em 0.2em -0.2em white;
 }
 
 .socketShadow {
@@ -115,7 +115,7 @@
   inset: 0;
   border-radius: inherit;
   box-shadow: -0.05em 0.1em 0.2em -0.2em white inset,
-    0 0 0 1px rgba(102, 126, 234, 0.2);
+    0 0 0 1px color-mix(in srgb, var(--primary) 20%, transparent);
   background: conic-gradient(from 45deg, #0000, hsl(0 0% 100% / 0.1)),
     light-dark(var(--button-light), var(--button-dark));
   transition-property: background-color, box-shadow;
@@ -125,7 +125,7 @@
 
 .toggle:hover .facePlate {
   box-shadow: -0.05em 0.1em 0.2em -0.2em white inset,
-    0 0 0 2px rgba(102, 126, 234, 0.4);
+    0 0 0 2px color-mix(in srgb, var(--primary) 40%, transparent);
 }
 
 .faceGlowdrop {
@@ -318,7 +318,7 @@
 }
 
 .toggle[aria-pressed='true'] .socket {
-  box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.4), -0.025em 0.08em 0.2em -0.1em white;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--warning) 40%, transparent), -0.025em 0.08em 0.2em -0.1em white;
 }
 
 .toggle[aria-pressed='true'] .glow {
@@ -366,7 +366,7 @@
 }
 
 .toggle:active .socket {
-  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.6), -0.045em 0.1em 0.2em -0.15em white;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 60%, transparent), -0.045em 0.1em 0.2em -0.15em white;
 }
 
 .toggle:active .face {
@@ -376,7 +376,7 @@
 /* Focus Styles */
 .toggle:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.5);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 50%, transparent);
 }
 
 /* Responsive Sizes */

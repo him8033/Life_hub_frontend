@@ -69,8 +69,8 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 0.25rem 0.7rem;
-    border-radius: 9999px;
+    padding: var(--spacing-1) 0.7rem;
+    border-radius: var(--radius-full);
     background: color-mix(in srgb, var(--primary) 12%, var(--card));
     border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
     color: var(--primary);
@@ -227,7 +227,7 @@
     }
 
     .metaStatLabel {
-        font-size: 11px;
+        font-size: var(--text-2xs);
     }
 
     .contentWrapper {

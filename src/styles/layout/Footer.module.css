@@ -1,16 +1,12 @@
-/* Footer.module.css */
+/* Footer.module.css - Strictly uses globals.css tokens */
 
 .footer {
     margin-top: auto;
     position: relative;
     transition: all 0.3s ease;
-}
-
-/* Light mode styles - Glassy/Light Grayish effect */
-.footer {
-    background: rgba(255, 255, 255, 0.8);
+    background: var(--surface-glass);
     backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(203, 213, 225, 0.5);
+    border-top: 1px solid var(--border);
 }
 
 .footer::before {
@@ -31,11 +27,11 @@
 }
 
 .footerDescription {
-    color: #475569;
+    color: var(--muted-foreground);
 }
 
 .footerSubtitle {
-    color: #1e293b;
+    color: var(--foreground);
 }
 
 .footerSubtitle::after {
@@ -43,115 +39,52 @@
 }
 
 .footerLink {
-    color: #475569;
+    color: var(--muted-foreground);
 }
 
 .footerLink:hover {
-    color: var(--primary-600);
+    color: var(--primary);
     transform: translateX(4px);
 }
 
 .contactItem {
-    color: #475569;
+    color: var(--muted-foreground);
 }
 
 .contactItem:hover {
-    color: #1e293b;
+    color: var(--foreground);
 }
 
 .contactIcon {
-    color: var(--primary-500);
+    color: var(--primary);
 }
 
 .socialLink {
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(203, 213, 225, 0.5);
-    color: #475569;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted-foreground);
 }
 
 .socialLink:hover {
-    background: var(--primary-500);
-    border-color: var(--primary-500);
-    color: white;
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
 }
 
 .copyright {
-    color: #64748b;
+    color: var(--muted-foreground);
 }
 
 .legalLink {
-    color: #64748b;
+    color: var(--muted-foreground);
 }
 
 .legalLink:hover {
-    color: var(--primary-600);
+    color: var(--primary);
 }
 
 .footerBottom {
-    border-top-color: rgba(203, 213, 225, 0.5);
-}
-
-/* Dark mode styles - Keep as is (perfect) */
-:global(.dark) .footer {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    backdrop-filter: none;
-    border-top-color: #334155;
-}
-
-:global(.dark) .footerDescription {
-    color: #94a3b8;
-}
-
-:global(.dark) .footerSubtitle {
-    color: #f1f5f9;
-}
-
-:global(.dark) .footerLink {
-    color: #94a3b8;
-}
-
-:global(.dark) .footerLink:hover {
-    color: var(--primary-400);
-}
-
-:global(.dark) .contactItem {
-    color: #94a3b8;
-}
-
-:global(.dark) .contactItem:hover {
-    color: #f1f5f9;
-}
-
-:global(.dark) .contactIcon {
-    color: var(--primary-400);
-}
-
-:global(.dark) .socialLink {
-    background: #334155;
-    border-color: #475569;
-    color: #cbd5e1;
-}
-
-:global(.dark) .socialLink:hover {
-    background: var(--primary-600);
-    border-color: var(--primary-600);
-    color: white;
-}
-
-:global(.dark) .copyright {
-    color: #64748b;
-}
-
-:global(.dark) .legalLink {
-    color: #64748b;
-}
-
-:global(.dark) .legalLink:hover {
-    color: var(--primary-400);
-}
-
-:global(.dark) .footerBottom {
-    border-top-color: #334155;
+    border-top-color: var(--border);
 }
 
 /* Container */

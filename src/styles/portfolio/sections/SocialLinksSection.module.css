@@ -43,7 +43,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1rem 1.25rem;
+    padding: var(--spacing-4) var(--spacing-5);
     border-bottom: 1px solid var(--border);
     gap: 0.75rem;
 }
@@ -63,7 +63,7 @@
     width: 40px;
     height: 40px;
     border-radius: var(--radius-md);
-    color: #ffffff;
+    color: var(--on-media);
     flex-shrink: 0;
 }
 
@@ -85,7 +85,7 @@
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    padding: 1px 8px;
+    padding: 1px var(--spacing-2);
     background: color-mix(in srgb, var(--warning) 15%, transparent);
     color: var(--warning);
     border-radius: var(--radius-full);
@@ -134,13 +134,14 @@
 
 .actionBtn:hover {
     background: var(--primary);
-    color: #ffffff;
+    color: var(--primary-foreground);
     border-color: var(--primary);
     transform: scale(1.05);
 }
 
 .actionBtn.deleteBtn:hover {
     background: var(--destructive);
+    color: var(--destructive-foreground);
     border-color: var(--destructive);
 }
 
@@ -152,7 +153,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.75rem 1.25rem;
+    padding: var(--spacing-3) var(--spacing-5);
     background: var(--muted);
     gap: 0.75rem;
 }
@@ -179,7 +180,7 @@
 
 .orderBtn:hover:not(:disabled) {
     background: var(--primary);
-    color: #ffffff;
+    color: var(--primary-foreground);
     border-color: var(--primary);
 }
 
@@ -200,7 +201,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.3rem 0.75rem;
+    padding: 0.3rem var(--spacing-3);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: var(--card);
@@ -214,7 +215,7 @@
 
 .primaryBtn:hover:not(:disabled) {
     background: var(--warning);
-    color: #ffffff;
+    color: var(--warning-foreground);
     border-color: var(--warning);
 }
 
@@ -231,7 +232,7 @@
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    padding: 0.25rem 0;
+    padding: var(--spacing-1) 0;
 }
 
 .modalHint {
@@ -250,7 +251,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 4rem 2rem;
+    padding: var(--spacing-16) var(--spacing-8);
     text-align: center;
     border: 2px dashed var(--border);
     border-radius: var(--radius-xl);
@@ -266,7 +267,7 @@
     border-radius: 50%;
     background: var(--card);
     color: var(--muted-foreground);
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--spacing-6);
     border: 2px solid var(--border);
 }
 
@@ -279,24 +280,24 @@
     font-size: var(--text-xl);
     font-weight: 600;
     color: var(--foreground);
-    margin: 0 0 0.5rem 0;
+    margin: 0 0 var(--spacing-2) 0;
 }
 
 .emptyDescription {
     font-size: var(--text-base);
     color: var(--muted-foreground);
-    margin: 0 0 1.5rem 0;
+    margin: 0 0 var(--spacing-6) 0;
     max-width: 400px;
 }
 
 .emptyButton {
-    padding: 0.6rem 1.5rem;
+    padding: 0.6rem var(--spacing-6);
 }
 
 .customBadge {
     display: inline-flex;
     align-items: center;
-    padding: 1px 8px;
+    padding: 1px var(--spacing-2);
     background: color-mix(in srgb, var(--primary) 15%, transparent);
     color: var(--primary);
     border-radius: var(--radius-full);
@@ -309,7 +310,7 @@
     font-size: var(--text-sm);
     color: var(--warning);
     background: color-mix(in srgb, var(--warning) 10%, transparent);
-    padding: 0.75rem 1rem;
+    padding: var(--spacing-3) var(--spacing-4);
     border-radius: var(--radius-md);
     border: 1px solid color-mix(in srgb, var(--warning) 20%, transparent);
     margin: -0.5rem 0 0 0;
@@ -340,7 +341,7 @@
     .cardHeader {
         flex-wrap: wrap;
         gap: 0.5rem;
-        padding: 0.75rem 1rem;
+        padding: var(--spacing-3) var(--spacing-4);
     }
 
     .platformInfo {
@@ -350,14 +351,14 @@
     .cardActions {
         width: 100%;
         justify-content: flex-end;
-        padding-top: 0.5rem;
+        padding-top: var(--spacing-2);
         border-top: 1px solid var(--border);
     }
 
     .cardBody {
         flex-wrap: wrap;
         gap: 0.5rem;
-        padding: 0.6rem 1rem;
+        padding: 0.6rem var(--spacing-4);
     }
 
     .orderControls {
@@ -374,7 +375,7 @@
     }
 
     .emptyState {
-        padding: 3rem 1.5rem;
+        padding: var(--spacing-12) var(--spacing-6);
     }
 
     .emptyIcon {
@@ -401,7 +402,7 @@
 
     .noPlatformsMessage {
         font-size: var(--text-xs);
-        padding: 0.6rem 0.75rem;
+        padding: 0.6rem var(--spacing-3);
     }
 }
 
@@ -415,11 +416,11 @@
     }
 
     .cardHeader {
-        padding: 0.6rem 0.75rem;
+        padding: 0.6rem var(--spacing-3);
     }
 
     .cardBody {
-        padding: 0.5rem 0.75rem;
+        padding: var(--spacing-2) var(--spacing-3);
     }
 
     .platformIcon {
@@ -472,7 +473,7 @@
     }
 
     .emptyState {
-        padding: 2.5rem 1rem;
+        padding: var(--spacing-10) var(--spacing-4);
     }
 
     .emptyIcon {

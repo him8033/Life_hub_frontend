@@ -3,7 +3,7 @@
 import Button from "@/components/common/buttons/Button";
 import tableStyles from "@/styles/common/TableStyles.module.css";
 import { formatDateTime } from "@/utils/date.utils";
-import { FiEdit, FiLock, FiSliders, FiTrash2 } from "react-icons/fi";
+import { FiEdit, FiGlobe, FiLock, FiSliders, FiTrash2 } from "react-icons/fi";
 
 export default function SystemSettingItemsTable({ items = [], onEdit, onDelete }) {
     if (!items || items.length === 0) {
@@ -38,6 +38,12 @@ export default function SystemSettingItemsTable({ items = [], onEdit, onDelete }
                                 <div className={tableStyles.nameContainer}>
                                     <span className={tableStyles.mainName}>{item.label}</span>
                                     <span className={tableStyles.slugText}>{item.key}</span>
+                                    {item.is_public && !item.is_secret && (
+                                        <span className={tableStyles.versionBadge}>
+                                            <FiGlobe style={{ display: "inline", marginRight: 4 }} />
+                                            Public Bootstrap
+                                        </span>
+                                    )}
                                     {item.description && (
                                         <span className={tableStyles.subName} title={item.description}>
                                             {item.description}

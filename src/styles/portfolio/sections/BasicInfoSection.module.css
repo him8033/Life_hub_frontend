@@ -49,7 +49,7 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius-xl);
-    padding: 1.5rem;
+    padding: var(--spacing-6);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -92,15 +92,15 @@
 =========================== */
 
 .summarySection {
-    margin-top: 2rem;
+    margin-top: var(--spacing-8);
     border-top: 1px solid var(--border);
-    padding-top: 2rem;
+    padding-top: var(--spacing-8);
 }
 
 .summaryHint {
     font-size: var(--text-xs);
     color: var(--muted-foreground);
-    margin-top: 0.25rem;
+    margin-top: var(--spacing-1);
     margin-bottom: 0;
     font-style: italic;
 }
@@ -113,9 +113,9 @@
     position: fixed;
     bottom: 6rem;
     right: 2rem;
-    padding: 0.5rem 1rem;
+    padding: var(--spacing-2) var(--spacing-4);
     background: var(--primary);
-    color: #ffffff;
+    color: var(--primary-foreground);
     border-radius: var(--radius-full);
     font-size: var(--text-sm);
     font-weight: 500;
@@ -128,9 +128,9 @@
     position: fixed;
     bottom: 6rem;
     right: 2rem;
-    padding: 0.5rem 1rem;
+    padding: var(--spacing-2) var(--spacing-4);
     background: var(--warning);
-    color: #ffffff;
+    color: var(--warning-foreground);
     border-radius: var(--radius-full);
     font-size: var(--text-sm);
     font-weight: 500;
@@ -150,7 +150,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #ffffff;
+    background: var(--primary-foreground);
     animation: pulse 1.5s infinite;
 }
 
@@ -165,7 +165,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #ffffff;
+    background: var(--warning-foreground);
 }
 
 @keyframes fadeInUp {
@@ -228,19 +228,19 @@
     }
 
     .photoSection {
-        padding: 1.25rem;
+        padding: var(--spacing-5);
     }
 
     .summarySection {
-        margin-top: 1.5rem;
-        padding-top: 1.5rem;
+        margin-top: var(--spacing-6);
+        padding-top: var(--spacing-6);
     }
 
     .autoSaveIndicator,
     .unsavedIndicator {
         bottom: 5rem;
         right: 1rem;
-        padding: 0.4rem 0.75rem;
+        padding: 0.4rem var(--spacing-3);
         font-size: var(--text-xs);
     }
 }
@@ -255,7 +255,7 @@
     }
 
     .photoSection {
-        padding: 1rem;
+        padding: var(--spacing-4);
         border-radius: var(--radius-lg);
     }
 

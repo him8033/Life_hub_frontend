@@ -18,7 +18,7 @@ import PincodeSearchForm from '@/components/pages/pincode/PincodeSearchForm';
 import PincodeDirectSearchForm from '@/components/pages/pincode/PincodeDirectSearchForm';
 import PincodeResults from '@/components/pages/pincode/PincodeResults';
 import ReverseSearchResults from '@/components/pages/pincode/ReverseSearchResults';
-import { useGetPublicHomeSummaryQuery } from '@/services/api/publicApi';
+import { usePublicHomeSummary } from '@/context/SiteSettingsContext';
 import { DEFAULT_PUBLIC_SUMMARY } from '@/components/landing/LandingData';
 import { ROUTES } from '@/routes/routes.constants';
 import styles from '@/styles/pages/PincodeFinder.module.css';
@@ -45,8 +45,8 @@ export default function PincodeFinder() {
     const [villageId, setVillageId] = useState(null);
     const [directPincode, setDirectPincode] = useState(null);
 
-    const { data: summaryResponse } = useGetPublicHomeSummaryQuery();
-    const stats = summaryResponse?.data?.stats || DEFAULT_PUBLIC_SUMMARY.stats;
+    const summary = usePublicHomeSummary();
+    const stats = summary?.stats || DEFAULT_PUBLIC_SUMMARY.stats;
 
     const handlePincodeSearch = (formData) => {
         setVillageId(formData.village);

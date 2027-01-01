@@ -149,7 +149,7 @@
     background: var(--brand-gradient);
     border-radius: 50%;
     box-shadow: var(--shadow-lg), 0 8px 24px color-mix(in srgb, var(--primary) 30%, transparent);
-    color: white;
+    color: var(--on-brand);
     position: relative;
     z-index: 1;
     transition: transform 0.3s ease;
@@ -239,33 +239,6 @@
 /* Multiple address info cards */
 .addressInfo+.addressInfo {
     margin-top: 0;
-}
-
-/* Dark Mode */
-.dark .mapPlaceholder {
-    background: linear-gradient(145deg, var(--gray-800) 0%, var(--gray-900) 100%);
-    border-color: var(--gray-700);
-}
-
-.dark .placeholderIcon {
-    background: var(--brand-gradient);
-    box-shadow: var(--shadow-lg), 0 8px 24px rgba(0, 0, 0, 0.4);
-}
-
-.dark .addressInfo {
-    background: var(--gray-850);
-    border-color: var(--gray-700);
-}
-
-.dark .mapLoading {
-    background: linear-gradient(135deg, var(--gray-800) 0%, var(--gray-900) 100%);
-    border-color: var(--gray-700);
-}
-
-.dark .mapLoading p {
-    background: var(--gray-850);
-    border-color: var(--gray-700);
-    color: var(--gray-200);
 }
 
 /* Responsive Design */
@@ -413,7 +386,7 @@
 
     .addressInfo {
         padding: var(--spacing-2) var(--spacing-3);
-        font-size: 11px;
+        font-size: var(--text-2xs);
     }
 }
 

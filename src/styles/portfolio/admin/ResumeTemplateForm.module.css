@@ -125,7 +125,7 @@
     background: var(--muted);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    transition: all 0.2s;
+    transition: all var(--transition-base);
 }
 
 .sectionItem:hover {
@@ -135,7 +135,7 @@
 .sectionOrder {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--spacing-1);
 }
 
 .orderBtn {
@@ -176,14 +176,14 @@
 }
 
 .sectionKey {
-    font-size: 10px;
+    font-size: var(--text-2xs);
     color: var(--muted-foreground);
-    font-family: monospace;
+    font-family: var(--font-mono);
 }
 
 .sectionControls {
     display: flex;
-    gap: 4px;
+    gap: var(--spacing-1);
 }
 
 .controlBtn {
@@ -197,7 +197,7 @@
     border-radius: var(--radius-md);
     color: var(--muted-foreground);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all var(--transition-base);
 }
 
 .controlBtn:hover {
@@ -206,8 +206,8 @@
 }
 
 .controlBtn.required {
-    color: #f59e0b;
-    border-color: #f59e0b;
+    color: var(--warning);
+    border-color: var(--warning);
 }
 
 .controlBtn.visible {
@@ -228,27 +228,6 @@
 /* Form Actions */
 .formActions {
     margin-top: var(--spacing-8);
-}
-
-/* Dark Mode */
-.dark .formContainer {
-    background: var(--gray-900);
-    border-color: var(--gray-800);
-}
-
-.dark .sectionSelect {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-}
-
-.dark .sectionItem {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-}
-
-.dark .controlBtn {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
 }
 
 /* Responsive */

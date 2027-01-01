@@ -18,6 +18,7 @@ export const settingsApi = createApi({
 
     tagTypes: [
         "GlobalSystemSetting",
+        "ProjectVariables",
         "SystemSettingItemList",
         "DatabaseOverview",
         "DatabaseBackupLogList",
@@ -39,7 +40,42 @@ export const settingsApi = createApi({
                 method: "PUT",
                 body: data,
             }),
-            invalidatesTags: ["GlobalSystemSetting", "DatabaseOverview"],
+            invalidatesTags: ["GlobalSystemSetting", "ProjectVariables", "DatabaseOverview"],
+        }),
+
+        // Project Variables (Branding, Theme, SEO/Meta/OG, Social & Contact)
+        getProjectVariables: builder.query({
+            query: () => ({
+                url: "settings/project-variables/",
+                method: "GET",
+            }),
+            providesTags: ["ProjectVariables"],
+        }),
+
+        updateProjectVariables: builder.mutation({
+            query: (data) => ({
+                url: "settings/project-variables/",
+                method: "PUT",
+                body: data,
+            }),
+            invalidatesTags: ["ProjectVariables", "GlobalSystemSetting", "SystemSettingItemList"],
+        }),
+
+        refreshPublicCache: builder.mutation({
+            query: (body = { mode: "immediate" }) => ({
+                url: "settings/public-cache/refresh/",
+                method: "POST",
+                body,
+            }),
+            invalidatesTags: ["GlobalSystemSetting", "ProjectVariables"],
+        }),
+
+        uploadSystemSettingAsset: builder.mutation({
+            query: (formData) => ({
+                url: "settings/assets/upload/",
+                method: "POST",
+                body: formData,
+            }),
         }),
 
         // Dynamic Setting Items CRUD
@@ -52,6 +88,10 @@ export const settingsApi = createApi({
                     group: params.group || undefined,
                     value_type: params.value_type || undefined,
                     is_active: params.is_active !== "" ? params.is_active : undefined,
+                    is_public:
+                        params.is_public !== "" && params.is_public !== undefined
+                            ? params.is_public
+                            : undefined,
                     page: params.page || 1,
                     page_size: params.page_size || 10,
                 },
@@ -65,7 +105,7 @@ export const settingsApi = createApi({
                 method: "POST",
                 body: data,
             }),
-            invalidatesTags: ["SystemSettingItemList"],
+            invalidatesTags: ["SystemSettingItemList", "ProjectVariables"],
         }),
 
         editSystemSettingItem: builder.mutation({
@@ -74,7 +114,7 @@ export const settingsApi = createApi({
                 method: "PUT",
                 body: data,
             }),
-            invalidatesTags: ["SystemSettingItemList"],
+            invalidatesTags: ["SystemSettingItemList", "ProjectVariables"],
         }),
 
         deleteSystemSettingItem: builder.mutation({
@@ -82,7 +122,7 @@ export const settingsApi = createApi({
                 url: `settings/items/${settingitem_id}/delete/`,
                 method: "DELETE",
             }),
-            invalidatesTags: ["SystemSettingItemList"],
+            invalidatesTags: ["SystemSettingItemList", "ProjectVariables"],
         }),
 
         // Database Overview & Backup History
@@ -172,6 +212,10 @@ export const uploadDatabaseRestoreZipWithProgress = (formData, onUploadProgress)
 export const {
     useGetGlobalSystemSettingsQuery,
     useUpdateGlobalSystemSettingsMutation,
+    useGetProjectVariablesQuery,
+    useUpdateProjectVariablesMutation,
+    useRefreshPublicCacheMutation,
+    useUploadSystemSettingAssetMutation,
     useGetSystemSettingItemsQuery,
     useCreateSystemSettingItemMutation,
     useEditSystemSettingItemMutation,

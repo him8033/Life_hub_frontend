@@ -47,7 +47,7 @@
 /* Button Variants */
 .btnPrimary {
     background: var(--primary);
-    color: white;
+    color: var(--primary-foreground);
 }
 
 .btnPrimary:hover:not(:disabled) {
@@ -86,22 +86,22 @@
 
 .btnDanger {
     background: var(--destructive);
-    color: white;
+    color: var(--destructive-foreground);
 }
 
 .btnDanger:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--destructive) 85%, black);
+    background: color-mix(in srgb, var(--destructive) 85%, var(--foreground));
     transform: translateY(-1px);
     box-shadow: var(--shadow-md-value);
 }
 
 .btnSuccess {
     background: var(--success);
-    color: white;
+    color: var(--success-foreground);
 }
 
 .btnSuccess:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--success) 85%, black);
+    background: color-mix(in srgb, var(--success) 85%, var(--foreground));
     transform: translateY(-1px);
     box-shadow: var(--shadow-md-value);
 }
@@ -114,20 +114,20 @@
 }
 
 .btnIconSm {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
 }
 
 .btnIconMd {
-    font-size: 1rem;
+    font-size: var(--text-base);
 }
 
 .btnIconLg {
-    font-size: 1.125rem;
+    font-size: var(--text-lg);
 }
 
 /* Loading Spinner */
 .spinner {
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
     border-radius: 50%;
     border-top-color: currentColor;
     animation: spin 0.6s linear infinite;
@@ -282,7 +282,7 @@
     width: 0;
     height: 0;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
+    background: color-mix(in srgb, currentColor 20%, transparent);
     transform: translate(-50%, -50%);
     transition: width 0.3s, height 0.3s;
 }

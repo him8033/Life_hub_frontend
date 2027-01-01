@@ -111,10 +111,7 @@
     border-top-color: var(--info);
 }
 
-/* Dark Mode */
-.dark .iconSvgWrapper {
-    background: linear-gradient(135deg, var(--gray-800) 0%, color-mix(in srgb, var(--primary) 10%, var(--gray-800)) 100%);
-}
+/* Dark Mode handled automatically via globals.css semantic tokens */
 
 /* Responsive */
 @media (max-width: 640px) {
@@ -131,7 +128,7 @@
     }
 
     .icon {
-        font-size: 3rem;
+        font-size: var(--text-5xl);
     }
 
     .iconSvgWrapper {

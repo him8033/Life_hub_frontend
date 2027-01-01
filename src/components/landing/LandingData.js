@@ -4,6 +4,7 @@
  */
 
 import { ROUTES } from "@/routes/routes.constants";
+export { DEFAULT_PUBLIC_SUMMARY } from "@/lib/defaultSiteBootstrap";
 
 export const SECTION_STEPS = [
     { num: "01", id: "top", label: "Navbar" },
@@ -22,75 +23,6 @@ export const SECTION_STEPS = [
     { num: "14", id: "contact", label: "Contact" },
     { num: "15", id: "footer", label: "Footer" },
 ];
-
-export const DEFAULT_PUBLIC_SUMMARY = {
-    stats: {
-        total_spots: 1385,
-        total_categories: 138,
-        total_states: 36,
-        total_districts: 782,
-        total_pincodes: 673526,
-        total_spot_views: 5,
-        total_portfolios: 2,
-        total_resumes: 2,
-        total_snapshots: 2,
-        total_users: 3,
-    },
-    featured_spots: [
-        {
-            travelspot_id: "trv_lotus",
-            name: "Lotus Temple",
-            slug: "lotus-temple",
-            short_description: "White marble Baha'i House of Worship known for its iconic lotus-shaped architectural petals in New Delhi.",
-            view_count: 2,
-            state: "Delhi",
-            district: null,
-            categories: ["Heritage Site", "Photography Spot"],
-            primary_image: null,
-        },
-        {
-            travelspot_id: "trv_redfort",
-            name: "Red Fort",
-            slug: "red-fort",
-            short_description: "Grand Mughal fortress in Old Delhi built from red sandstone, a UNESCO World Heritage landmark.",
-            view_count: 1,
-            state: "Delhi",
-            district: null,
-            categories: ["Heritage Site", "Architecture"],
-            primary_image: null,
-        },
-        {
-            travelspot_id: "trv_banglasahib",
-            name: "Gurudwara Bangla Sahib",
-            slug: "gurudwara-bangla-sahib",
-            short_description: "Prominent Sikh house of worship celebrated for its golden domes, sacred sarovar, and community langar.",
-            view_count: 1,
-            state: "Delhi",
-            district: null,
-            categories: ["Spiritual", "Cultural"],
-            primary_image: null,
-        },
-        {
-            travelspot_id: "trv_sheetlamata",
-            name: "Sheetla Mata Mandir",
-            slug: "sheetla-mata-mandir",
-            short_description: "Major pilgrimage shrine in Gurugram welcoming visitors across Haryana and NCR year-round.",
-            view_count: 1,
-            state: "Haryana",
-            district: null,
-            categories: ["Pilgrimage", "Temple"],
-            primary_image: null,
-        },
-    ],
-    popular_categories: [
-        { spotcategory_id: "cat_1", name: "Photography Spot", slug: "photography-spot", spot_count: 1348 },
-        { spotcategory_id: "cat_2", name: "Instagrammable Place", slug: "instagrammable-place", spot_count: 715 },
-        { spotcategory_id: "cat_3", name: "Heritage Site", slug: "heritage-site", spot_count: 617 },
-        { spotcategory_id: "cat_4", name: "Viewpoint", slug: "viewpoint", spot_count: 524 },
-        { spotcategory_id: "cat_5", name: "Trekking Destination", slug: "trekking-destination", spot_count: 340 },
-        { spotcategory_id: "cat_6", name: "Hiking Trail", slug: "hiking-trail", spot_count: 338 },
-    ],
-};
 
 export const TRUSTED_CAPABILITIES = [
     { name: "36 States & UTs", sub: "Full India Coverage", key: "geo" },

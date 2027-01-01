@@ -81,10 +81,10 @@
     right: -6px;
     background: var(--primary);
     color: var(--primary-foreground);
-    font-size: 11px;
+    font-size: var(--text-2xs);
     min-width: 18px;
     height: 18px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -156,7 +156,7 @@
 .railScrollBtn {
     width: 30px;
     height: 30px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     border: 1px solid var(--border);
     background-color: var(--card);
     color: var(--foreground);
@@ -209,9 +209,9 @@
 
 .quickCatCount {
     padding: 1px 6px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: color-mix(in srgb, var(--foreground) 8%, transparent);
-    font-size: 11px;
+    font-size: var(--text-2xs);
     font-weight: 700;
 }
 
@@ -270,7 +270,7 @@
     align-items: center;
     gap: 6px;
     padding: 0.28rem 0.68rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: color-mix(in srgb, var(--primary) 10%, var(--card));
     border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
     color: var(--foreground);
@@ -301,7 +301,7 @@
     font-size: var(--text-xs);
     font-weight: 700;
     cursor: pointer;
-    padding: 0.25rem 0.45rem;
+    padding: var(--spacing-1) 0.45rem;
 }
 
 .clearInlineBtn:hover {
@@ -360,13 +360,13 @@
 .noResultsIconWrap {
     width: 56px;
     height: 56px;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background: var(--muted);
     color: var(--primary);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: var(--text-2xl);
 }
 
 .noResultsMessage {

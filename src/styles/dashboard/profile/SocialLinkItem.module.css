@@ -61,7 +61,7 @@
     align-items: center;
     justify-content: center;
     background: var(--brand-gradient);
-    color: white;
+    color: var(--primary-foreground);
     border-radius: var(--radius-lg);
     font-size: var(--text-xl);
     flex-shrink: 0;
@@ -84,7 +84,7 @@
 }
 
 .primaryStar {
-    color: #f59e0b;
+    color: var(--warning);
     font-size: var(--text-sm);
     flex-shrink: 0;
 }
@@ -136,19 +136,7 @@
     border-color: var(--destructive);
 }
 
-/* Dark Mode */
-.dark .socialLinkItem {
-    background: var(--gray-800);
-}
-
-.dark .socialLinkItem:hover {
-    background: var(--gray-700);
-}
-
-.dark .actionButton {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-}
+/* Dark Mode handled automatically via globals.css semantic tokens */
 
 /* Responsive */
 @media (max-width: 768px) {

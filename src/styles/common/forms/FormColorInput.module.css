@@ -1,0 +1,45 @@
+/* FormColorInput.module.css - Strictly uses globals.css tokens */
+
+.controlRow {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.swatchWrap {
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--border);
+    overflow: hidden;
+    background: var(--background);
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.swatchWrap:hover {
+    border-color: var(--primary);
+}
+
+.swatchInput {
+    position: absolute;
+    inset: -6px;
+    width: calc(100% + 12px);
+    height: calc(100% + 12px);
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.swatchInput:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.hexInput {
+    font-family: var(--font-mono);
+    text-transform: lowercase;
+}

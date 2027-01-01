@@ -23,7 +23,7 @@ import {
 
 import PageLayout from '@/components/layout/PageLayout';
 import Button from '@/components/common/buttons/Button';
-import { useGetPublicHomeSummaryQuery } from '@/services/api/publicApi';
+import { usePublicHomeSummary, useSiteSettings } from '@/context/SiteSettingsContext';
 import { DEFAULT_PUBLIC_SUMMARY } from '@/components/landing/LandingData';
 import { ROUTES } from '@/routes/routes.constants';
 import styles from '@/styles/pages/About.module.css';
@@ -72,8 +72,10 @@ const CURATION_STEPS = [
 
 export default function AboutPage() {
     const router = useRouter();
-    const { data: summaryResponse } = useGetPublicHomeSummaryQuery();
-    const stats = summaryResponse?.data?.stats || DEFAULT_PUBLIC_SUMMARY.stats;
+    const { site } = useSiteSettings();
+    const summary = usePublicHomeSummary();
+    const stats = summary?.stats || DEFAULT_PUBLIC_SUMMARY.stats;
+    const siteName = site?.name || 'LifeHub';
 
     const footprintMetrics = [
         {
@@ -104,7 +106,7 @@ export default function AboutPage() {
 
     return (
         <PageLayout
-            heroEyebrow="About LifeHub"
+            heroEyebrow={`About ${siteName}`}
             heroEyebrowIcon={<FiCompass size={12} />}
             heroTitle="Built to Simplify India Travel & Discovery"
             heroDescription="We connect explorers with verified heritage monuments, nationwide rural-to-metro location lookup, and creator portfolio tools in one unified workspace."

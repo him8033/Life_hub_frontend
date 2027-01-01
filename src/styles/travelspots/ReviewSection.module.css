@@ -36,7 +36,7 @@
 }
 
 .averageRating svg {
-    color: #f59e0b;
+    color: var(--warning-foreground);
 }
 
 /* Write Review */
@@ -75,7 +75,7 @@
 .starButton {
     background: none;
     border: none;
-    color: #d1d5db;
+    color: var(--border);
     cursor: pointer;
     font-size: var(--text-xl);
     transition: all 0.2s ease;
@@ -83,7 +83,7 @@
 }
 
 .starButton:hover {
-    color: #f59e0b;
+    color: var(--warning);
     transform: scale(1.1);
 }
 
@@ -138,7 +138,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: var(--on-brand);
     font-size: var(--text-xl);
     font-weight: 600;
 }
@@ -163,7 +163,7 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-1);
-    color: #f59e0b;
+    color: var(--warning);
     font-size: var(--text-base);
 }
 

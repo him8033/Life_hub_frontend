@@ -33,11 +33,16 @@ const ensureNamedImageFile = (blobOrFile, originalFile) => {
     });
 };
 
-const compressImage = async (file) => {
+const compressImage = async (file, outputMime = '') => {
+    const type = outputMime || file?.type || 'image/jpeg';
+    if (type === 'image/svg+xml' || type === 'image/x-icon' || type === 'image/vnd.microsoft.icon') {
+        return ensureNamedImageFile(file, file);
+    }
     const options = {
         maxSizeMB: 1,
         maxWidthOrHeight: 1600,
         useWebWorker: true,
+        fileType: type,
     };
 
     try {
@@ -49,6 +54,12 @@ const compressImage = async (file) => {
     }
 };
 
+const NON_CROPPABLE_TYPES = new Set([
+    'image/svg+xml',
+    'image/x-icon',
+    'image/vnd.microsoft.icon',
+]);
+
 const SquareImageUpload = ({
     onImageSelect,
     onRemove,
@@ -59,16 +70,25 @@ const SquareImageUpload = ({
     label = 'Upload Image',
     accept = 'image/*',
     size = 'medium',
+    layout = 'default',
+    helperText = '',
+    buttonText = 'Browse',
     showLabel = true,
     compact = false,
     enableCrop = true,
     aspectRatio = 1,
+    aspectOptions = null,
+    cropTitle = 'Crop Image',
+    outputFormat = 'jpeg',
     onCropComplete: onCropCompleteProp,
     showCropControls = true
 }) => {
     const [error, setError] = useState('');
+    const [isDragging, setIsDragging] = useState(false);
     const [cropState, setCropState] = useState({
         image: null,
+        mimeType: 'image/jpeg',
+        activeAspect: aspectRatio,
         crop: { x: 0, y: 0 },
         zoom: 1,
         rotation: 0,
@@ -92,7 +112,15 @@ const SquareImageUpload = ({
             image.src = url;
         });
 
-    const getCroppedImg = async (imageSrc, pixelCrop, rotation = 0) => {
+    const resolveTargetMime = (sourceMime) => {
+        if (outputFormat === 'png') return 'image/png';
+        if (outputFormat === 'auto' && (sourceMime === 'image/png' || sourceMime === 'image/webp')) {
+            return sourceMime;
+        }
+        return 'image/jpeg';
+    };
+
+    const getCroppedImg = async (imageSrc, pixelCrop, rotation = 0, targetMime = 'image/jpeg') => {
         const image = await createImage(imageSrc);
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
@@ -127,12 +155,11 @@ const SquareImageUpload = ({
         return new Promise((resolve) => {
             canvas.toBlob((blob) => {
                 resolve(blob);
-            }, 'image/jpeg');
+            }, targetMime, 0.92);
         });
     };
 
-    const handleFileChange = async (e) => {
-        const file = e.target.files[0];
+    const processFile = async (file) => {
         if (!file) return;
 
         if (file.size > maxSizeMB * 1024 * 1024) {
@@ -140,28 +167,58 @@ const SquareImageUpload = ({
             return;
         }
 
-        if (!file.type.startsWith('image/')) {
+        const isIcoName = /\.ico$/i.test(file.name || '');
+        if (!file.type.startsWith('image/') && !isIcoName) {
             setError('Please select an image file');
             return;
         }
 
         setError('');
+        const skipCrop = !enableCrop || NON_CROPPABLE_TYPES.has(file.type) || isIcoName;
 
-        if (enableCrop) {
+        if (!skipCrop) {
             const imageUrl = URL.createObjectURL(file);
             setCropState(prev => ({
                 ...prev,
                 image: imageUrl,
+                mimeType: resolveTargetMime(file.type),
+                activeAspect: aspectRatio,
                 showCropper: true,
                 zoom: 1,
                 rotation: 0,
                 crop: { x: 0, y: 0 }
             }));
         } else {
-            const compressed = await compressImage(file);
+            const compressed = await compressImage(file, file.type);
             const preview = URL.createObjectURL(compressed);
             onImageSelect(compressed, preview);
         }
+    };
+
+    const handleFileChange = async (e) => {
+        const file = e.target.files?.[0];
+        await processFile(file);
+    };
+
+    const handleDragOver = (e) => {
+        e.preventDefault();
+        if (!disabled && !loading) {
+            setIsDragging(true);
+        }
+    };
+
+    const handleDragLeave = (e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+            setIsDragging(false);
+        }
+    };
+
+    const handleDrop = async (e) => {
+        e.preventDefault();
+        setIsDragging(false);
+        if (disabled || loading) return;
+        const file = e.dataTransfer?.files?.[0];
+        await processFile(file);
     };
 
     const handleClick = () => {
@@ -205,6 +262,8 @@ const SquareImageUpload = ({
 
         setCropState({
             image: null,
+            mimeType: 'image/jpeg',
+            activeAspect: aspectRatio,
             crop: { x: 0, y: 0 },
             zoom: 1,
             rotation: 0,
@@ -214,26 +273,29 @@ const SquareImageUpload = ({
         if (fileInputRef.current) {
             fileInputRef.current.value = '';
         }
-    }, [cropState.image]);
+    }, [cropState.image, aspectRatio]);
 
     const handleCropConfirm = useCallback(async () => {
         try {
             if (!cropState.image || !cropState.croppedAreaPixels) return;
 
+            const targetMime = cropState.mimeType || 'image/jpeg';
+            const ext = targetMime === 'image/png' ? 'png' : targetMime === 'image/webp' ? 'webp' : 'jpg';
             const croppedImage = await getCroppedImg(
                 cropState.image,
                 cropState.croppedAreaPixels,
-                cropState.rotation
+                cropState.rotation,
+                targetMime
             );
             if (!croppedImage) {
                 setError('Failed to crop image');
                 return;
             }
 
-            const fileName = `cropped-${Date.now()}.jpg`;
-            let file = new File([croppedImage], fileName, { type: 'image/jpeg' });
+            const fileName = `cropped-${Date.now()}.${ext}`;
+            let file = new File([croppedImage], fileName, { type: targetMime });
 
-            file = await compressImage(file);
+            file = await compressImage(file, targetMime);
 
             const croppedUrl = URL.createObjectURL(file);
 
@@ -242,17 +304,22 @@ const SquareImageUpload = ({
             URL.revokeObjectURL(cropState.image);
             setCropState({
                 image: null,
+                mimeType: 'image/jpeg',
+                activeAspect: aspectRatio,
                 crop: { x: 0, y: 0 },
                 zoom: 1,
                 rotation: 0,
                 croppedAreaPixels: null,
                 showCropper: false
             });
+            if (fileInputRef.current) {
+                fileInputRef.current.value = '';
+            }
         } catch (error) {
             setError('Failed to crop image');
             console.error('Error cropping image:', error);
         }
-    }, [cropState, onImageSelect]);
+    }, [cropState, onImageSelect, aspectRatio]);
 
     const handleZoomIn = useCallback(() => {
         setCropState(prev => ({
@@ -299,7 +366,7 @@ const SquareImageUpload = ({
             <div className={styles.cropperModal}>
                 <div className={styles.cropperContainer}>
                     <div className={styles.cropperHeader}>
-                        <h3 className={styles.cropperTitle}>Crop Image</h3>
+                        <h3 className={styles.cropperTitle}>{cropTitle}</h3>
                         <button
                             onClick={handleCropCancel}
                             className={styles.closeButton}
@@ -309,13 +376,38 @@ const SquareImageUpload = ({
                         </button>
                     </div>
 
+                    {Array.isArray(aspectOptions) && aspectOptions.length > 0 && (
+                        <div className={styles.aspectPresetsBar}>
+                            {aspectOptions.map((opt) => {
+                                const isActive = cropState.activeAspect === opt.value;
+                                return (
+                                    <button
+                                        key={opt.label}
+                                        type="button"
+                                        onClick={() =>
+                                            setCropState((prev) => ({
+                                                ...prev,
+                                                activeAspect: opt.value,
+                                            }))
+                                        }
+                                        className={`${styles.aspectPresetBtn} ${
+                                            isActive ? styles.aspectPresetBtnActive : ''
+                                        }`}
+                                    >
+                                        {opt.label}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    )}
+
                     <div className={styles.cropperArea}>
                         <Cropper
                             image={cropState.image}
                             crop={cropState.crop}
                             zoom={cropState.zoom}
                             rotation={cropState.rotation}
-                            aspect={aspectRatio}
+                            aspect={cropState.activeAspect}
                             onCropChange={onCropChange}
                             onZoomChange={onZoomChange}
                             onCropComplete={handleCropComplete}
@@ -423,6 +515,52 @@ const SquareImageUpload = ({
             </div>
         );
     };
+
+    if (layout === 'dropzone') {
+        return (
+            <div className={styles.dropzoneContainer}>
+                <div
+                    className={`${styles.dropzoneBox} ${isDragging ? styles.dropzoneBoxActive : ''} ${disabled || loading ? styles.disabled : ''}`}
+                    onClick={handleClick}
+                    onDragOver={handleDragOver}
+                    onDragLeave={handleDragLeave}
+                    onDrop={handleDrop}
+                    role="button"
+                    tabIndex={disabled || loading ? -1 : 0}
+                    onKeyDown={(e) => {
+                        if ((e.key === 'Enter' || e.key === ' ') && !disabled && !loading) {
+                            e.preventDefault();
+                            handleClick();
+                        }
+                    }}
+                >
+                    <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept={accept}
+                        onChange={handleFileChange}
+                        className={styles.hiddenInput}
+                        disabled={disabled || loading}
+                    />
+                    <div className={styles.dropzoneIconBadge}>
+                        <FiUpload />
+                    </div>
+                    <div className={styles.dropzoneTextGroup}>
+                        <span className={styles.dropzoneTitle}>
+                            {loading ? 'Processing...' : label}
+                        </span>
+                        <span className={styles.dropzoneMeta}>
+                            {helperText || `Max ${maxSizeMB} MB`}
+                            {enableCrop ? ' • Crop enabled' : ''}
+                        </span>
+                    </div>
+                    <span className={styles.dropzoneActionBtn}>{buttonText}</span>
+                </div>
+                {error && <div className={styles.dropzoneError}>{error}</div>}
+                {renderCropper()}
+            </div>
+        );
+    }
 
     return (
         <div className={`${styles.uploadContainer} ${compact ? styles.compact : ''}`}>

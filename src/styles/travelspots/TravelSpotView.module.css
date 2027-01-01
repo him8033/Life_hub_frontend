@@ -1,6 +1,6 @@
 /* TravelSpot View Styles */
 .detailsContainer {
-    padding: 24px;
+    padding: var(--spacing-6);
 }
 
 .detailsGrid {
@@ -16,23 +16,23 @@
 }
 
 .detailSection {
-    background-color: white;
-    border-radius: 8px;
-    border: 1px solid #e5e7eb;
-    padding: 24px;
+    background-color: var(--card);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    padding: var(--spacing-6);
 }
 
 .sectionTitle {
-    font-size: 18px;
+    font-size: var(--text-lg);
     font-weight: 600;
-    color: #1f2937;
-    margin-bottom: 16px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #e5e7eb;
+    color: var(--foreground);
+    margin-bottom: var(--spacing-4);
+    padding-bottom: var(--spacing-2);
+    border-bottom: 1px solid var(--border);
 }
 
 .detailItem {
-    margin-bottom: 16px;
+    margin-bottom: var(--spacing-4);
 }
 
 .detailItem:last-child {
@@ -41,39 +41,40 @@
 
 .detailLabel {
     display: block;
-    font-size: 14px;
+    font-size: var(--text-sm);
     font-weight: 500;
-    color: #6b7280;
-    margin-bottom: 4px;
+    color: var(--muted-foreground);
+    margin-bottom: var(--spacing-1);
 }
 
 .detailValue {
-    font-size: 16px;
-    color: #1f2937;
+    font-size: var(--text-base);
+    color: var(--foreground);
 }
 
 .detailText {
-    font-size: 16px;
-    color: #374151;
+    font-size: var(--text-base);
+    color: var(--foreground);
+    opacity: 0.9;
     line-height: 1.5;
-    margin-top: 4px;
+    margin-top: var(--spacing-1);
 }
 
 .mapPreview {
-    margin-top: 16px;
+    margin-top: var(--spacing-4);
 }
 
 .mapPlaceholder {
-    background-color: #f9fafb;
-    border: 1px dashed #d1d5db;
-    border-radius: 8px;
-    padding: 24px;
+    background-color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-6);
     text-align: center;
 }
 
 .mapPlaceholder p {
-    color: #374151;
-    margin-bottom: 8px;
+    color: var(--foreground);
+    margin-bottom: var(--spacing-2);
 }
 
 .mapPlaceholder p:last-child {
@@ -81,20 +82,20 @@
 }
 
 .mapHelp {
-    font-size: 14px;
-    color: #6b7280;
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
 }
 
 .backButton {
-    color: #4b5563;
-    margin-bottom: 8px;
+    color: var(--muted-foreground);
+    margin-bottom: var(--spacing-2);
     background: none;
     border: none;
     cursor: pointer;
-    font-size: 14px;
+    font-size: var(--text-sm);
     padding: 0;
 }
 
 .backButton:hover {
-    color: #1f2937;
+    color: var(--foreground);
 }

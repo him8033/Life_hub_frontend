@@ -19,7 +19,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--overlay-bg);
     backdrop-filter: blur(4px);
     z-index: 1000;
     min-height: auto;
@@ -170,17 +170,9 @@
     border-top-color: var(--warning);
 }
 
-/* Dark Mode */
-.dark .fullPage {
-    background: var(--gray-900);
-}
-
+/* Dark Mode handled automatically via globals.css semantic tokens */
 .dark .withOverlay {
-    background: rgba(0, 0, 0, 0.7);
-}
-
-.dark .loadingText {
-    color: var(--gray-200);
+    background: var(--overlay-strong);
 }
 
 /* Skeleton Loading Animation */

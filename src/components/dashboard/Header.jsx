@@ -6,8 +6,14 @@ import { AiOutlineDashboard } from 'react-icons/ai';
 import UserPopup from '@/components/dashboard/UserPopup';
 import styles from '@/styles/dashboard/Header.module.css';
 import { tokenService } from '@/services/auth/token.service';
+import { useSiteSettings } from '@/context/SiteSettingsContext';
 
 const Header = ({ toggleSidebar, sidebarOpen, isMobile }) => {
+    const { site } = useSiteSettings();
+    const siteName = site?.name || 'LifeHub';
+    const lightLogoUrl = site?.logo_url || '';
+    const darkLogoUrl = site?.dark_logo_url || '';
+    const hasBothLogos = Boolean(lightLogoUrl && darkLogoUrl);
     const [isPopupOpen, setIsPopupOpen] = useState(false);
     const [userData, setUserData] = useState(null);
     const buttonRef = useRef(null);
@@ -43,8 +49,27 @@ const Header = ({ toggleSidebar, sidebarOpen, isMobile }) => {
                     ☰
                 </button>
                 <div className={styles.logo}>
-                    <AiOutlineDashboard className={styles.logoIcon} />
-                    <span>LifeHub</span>
+                    {lightLogoUrl || darkLogoUrl ? (
+                        <>
+                            {lightLogoUrl && (
+                                <img
+                                    src={lightLogoUrl}
+                                    alt={siteName}
+                                    className={`${styles.logoImage} ${hasBothLogos ? styles.logoImageLightWithDark : ''}`}
+                                />
+                            )}
+                            {darkLogoUrl && (
+                                <img
+                                    src={darkLogoUrl}
+                                    alt={siteName}
+                                    className={`${styles.logoImage} ${hasBothLogos ? styles.logoImageDark : ''}`}
+                                />
+                            )}
+                        </>
+                    ) : (
+                        <AiOutlineDashboard className={styles.logoIcon} />
+                    )}
+                    <span>{siteName}</span>
                 </div>
             </div>
 

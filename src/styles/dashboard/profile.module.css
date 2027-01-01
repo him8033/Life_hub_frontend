@@ -54,7 +54,7 @@
     align-items: center;
     justify-content: center;
     background: var(--brand-gradient);
-    color: white;
+    color: var(--primary-foreground);
     font-size: var(--text-3xl);
     font-weight: 700;
 }
@@ -65,7 +65,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--overlay-bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -83,7 +83,7 @@
     gap: var(--spacing-1);
     padding: var(--spacing-1) var(--spacing-3);
     background: var(--primary);
-    color: white;
+    color: var(--primary-foreground);
     border-radius: var(--radius-md);
     font-size: var(--text-xs);
     font-weight: 500;
@@ -102,7 +102,7 @@
     gap: var(--spacing-1);
     padding: var(--spacing-1) var(--spacing-3);
     background: var(--destructive);
-    color: white;
+    color: var(--primary-foreground);
     border: none;
     border-radius: var(--radius-md);
     font-size: var(--text-xs);
@@ -112,7 +112,7 @@
 }
 
 .deleteButton:hover {
-    background: color-mix(in srgb, var(--destructive) 80%, black);
+    background: color-mix(in srgb, var(--destructive) 80%, var(--foreground));
     transform: translateY(-1px);
 }
 
@@ -300,7 +300,7 @@
     align-items: center;
     justify-content: center;
     background: var(--brand-gradient);
-    color: white;
+    color: var(--primary-foreground);
     border-radius: var(--radius-lg);
     font-size: var(--text-xl);
     flex-shrink: 0;
@@ -322,7 +322,7 @@
 }
 
 .primaryStar {
-    color: #f59e0b;
+    color: var(--warning);
     font-size: var(--text-sm);
 }
 
@@ -372,30 +372,7 @@
     border-color: var(--destructive);
 }
 
-/* Dark Mode */
-.dark .profileHeader,
-.dark .section {
-    background: var(--gray-900);
-    border-color: var(--gray-800);
-}
-
-.dark .socialLinkItem {
-    background: var(--gray-800);
-}
-
-.dark .socialLinkItem:hover {
-    background: var(--gray-700);
-}
-
-.dark .actionButton {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-}
-
-.dark .socialForm {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-}
+/* Dark Mode handled automatically via globals.css semantic tokens */
 
 /* Responsive */
 @media (max-width: 768px) {

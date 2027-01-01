@@ -68,11 +68,11 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-1);
-    padding: 4px 12px;
+    padding: var(--spacing-1) var(--spacing-3);
     background: var(--muted);
     border: 1px solid var(--border);
     border-radius: var(--radius-full);
-    font-size: 11px;
+    font-size: var(--text-2xs);
     font-weight: 500;
     color: var(--muted-foreground);
     cursor: pointer;
@@ -82,7 +82,7 @@
 
 .themeBadge:hover {
     background: var(--primary);
-    color: white;
+    color: var(--primary-foreground);
     border-color: var(--primary);
 }
 
@@ -181,7 +181,7 @@
     gap: var(--spacing-1);
     padding: var(--spacing-2) var(--spacing-4);
     background: var(--primary);
-    color: white;
+    color: var(--primary-foreground);
     border: none;
     border-radius: var(--radius-md);
     font-size: var(--text-xs);
@@ -192,7 +192,7 @@
 }
 
 .topBarBtn:hover {
-    background: color-mix(in srgb, var(--primary) 85%, black);
+    background: color-mix(in srgb, var(--primary) 85%, var(--foreground));
 }
 
 /* Preview Content */
@@ -209,38 +209,14 @@
     position: fixed;
     bottom: 10px;
     right: 10px;
-    padding: 4px 10px;
-    background: rgba(0, 0, 0, 0.6);
-    color: white;
+    padding: var(--spacing-1) 10px;
+    background: var(--overlay-bg);
+    color: var(--on-media);
     font-size: 10px;
     border-radius: var(--radius-full);
     z-index: 100;
     pointer-events: none;
     backdrop-filter: blur(4px);
-}
-
-/* Dark Mode */
-.dark .topBar {
-    background: var(--gray-900);
-    border-bottom-color: var(--gray-800);
-}
-
-.dark .themeBadge {
-    background: var(--gray-800);
-    border-color: var(--gray-700);
-}
-
-.dark .themeDropdown {
-    background: var(--gray-900);
-    border-color: var(--gray-800);
-}
-
-.dark .dropdownItem:hover {
-    background: var(--gray-800);
-}
-
-.dark .dropdownDivider {
-    background: var(--gray-800);
 }
 
 /* Print Styles */
@@ -254,7 +230,7 @@
     }
 
     .previewWrapper {
-        background: white !important;
+        background: var(--on-media) !important;
     }
 }
 
@@ -273,12 +249,12 @@
 
     .themeBadge {
         font-size: 10px;
-        padding: 3px 8px;
+        padding: 3px var(--spacing-2);
     }
 
     .topBarBtn {
         padding: var(--spacing-2) var(--spacing-3);
-        font-size: 11px;
+        font-size: var(--text-2xs);
     }
 }
 

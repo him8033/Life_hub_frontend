@@ -92,7 +92,7 @@
     min-height: 600px;
     max-height: 800px;
     overflow: hidden;
-    background: #1a1a2e;
+    background: var(--muted);
     width: 100%;
 }
 
@@ -103,9 +103,9 @@
     width: 100%;
     height: 100%;
     background: linear-gradient(90deg,
-            #2d2d4a 25%,
-            #3d3d5c 50%,
-            #2d2d4a 75%);
+            var(--muted) 25%,
+            var(--accent) 50%,
+            var(--muted) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite;
 }
@@ -117,7 +117,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     text-align: center;
-    color: white;
+    color: var(--foreground);
     z-index: 10;
     width: 90%;
     max-width: 1000px;
@@ -127,68 +127,68 @@
     align-items: center;
 }
 
-/* Location Tag - Light Mode */
+/* Location Tag */
 .shimmerHeroTag {
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-2);
-    background: rgba(255, 255, 255, 0.15);
+    background: color-mix(in srgb, var(--card) 55%, transparent);
     backdrop-filter: blur(12px);
     padding: var(--spacing-2) var(--spacing-6);
-    border-radius: 40px;
+    border-radius: var(--radius-full);
     margin-bottom: var(--spacing-6);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--border);
 }
 
 .shimmerTagText {
     width: 120px;
     height: 16px;
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--accent);
     border-radius: var(--radius-sm);
     animation: shimmer 1.5s infinite;
     background-size: 200% 100%;
     background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.1) 25%,
-            rgba(255, 255, 255, 0.3) 50%,
-            rgba(255, 255, 255, 0.1) 75%);
+            color-mix(in srgb, var(--muted-foreground) 15%, transparent) 25%,
+            color-mix(in srgb, var(--muted-foreground) 32%, transparent) 50%,
+            color-mix(in srgb, var(--muted-foreground) 15%, transparent) 75%);
 }
 
 .shimmerIcon {
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--muted-foreground);
     font-size: var(--text-sm);
 }
 
-/* Title - Light Mode */
+/* Title */
 .shimmerHeroTitle {
     width: min(80%, 600px);
     height: clamp(48px, 8vw, 80px);
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--accent);
     border-radius: var(--radius-lg);
     margin-bottom: var(--spacing-4);
     animation: shimmer 1.5s infinite;
     background-size: 200% 100%;
     background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.1) 25%,
-            rgba(255, 255, 255, 0.25) 50%,
-            rgba(255, 255, 255, 0.1) 75%);
+            color-mix(in srgb, var(--muted-foreground) 14%, transparent) 25%,
+            color-mix(in srgb, var(--muted-foreground) 28%, transparent) 50%,
+            color-mix(in srgb, var(--muted-foreground) 14%, transparent) 75%);
 }
 
-/* Subtitle - Light Mode */
+/* Subtitle */
 .shimmerHeroSubtitle {
     width: min(60%, 500px);
     height: 24px;
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--accent);
     border-radius: var(--radius-md);
     margin-bottom: var(--spacing-10);
     animation: shimmer 1.5s infinite;
     background-size: 200% 100%;
     background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.08) 25%,
-            rgba(255, 255, 255, 0.2) 50%,
-            rgba(255, 255, 255, 0.08) 75%);
+            color-mix(in srgb, var(--muted-foreground) 12%, transparent) 25%,
+            color-mix(in srgb, var(--muted-foreground) 24%, transparent) 50%,
+            color-mix(in srgb, var(--muted-foreground) 12%, transparent) 75%);
 }
 
-/* Action Buttons - Light Mode */
+/* Action Buttons */
 .shimmerHeroActions {
     display: flex;
     gap: var(--spacing-4);
@@ -201,34 +201,33 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: rgba(255, 255, 255, 0.15);
+    background: color-mix(in srgb, var(--card) 55%, transparent);
     backdrop-filter: blur(10px);
-    border-radius: 50px;
-    padding: 12px 28px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-full);
+    padding: var(--spacing-3) 28px;
+    border: 1px solid var(--border);
     animation: shimmer 1.5s infinite;
     background-size: 200% 100%;
     background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.1) 25%,
-            rgba(255, 255, 255, 0.25) 50%,
-            rgba(255, 255, 255, 0.1) 75%);
+            color-mix(in srgb, var(--muted-foreground) 12%, transparent) 25%,
+            color-mix(in srgb, var(--muted-foreground) 26%, transparent) 50%,
+            color-mix(in srgb, var(--muted-foreground) 12%, transparent) 75%);
 }
 
 .shimmerButtonText {
     width: 50px;
     height: 14px;
-    background: rgba(255, 255, 255, 0.3);
+    background: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
     border-radius: var(--radius-sm);
 }
 
-/* Navigation Arrows - Light Mode */
+/* Navigation Arrows */
 .shimmerHeroNav {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(255, 255, 255, 0.2);
+    background: color-mix(in srgb, var(--card) 60%, transparent);
     backdrop-filter: blur(5px);
-    border: none;
     border-radius: 50%;
     width: 56px;
     height: 56px;
@@ -236,15 +235,15 @@
     align-items: center;
     justify-content: center;
     z-index: 20;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--muted-foreground);
     font-size: var(--text-2xl);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--border);
     animation: shimmer 1.5s infinite;
     background-size: 200% 100%;
     background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.1) 25%,
-            rgba(255, 255, 255, 0.25) 50%,
-            rgba(255, 255, 255, 0.1) 75%);
+            color-mix(in srgb, var(--muted-foreground) 12%, transparent) 25%,
+            color-mix(in srgb, var(--muted-foreground) 26%, transparent) 50%,
+            color-mix(in srgb, var(--muted-foreground) 12%, transparent) 75%);
 }
 
 .shimmerPrevNav {
@@ -255,7 +254,7 @@
     right: var(--spacing-8);
 }
 
-/* Dots - Light Mode */
+/* Dots */
 .shimmerHeroDots {
     position: absolute;
     bottom: var(--spacing-10);
@@ -270,24 +269,24 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.4);
+    background: color-mix(in srgb, var(--muted-foreground) 35%, transparent);
     border: none;
     padding: 0;
     animation: shimmer 1.5s infinite;
     background-size: 200% 100%;
     background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.2) 25%,
-            rgba(255, 255, 255, 0.5) 50%,
-            rgba(255, 255, 255, 0.2) 75%);
+            color-mix(in srgb, var(--muted-foreground) 20%, transparent) 25%,
+            color-mix(in srgb, var(--muted-foreground) 42%, transparent) 50%,
+            color-mix(in srgb, var(--muted-foreground) 20%, transparent) 75%);
 }
 
 .shimmerActiveDot {
     width: 28px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-2xl);
+    background: color-mix(in srgb, var(--muted-foreground) 65%, transparent);
 }
 
-/* Image Counter & Controls - Light Mode */
+/* Image Counter & Controls */
 .shimmerImageControls {
     position: absolute;
     bottom: var(--spacing-10);
@@ -301,38 +300,38 @@
 .shimmerImageCounter {
     width: 60px;
     height: 32px;
-    background: rgba(0, 0, 0, 0.5);
+    background: color-mix(in srgb, var(--card) 60%, transparent);
     backdrop-filter: blur(10px);
-    border-radius: 30px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border);
     animation: shimmer 1.5s infinite;
     background-size: 200% 100%;
     background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.1) 25%,
-            rgba(255, 255, 255, 0.25) 50%,
-            rgba(255, 255, 255, 0.1) 75%);
+            color-mix(in srgb, var(--muted-foreground) 14%, transparent) 25%,
+            color-mix(in srgb, var(--muted-foreground) 28%, transparent) 50%,
+            color-mix(in srgb, var(--muted-foreground) 14%, transparent) 75%);
 }
 
 .shimmerAutoSlideToggle {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.5);
+    background: color-mix(in srgb, var(--card) 60%, transparent);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--muted-foreground);
     animation: shimmer 1.5s infinite;
     background-size: 200% 100%;
     background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.1) 25%,
-            rgba(255, 255, 255, 0.25) 50%,
-            rgba(255, 255, 255, 0.1) 75%);
+            color-mix(in srgb, var(--muted-foreground) 14%, transparent) 25%,
+            color-mix(in srgb, var(--muted-foreground) 28%, transparent) 50%,
+            color-mix(in srgb, var(--muted-foreground) 14%, transparent) 75%);
 }
 
-/* Scroll Indicator - Light Mode */
+/* Scroll Indicator */
 .shimmerScrollIndicator {
     position: absolute;
     bottom: var(--spacing-5);
@@ -350,142 +349,20 @@
 .shimmerScrollText {
     width: 100px;
     height: 12px;
-    background: rgba(255, 255, 255, 0.3);
+    background: color-mix(in srgb, var(--muted-foreground) 28%, transparent);
     border-radius: var(--radius-sm);
     margin-bottom: var(--spacing-2);
     animation: shimmer 1.5s infinite;
     background-size: 200% 100%;
     background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.2) 25%,
-            rgba(255, 255, 255, 0.4) 50%,
-            rgba(255, 255, 255, 0.2) 75%);
+            color-mix(in srgb, var(--muted-foreground) 18%, transparent) 25%,
+            color-mix(in srgb, var(--muted-foreground) 38%, transparent) 50%,
+            color-mix(in srgb, var(--muted-foreground) 18%, transparent) 75%);
 }
 
 .shimmerScrollIcon {
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--muted-foreground);
     font-size: var(--text-2xl);
-}
-
-/* ============================================
-   HERO SHIMMER - DARK MODE
-   ============================================ */
-
-.dark .shimmerHeroSection {
-    background: #0f0f1a;
-}
-
-.dark .shimmerHeroBackground {
-    background: linear-gradient(90deg,
-            #1a1a2e 25%,
-            #2d2d4a 50%,
-            #1a1a2e 75%);
-    background-size: 200% 100%;
-}
-
-.dark .shimmerHeroTag {
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.dark .shimmerTagText {
-    background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.05) 25%,
-            rgba(255, 255, 255, 0.15) 50%,
-            rgba(255, 255, 255, 0.05) 75%);
-}
-
-.dark .shimmerIcon {
-    color: rgba(255, 255, 255, 0.4);
-}
-
-.dark .shimmerHeroTitle {
-    background: rgba(0, 0, 0, 0.3);
-    background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.05) 25%,
-            rgba(255, 255, 255, 0.15) 50%,
-            rgba(255, 255, 255, 0.05) 75%);
-    background-size: 200% 100%;
-}
-
-.dark .shimmerHeroSubtitle {
-    background: rgba(0, 0, 0, 0.25);
-    background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.03) 25%,
-            rgba(255, 255, 255, 0.1) 50%,
-            rgba(255, 255, 255, 0.03) 75%);
-    background-size: 200% 100%;
-}
-
-.dark .shimmerActionButton {
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.05) 25%,
-            rgba(255, 255, 255, 0.15) 50%,
-            rgba(255, 255, 255, 0.05) 75%);
-    background-size: 200% 100%;
-}
-
-.dark .shimmerButtonText {
-    background: rgba(255, 255, 255, 0.15);
-}
-
-.dark .shimmerHeroNav {
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.4);
-    background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.05) 25%,
-            rgba(255, 255, 255, 0.15) 50%,
-            rgba(255, 255, 255, 0.05) 75%);
-    background-size: 200% 100%;
-}
-
-.dark .shimmerHeroDot {
-    background: rgba(255, 255, 255, 0.2);
-    background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.1) 25%,
-            rgba(255, 255, 255, 0.3) 50%,
-            rgba(255, 255, 255, 0.1) 75%);
-    background-size: 200% 100%;
-}
-
-.dark .shimmerActiveDot {
-    background: rgba(255, 255, 255, 0.5);
-}
-
-.dark .shimmerImageCounter {
-    background: rgba(0, 0, 0, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.05) 25%,
-            rgba(255, 255, 255, 0.15) 50%,
-            rgba(255, 255, 255, 0.05) 75%);
-    background-size: 200% 100%;
-}
-
-.dark .shimmerAutoSlideToggle {
-    background: rgba(0, 0, 0, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.4);
-    background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.05) 25%,
-            rgba(255, 255, 255, 0.15) 50%,
-            rgba(255, 255, 255, 0.05) 75%);
-    background-size: 200% 100%;
-}
-
-.dark .shimmerScrollText {
-    background: rgba(255, 255, 255, 0.15);
-    background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0.1) 25%,
-            rgba(255, 255, 255, 0.25) 50%,
-            rgba(255, 255, 255, 0.1) 75%);
-    background-size: 200% 100%;
-}
-
-.dark .shimmerScrollIcon {
-    color: rgba(255, 255, 255, 0.4);
 }
 
 /* ============================================
@@ -708,7 +585,7 @@
     background-size: 200% 100%;
     background-image: linear-gradient(90deg,
             var(--primary) 25%,
-            color-mix(in srgb, var(--primary) 70%, white) 50%,
+            color-mix(in srgb, var(--primary) 70%, var(--card)) 50%,
             var(--primary) 75%);
 }
 
@@ -860,75 +737,6 @@
 }
 
 /* ============================================
-   DARK MODE - OTHER SECTIONS
-   ============================================ */
-
-.dark .shimmerSection,
-.dark .shimmerDescriptionSection,
-.dark .shimmerLocationSection,
-.dark .shimmerMap,
-.dark .shimmerQuickInfo,
-.dark .shimmerTabs {
-    background: var(--gray-900);
-}
-
-.dark .shimmerSectionTitle,
-.dark .shimmerTextLine,
-.dark .shimmerMapTitle,
-.dark .shimmerMapContainer,
-.dark .shimmerMapAddress,
-.dark .shimmerQuickInfoTitle,
-.dark .shimmerGalleryItem {
-    background-image: linear-gradient(90deg,
-            var(--gray-800) 25%,
-            var(--gray-700) 50%,
-            var(--gray-800) 75%);
-}
-
-.dark .shimmerDetailCard,
-.dark .shimmerLocationItem,
-.dark .shimmerQuickInfoCard {
-    background: var(--gray-800);
-}
-
-.dark .shimmerDetailIcon {
-    background-image: linear-gradient(90deg,
-            var(--gray-700) 25%,
-            var(--gray-600) 50%,
-            var(--gray-700) 75%);
-}
-
-.dark .shimmerDetailLabel,
-.dark .shimmerLocationLabel,
-.dark .shimmerQuickInfoLabel {
-    background-image: linear-gradient(90deg,
-            var(--gray-600) 25%,
-            var(--gray-500) 50%,
-            var(--gray-600) 75%);
-}
-
-.dark .shimmerDetailValue,
-.dark .shimmerLocationValue,
-.dark .shimmerQuickInfoValue {
-    background-image: linear-gradient(90deg,
-            var(--gray-500) 25%,
-            var(--gray-400) 50%,
-            var(--gray-500) 75%);
-}
-
-.dark .shimmerTab {
-    background-image: linear-gradient(90deg,
-            var(--gray-700) 25%,
-            var(--gray-600) 50%,
-            var(--gray-700) 75%);
-}
-
-.dark .shimmerTabsHeader {
-    background: var(--gray-800);
-    border-bottom-color: var(--gray-700);
-}
-
-/* ============================================
    RESPONSIVE DESIGN
    ============================================ */
 
@@ -1054,7 +862,7 @@
     }
 
     .shimmerActionButton {
-        padding: 8px 18px;
+        padding: var(--spacing-2) 18px;
     }
 
     .shimmerButtonText {
