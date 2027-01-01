@@ -17,6 +17,7 @@ import { useVerifyOTPMutation, useResendOTPMutation } from "@/services/api/authA
 import { tokenService } from "@/services/auth/token.service";
 import { useSnackbar } from "@/context/SnackbarContext";
 import { usePasswordReset } from "@/context/PasswordResetContext";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 import styles from "@/styles/auth/Shared.module.css";
 import AuthLinks from "@/components/auth/AuthLinks";
 
@@ -24,6 +25,8 @@ const VerifyOTPContent = () => {
     const router = useRouter();
     const searchParams = useSearchParams();
     const { showSnackbar } = useSnackbar();
+    const { site } = useSiteSettings();
+    const allowRegistrations = site?.allow_new_registrations !== false;
     const { resetEmail, resetToken, completeOTPVerification, clearResetData, startPasswordReset } = usePasswordReset();
     const [verifyOTP, { isLoading: isVerifying }] = useVerifyOTPMutation();
     const [resendOTP, { isLoading: isResending }] = useResendOTPMutation();
@@ -334,6 +337,17 @@ const VerifyOTPContent = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [searchParams, effectiveEmail]);
 
+    const registerLink = allowRegistrations
+        ? [
+              {
+                  prefix: isEmailVerification ? "Need a new account?" : "Don't have an account?",
+                  text: "Create an account",
+                  href: ROUTES.AUTH.REGISTER,
+                  showIcon: true,
+              },
+          ]
+        : [];
+
     const authLinks = isEmailVerification
         ? [
             {
@@ -342,12 +356,7 @@ const VerifyOTPContent = () => {
                 showIcon: true,
                 icon: <FiArrowLeft />,
             },
-            {
-                prefix: "Need a new account?",
-                text: "Create an account",
-                href: ROUTES.AUTH.REGISTER,
-                showIcon: true,
-            },
+            ...registerLink,
         ]
         : [
             {
@@ -356,12 +365,7 @@ const VerifyOTPContent = () => {
                 showIcon: true,
                 icon: <FiArrowLeft />,
             },
-            {
-                prefix: "Don't have an account?",
-                text: "Create an account",
-                href: ROUTES.AUTH.REGISTER,
-                showIcon: true,
-            },
+            ...registerLink,
         ];
 
     return (

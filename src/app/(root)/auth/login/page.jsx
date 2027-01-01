@@ -17,12 +17,16 @@ import { loginSchema } from "@/lib/validations/auth/zodSchema";
 import { useLoginUserMutation, useResendOTPMutation } from "@/services/api/authApi";
 import { tokenService } from "@/services/auth/token.service";
 import { useSnackbar } from "@/context/SnackbarContext";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 import styles from "@/styles/auth/Shared.module.css";
 import AuthSocialButtons from "@/components/auth/AuthSocialButtons";
 
 const LoginPage = () => {
     const router = useRouter();
     const { showSnackbar } = useSnackbar();
+    const { site } = useSiteSettings();
+    const siteName = site?.name || "LifeHub";
+    const allowRegistrations = site?.allow_new_registrations !== false;
     const [loginUser, { isLoading }] = useLoginUserMutation();
     const [resendOTP, { isLoading: isSendingOTP }] = useResendOTPMutation();
     const [needsVerificationEmail, setNeedsVerificationEmail] = useState(null);
@@ -129,19 +133,21 @@ const LoginPage = () => {
         }
     };
 
-    const authLinks = [
-        {
-            prefix: "Don't have an account?",
-            text: "Create an account",
-            href: ROUTES.AUTH.REGISTER,
-            showIcon: true,
-        },
-    ];
+    const authLinks = allowRegistrations
+        ? [
+              {
+                  prefix: "Don't have an account?",
+                  text: "Create an account",
+                  href: ROUTES.AUTH.REGISTER,
+                  showIcon: true,
+              },
+          ]
+        : [];
 
     return (
         <AuthLayout
             title="Welcome Back"
-            subtitle="Sign in to continue to your dashboard"
+            subtitle={`Sign in to continue to ${siteName}`}
         >
             <AuthForm methods={methods} onSubmit={handleLoginSubmit}>
                 <AuthInput
@@ -224,9 +230,12 @@ const LoginPage = () => {
                     dividerText="Or continue with"
                 /> */}
 
-                <AuthDivider />
-
-                <AuthLinks links={authLinks} />
+                {authLinks.length > 0 && (
+                    <>
+                        <AuthDivider />
+                        <AuthLinks links={authLinks} />
+                    </>
+                )}
             </AuthForm>
         </AuthLayout>
     );

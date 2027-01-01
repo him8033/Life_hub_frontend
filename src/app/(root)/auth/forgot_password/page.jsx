@@ -16,12 +16,15 @@ import { resetPasswordRequestSchema } from "@/lib/validations/auth/zodSchema";
 import { useForgotPasswordMutation } from "@/services/api/authApi";
 import { useSnackbar } from "@/context/SnackbarContext";
 import { usePasswordReset } from "@/context/PasswordResetContext";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 import styles from "@/styles/auth/Shared.module.css";
 
 const ForgotPasswordPage = () => {
     const router = useRouter();
     const { showSnackbar } = useSnackbar();
     const { startPasswordReset } = usePasswordReset();
+    const { site } = useSiteSettings();
+    const allowRegistrations = site?.allow_new_registrations !== false;
     const [forgotPassword, { isLoading }] = useForgotPasswordMutation();
 
     const methods = useForm({
@@ -79,12 +82,16 @@ const ForgotPasswordPage = () => {
             showIcon: true,
             icon: <FiArrowLeft />,
         },
-        {
-            prefix: "Don't have an account?",
-            text: "Create an account",
-            href: ROUTES.AUTH.REGISTER,
-            showIcon: true,
-        },
+        ...(allowRegistrations
+            ? [
+                  {
+                      prefix: "Don't have an account?",
+                      text: "Create an account",
+                      href: ROUTES.AUTH.REGISTER,
+                      showIcon: true,
+                  },
+              ]
+            : []),
     ];
 
     return (

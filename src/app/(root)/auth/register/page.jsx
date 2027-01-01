@@ -18,11 +18,16 @@ import { ROUTES } from "@/routes/routes.constants";
 import { registerSchema } from "@/lib/validations/auth/zodSchema";
 import { useRegisterUserMutation } from "@/services/api/authApi";
 import { useSnackbar } from "@/context/SnackbarContext";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 import styles from "@/styles/auth/Shared.module.css";
 
 const RegisterPage = () => {
     const router = useRouter();
     const { showSnackbar } = useSnackbar();
+    const { site } = useSiteSettings();
+    const siteName = site?.name || "LifeHub";
+    const allowRegistrations = site?.allow_new_registrations !== false;
+    const supportEmail = site?.support_email || site?.contact_email || "";
     const [registerUser, { isLoading }] = useRegisterUserMutation();
 
     const methods = useForm({
@@ -81,10 +86,40 @@ const RegisterPage = () => {
         },
     ];
 
+    if (!allowRegistrations) {
+        return (
+            <AuthLayout
+                title="Registrations Closed"
+                subtitle={`New account signups for ${siteName} are currently paused`}
+            >
+                <div className={styles.infoBox} style={{ textAlign: "center" }}>
+                    <p className={styles.infoText}>
+                        New user registrations are temporarily disabled by the administrator.
+                        {supportEmail ? (
+                            <>
+                                {" "}
+                                Please contact{" "}
+                                <a
+                                    href={`mailto:${supportEmail}`}
+                                    style={{ color: "var(--primary)", fontWeight: 600 }}
+                                >
+                                    {supportEmail}
+                                </a>{" "}
+                                if you need access.
+                            </>
+                        ) : null}
+                    </p>
+                </div>
+                <AuthDivider />
+                <AuthLinks links={authLinks} />
+            </AuthLayout>
+        );
+    }
+
     return (
         <AuthLayout
             title="Create Account"
-            subtitle="Join LifeHub to start your journey"
+            subtitle={`Join ${siteName} to start your journey`}
         >
             <AuthForm methods={methods} onSubmit={handleRegisterSubmit}>
                 <AuthInput

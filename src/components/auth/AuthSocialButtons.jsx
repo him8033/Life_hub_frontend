@@ -5,6 +5,7 @@ import { FaGoogle, FaFacebook, FaGithub, FaTwitter, FaMicrosoft, FaApple } from 
 import { SiGmail } from 'react-icons/si';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
+import { useSiteSettings } from '@/context/SiteSettingsContext';
 import styles from '@/styles/auth/AuthSocialButtons.module.css';
 
 const PROVIDER_ICONS = {
@@ -69,6 +70,7 @@ export default function AuthSocialButtons({
     className = '',
     ...props
 }) {
+    const { site } = useSiteSettings();
     const [hoveredProvider, setHoveredProvider] = useState(null);
     const [error, setError] = useState(null);
 
@@ -156,7 +158,7 @@ export default function AuthSocialButtons({
         </div>
     );
 
-    if (providers.length === 0) return null;
+    if (providers.length === 0 || site?.allow_social_login === false) return null;
 
     return (
         <div className={`${styles.socialContainer} ${className}`} {...props}>
