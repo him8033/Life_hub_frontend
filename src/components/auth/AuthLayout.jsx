@@ -1,5 +1,8 @@
 'use client';
 
+import Link from 'next/link';
+import { ROUTES } from '@/routes/routes.constants';
+import { useSiteSettings, useSiteVariable } from '@/context/SiteSettingsContext';
 import styles from '@/styles/auth/AuthLayout.module.css';
 
 export default function AuthLayout({
@@ -12,24 +15,84 @@ export default function AuthLayout({
     className = '',
 }) {
     const currentYear = new Date().getFullYear();
+    const { site } = useSiteSettings();
+    const siteName = site?.name || 'LifeHub';
+    const siteTagline =
+        site?.tagline ||
+        'Unified platform for travel discovery, locations, and personal portfolios.';
+    const lightLogoUrl = site?.logo_url || '';
+    const darkLogoUrl = site?.dark_logo_url || '';
+    const hasBothLogos = Boolean(lightLogoUrl && darkLogoUrl);
+    const supportEmail = site?.support_email || site?.contact_email || '';
+
+    const copyrightTemplate = useSiteVariable(
+        'copyright_text',
+        '© {year} {site_name}. All rights reserved.'
+    );
+    const copyrightText = String(copyrightTemplate)
+        .replaceAll('{year}', String(currentYear))
+        .replaceAll('{site_name}', siteName);
+
+    const renderLogo = () => (
+        <Link href={ROUTES.PUBLIC.HOME} className={styles.brandLogoLink} aria-label={siteName}>
+            {lightLogoUrl || darkLogoUrl ? (
+                <div className={styles.brandLogoWrap}>
+                    {lightLogoUrl && (
+                        <img
+                            src={lightLogoUrl}
+                            alt={siteName}
+                            className={`${styles.brandLogoImg} ${
+                                hasBothLogos ? styles.brandLogoLightWithDark : ''
+                            }`}
+                        />
+                    )}
+                    {darkLogoUrl && (
+                        <img
+                            src={darkLogoUrl}
+                            alt={siteName}
+                            className={`${styles.brandLogoImg} ${
+                                hasBothLogos ? styles.brandLogoDark : ''
+                            }`}
+                        />
+                    )}
+                </div>
+            ) : (
+                <div className={styles.brandLogoMonogram} aria-hidden="true">
+                    {siteName.charAt(0).toUpperCase()}
+                </div>
+            )}
+        </Link>
+    );
+
+    const renderFooterLinks = (linkClass, sepClass) => (
+        <>
+            <Link href="/privacy" className={linkClass}>Privacy</Link>
+            <span className={sepClass}>•</span>
+            <Link href="/terms" className={linkClass}>Terms</Link>
+            <span className={sepClass}>•</span>
+            <Link href={ROUTES.PUBLIC.CONTACT} className={linkClass}>Contact</Link>
+            {supportEmail && (
+                <>
+                    <span className={sepClass}>•</span>
+                    <a href={`mailto:${supportEmail}`} className={linkClass}>
+                        {supportEmail}
+                    </a>
+                </>
+            )}
+        </>
+    );
 
     return (
         <div className={`${styles.authContainer} ${className}`}>
             {/* Left Side - Branding with Footer */}
             <div className={styles.brandSide}>
                 <div className={styles.brandContent}>
-                    <img 
-                        src="/assets/images/logo.png" 
-                        alt="LifeHub" 
-                        className={styles.brandLogo}
-                        width={120}
-                        height={120}
-                    />
-                    <h1 className={styles.brandName}>LifeHub</h1>
-                    <p className={styles.brandTagline}>
-                        Manage your life,<br />one hub at a time
-                    </p>
-                    
+                    {renderLogo()}
+                    <Link href={ROUTES.PUBLIC.HOME} className={styles.brandNameLink}>
+                        <h1 className={styles.brandName}>{siteName}</h1>
+                    </Link>
+                    <p className={styles.brandTagline}>{siteTagline}</p>
+
                     <div className={styles.brandFeatures}>
                         <div className={styles.featureItem}>
                             <span className={styles.featureIcon}>✓</span>
@@ -48,15 +111,9 @@ export default function AuthLayout({
                     {/* Footer - Only visible on desktop */}
                     {showFooter && (
                         <div className={styles.brandFooter}>
-                            <p className={styles.copyright}>
-                                © {currentYear} LifeHub. All rights reserved.
-                            </p>
+                            <p className={styles.copyright}>{copyrightText}</p>
                             <div className={styles.footerLinks}>
-                                <a href="/privacy" className={styles.footerLink}>Privacy</a>
-                                <span className={styles.footerSeparator}>•</span>
-                                <a href="/terms" className={styles.footerLink}>Terms</a>
-                                <span className={styles.footerSeparator}>•</span>
-                                <a href="/help" className={styles.footerLink}>Help</a>
+                                {renderFooterLinks(styles.footerLink, styles.footerSeparator)}
                             </div>
                         </div>
                     )}
@@ -73,22 +130,17 @@ export default function AuthLayout({
                     </div>
 
                     {/* Form Content */}
-                    <div className={styles.authCard}>
-                        {children}
-                    </div>
+                    <div className={styles.authCard}>{children}</div>
 
                     {/* Mobile Footer - Only visible on mobile */}
                     {showFooter && (
                         <div className={styles.mobileFooter}>
-                            <p className={styles.mobileCopyright}>
-                                © {currentYear} LifeHub. All rights reserved.
-                            </p>
+                            <p className={styles.mobileCopyright}>{copyrightText}</p>
                             <div className={styles.mobileFooterLinks}>
-                                <a href="/privacy" className={styles.mobileFooterLink}>Privacy</a>
-                                <span className={styles.mobileFooterSeparator}>•</span>
-                                <a href="/terms" className={styles.mobileFooterLink}>Terms</a>
-                                <span className={styles.mobileFooterSeparator}>•</span>
-                                <a href="/help" className={styles.mobileFooterLink}>Help</a>
+                                {renderFooterLinks(
+                                    styles.mobileFooterLink,
+                                    styles.mobileFooterSeparator
+                                )}
                             </div>
                         </div>
                     )}

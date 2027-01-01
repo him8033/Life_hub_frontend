@@ -183,17 +183,66 @@
     border-radius: var(--radius-full);
 }
 
-.brandLogo {
-    width: var(--logo-size);
-    height: var(--logo-size);
+.brandLogoLink {
+    display: inline-flex;
+    align-self: center;
+    text-decoration: none;
     margin-top: var(--spacing-4);
     margin-bottom: var(--spacing-4);
-    border-radius: 50%;
+}
+
+.brandLogoWrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: var(--radius-xl);
     background: var(--card);
-    padding: var(--spacing-2);
+    border: 1px solid var(--border-light);
     box-shadow: var(--logo-shadow);
-    align-self: center;
+    max-width: 220px;
+    min-height: 58px;
     animation: logoGlow 3s ease-in-out infinite;
+}
+
+.brandLogoImg {
+    max-height: 52px;
+    max-width: 184px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.brandLogoDark {
+    display: none;
+}
+
+:global(.dark) .brandLogoLightWithDark {
+    display: none;
+}
+
+:global(.dark) .brandLogoDark {
+    display: block;
+}
+
+.brandLogoMonogram {
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-full);
+    background: var(--card);
+    color: var(--primary);
+    font-size: var(--text-3xl);
+    font-weight: var(--font-weight-extrabold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--logo-shadow);
+    animation: logoGlow 3s ease-in-out infinite;
+}
+
+.brandNameLink {
+    text-decoration: none;
 }
 
 .brandName {
@@ -524,10 +573,20 @@
         max-height: none;
     }
 
-    .brandLogo {
-        width: var(--logo-size);
-        height: var(--logo-size);
-        margin-bottom: var(--spacing-2);
+    .brandLogoWrap {
+        max-width: 180px;
+        min-height: 48px;
+    }
+
+    .brandLogoImg {
+        max-height: 40px;
+        max-width: 152px;
+    }
+
+    .brandLogoMonogram {
+        width: 56px;
+        height: 56px;
+        font-size: var(--text-2xl);
     }
 
     .brandName {
@@ -622,9 +681,21 @@
         border-radius: 0 0 32px 32px;
     }
 
-    .brandLogo {
-        width: var(--logo-size);
-        height: var(--logo-size);
+    .brandLogoWrap {
+        max-width: 156px;
+        min-height: 42px;
+        padding: var(--spacing-1) var(--spacing-3);
+    }
+
+    .brandLogoImg {
+        max-height: 34px;
+        max-width: 132px;
+    }
+
+    .brandLogoMonogram {
+        width: 48px;
+        height: 48px;
+        font-size: var(--text-xl);
     }
 
     .brandName {
